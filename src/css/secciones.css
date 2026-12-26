@@ -1,0 +1,123 @@
+/* ---------- Cabecera ---------- */
+.cabecera {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px 32px;
+  padding-block: 14px;
+}
+.marca { white-space: nowrap; font-weight: 750; text-decoration: none; padding-block: 10px; }
+.cabecera nav { display: flex; gap: 4px 26px; }
+.cabecera nav a { padding-block: 10px; font-weight: 600; text-decoration: none; }
+@media (hover: hover) { .cabecera nav a:hover, .marca:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+.idiomas { display: flex; border: 2px solid var(--tinta); border-radius: 4px; overflow: hidden; }
+.idiomas button { min-width: 44px; min-height: 40px; border: 0; background: transparent; font-weight: 750; }
+.idiomas button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+.idiomas button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+
+/* ---------- Portada ---------- */
+.portada { padding-block: clamp(10px, 2vw, 28px) clamp(28px, 3vw, 44px); }
+h1 {
+  font-size: clamp(3.4rem, 16.4vw, 9rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: .86;
+  letter-spacing: -.045em;
+  margin-left: -.045em;
+  animation: reencuadre 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+h1 span { display: block; }
+@keyframes reencuadre { from { font-stretch: 62%; } to { font-stretch: 125%; } }
+@media (min-width: 760px) {
+  h1 { font-size: min(10.85vw, 10.25rem); white-space: nowrap; }
+  h1 span { display: inline; }
+}
+.portada-texto { display: grid; gap: 22px; margin-top: clamp(20px, 2.4vw, 34px); }
+.lema { font-size: clamp(1.25rem, 2.15vw, 1.8rem); font-weight: 600; line-height: 1.28; max-width: 36em; }
+.portada-lado { display: grid; gap: 18px; align-content: start; }
+@media (min-width: 900px) { .portada-texto { grid-template-columns: 7fr 4fr; gap: 6vw; } }
+
+/* ---------- Proyecto principal ---------- */
+.mesa-marco { background: linear-gradient(var(--croma) 62%, var(--papel) 0); }
+.mesa { background: var(--tinta); color: #fff; border-radius: 6px; padding: clamp(18px, 2.2vw, 32px); }
+.mesa-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 20px; }
+.mesa h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
+.mesa-antetitulo { color: var(--croma-claro); font-weight: 600; margin-bottom: 4px; }
+.cifras { display: flex; flex-wrap: wrap; gap: 10px clamp(18px, 2.4vw, 36px); }
+.cifras li { display: flex; align-items: baseline; gap: 8px; font-size: .95rem; line-height: 1.25; color: var(--gris-claro); }
+.cifras strong { font-size: clamp(1.7rem, 2.7vw, 2.5rem); font-weight: 850; font-stretch: 112%; line-height: 1; letter-spacing: -.02em; color: var(--croma-claro); }
+
+.principal-detalle { padding-block: clamp(44px, 6vw, 88px) var(--aire); display: grid; gap: clamp(36px, 5vw, 80px); }
+.principal-resumen { display: grid; gap: 18px; align-content: start; }
+.principal-resumen .texto-grande { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.28; font-weight: 600; }
+.principal-partes { display: grid; gap: 32px clamp(28px, 4vw, 56px); }
+.principal-partes > div { display: grid; gap: 8px; align-content: start; }
+@media (min-width: 620px) { .principal-partes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .principal-detalle { grid-template-columns: 5fr 6fr; } }
+.archivos { display: grid; grid-template-columns: repeat(50, 1fr); gap: 1.5px; margin-block: 4px; }
+.archivos i { aspect-ratio: 1; background: var(--gris-claro); }
+.archivos i.prueba { background: var(--croma); }
+
+/* ---------- Cómo trabajo ---------- */
+.metodo { background: var(--niebla); padding-block: var(--aire); display: grid; gap: clamp(36px, 5vw, 80px); align-items: start; }
+.metodo-texto { display: grid; gap: clamp(24px, 3vw, 40px); }
+.principios { display: grid; gap: 18px; font-size: clamp(1.1rem, 1.5vw, 1.25rem); max-width: 34em; }
+@media (min-width: 980px) { .metodo { grid-template-columns: 5fr 6fr; } }
+
+/* ---------- Arch ---------- */
+.arch { background: var(--tinta); color: #fff; padding-block: var(--aire); }
+.arch-cabeza { display: grid; gap: 22px; margin-bottom: clamp(32px, 4vw, 60px); }
+.arch h2 { font-size: clamp(2.2rem, 5.6vw, 5.2rem); font-stretch: 122%; letter-spacing: -.03em; }
+.arch-cabeza > div { display: grid; gap: 16px; justify-items: start; }
+.arch-datos { color: var(--gris-claro); max-width: 40em; }
+.arch .nota-demo, .mesa .nota-demo { color: var(--gris-claro); }
+@media (min-width: 980px) { .arch-cabeza { grid-template-columns: 6fr 5fr; gap: 28px 6vw; } .arch h2 { grid-column: 1 / -1; } }
+
+/* ---------- Más proyectos ---------- */
+.mas { padding-block: var(--aire); }
+.obra { display: grid; gap: 28px; padding-block: clamp(40px, 5vw, 72px); border-bottom: 2px solid var(--tinta); }
+.obra-texto { display: grid; gap: 12px; align-content: start; max-width: 34em; }
+.obra-demo { display: grid; gap: 12px; align-content: start; }
+.ficha { font-size: .95rem; color: var(--gris); }
+.mas h3 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
+@media (min-width: 980px) { .obra { grid-template-columns: 5fr 7fr; gap: 6vw; } }
+.obra-par { display: grid; gap: 56px clamp(32px, 5vw, 80px); padding-top: clamp(40px, 5vw, 72px); }
+.obra-par article { display: grid; gap: 12px; align-content: start; }
+@media (min-width: 880px) { .obra-par { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Lenovo N22 ---------- */
+.n22 { background: var(--niebla); padding-block: var(--aire); display: grid; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.n22-texto { display: grid; gap: 16px; justify-items: start; }
+.n22-texto h2 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
+.n22-texto p { max-width: 36em; }
+.n22-dibujo { display: grid; gap: 14px; }
+@media (min-width: 940px) { .n22 { grid-template-columns: 6fr 5fr; } }
+
+/* ---------- Herramientas ---------- */
+.herramientas { padding-block: var(--aire); display: grid; gap: 36px; align-items: start; }
+.herramientas dl { display: grid; }
+.herramientas dl > div { display: grid; gap: 2px 24px; padding-block: 16px; border-top: 1px solid var(--gris-claro); }
+.herramientas dl > div:last-child { border-bottom: 1px solid var(--gris-claro); }
+.herramientas dt { font-weight: 750; }
+.herramientas dd { font-size: 1.125rem; }
+@media (min-width: 620px) { .herramientas dl > div { grid-template-columns: 9em 1fr; } }
+@media (min-width: 980px) { .herramientas { grid-template-columns: 5fr 7fr; gap: 6vw; } }
+
+/* ---------- Contacto ---------- */
+.contacto { padding-block: var(--aire) clamp(48px, 6vw, 80px); display: grid; gap: clamp(28px, 4vw, 56px); }
+.contacto h2 { font-size: clamp(2.5rem, 7.6vw, 7rem); font-weight: 900; font-stretch: 122%; line-height: .93; letter-spacing: -.035em; }
+.contacto-cuerpo { display: grid; gap: 28px; align-items: end; }
+.correo { display: inline-block; margin-bottom: 18px; font-size: clamp(1.25rem, 3vw, 2.3rem); font-weight: 750; letter-spacing: -.01em; text-decoration-thickness: 3px; }
+@media (min-width: 900px) { .contacto-cuerpo { grid-template-columns: 5fr 7fr; gap: 6vw; } }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 18px 26px; font-weight: 600; }
+.pie a { display: inline-block; padding-block: 8px; }
+.pie p:first-child { padding-block: 8px; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 759px) {
+  .cabecera { grid-template-columns: 1fr auto; padding-block: 10px 4px; }
+  .cabecera nav { grid-column: 1 / -1; order: 3; justify-content: space-between; gap: 4px 7px; font-size: clamp(.75rem, 3.7vw, .97rem); }
+  .cabecera nav a { white-space: nowrap; }
+  .mesa-marco { padding-inline: 0; background: none; }
+  .mesa { border-radius: 0; padding: 24px 18px; }
+}

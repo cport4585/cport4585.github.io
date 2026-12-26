@@ -2,466 +2,380 @@
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Portfolio de Aitor Portales Crespí. Proyectos personales sobre Linux, Redes y Automatización.">
-  <title>Aitor Portales — Proyectos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aitor Portales Crespí, desarrollador de sistemas multiagente y automatización</title>
+  <meta name="description" content="Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.">
+  <meta name="theme-color" content="#00c04b">
+  <link rel="canonical" href="https://cport4585.github.io/">
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;700;800&display=swap"
-    rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cport4585.github.io/">
+  <meta property="og:site_name" content="Aitor Portales Crespí">
+  <meta property="og:title" content="Aitor Portales Crespí, sistemas multiagente y automatización">
+  <meta property="og:description" content="Ocho agentes de IA que convierten una idea en un vídeo publicado, un instalador de Arch Linux y más software propio.">
+  <meta property="og:image" content="https://cport4585.github.io/src/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aitor Portales. Sistemas multiagente, automatización y herramientas de Linux.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Estilos del Proyecto (Vanilla) -->
-  <link rel="stylesheet" href="./src/css/variables.css">
-  <link rel="stylesheet" href="./src/css/base.css">
-  <link rel="stylesheet" href="./src/css/components.css">
-  <link rel="stylesheet" href="./src/css/animations.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="src/img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="src/img/icono-180.png">
+
+  <script>
+    // Decide el idioma antes de pintar, para que nadie vea la página cambiar de idioma.
+    (function () {
+      var r = document.documentElement, i;
+      try { i = new URLSearchParams(location.search).get('lang') || localStorage.getItem('idioma'); } catch (e) { }
+      if (i !== 'es' && i !== 'en') i = /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+      r.dataset.idioma = i;
+      r.classList.add('js');
+      if (i === 'en') { r.classList.add('traduciendo'); setTimeout(function () { r.classList.remove('traduciendo'); }, 2000); }
+    })();
+  </script>
+
+  <link rel="preload" href="src/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/css/variables.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/secciones.css">
+  <link rel="stylesheet" href="src/css/demos.css">
+  <script type="module" src="src/js/main.js"></script>
 </head>
 
 <body>
+  <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
-  <!-- Cursor Personalizado -->
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-ring" id="cursor-ring"></div>
-
-  <!-- Boot Sequence -->
-  <div class="boot-sequence" id="boot-sequence">
-    <div class="boot-logs" id="boot-logs"></div>
-  </div>
-
-  <!-- Grid 3D en Movimiento -->
-  <div class="grid-3d-container">
-    <div class="grid-3d" id="grid-3d"></div>
-  </div>
-
-  <!-- Hologramas de Proyectos -->
-  <div id="project-holograms"></div>
-
-  <!-- Canvas Fondo Interactivo -->
-  <canvas id="bg-canvas"></canvas>
-
-  <nav class="nav-pill">
-    <div class="nav-logo glitch-hover">aitor<span>@</span>portfolio</div>
-    <div class="nav-right">
-      <a href="#projects" class="scanner-link">Proyectos</a>
-      <a href="#github" class="scanner-link">GitHub</a>
-      <a href="#contact" class="scanner-link">Contacto</a>
-      <button id="btn-sound" class="sound-toggle">[ AUDIO: ON ]</button>
+  <header class="cabecera banda croma">
+    <a class="marca" href="#inicio">Aitor Portales Crespí</a>
+    <nav aria-label="Secciones" data-t-aria="nav.aria">
+      <a href="#principal" data-t="nav.proyectos">Proyectos</a>
+      <a href="#metodo" data-t="nav.metodo">Cómo trabajo</a>
+      <a href="#herramientas" data-t="nav.herramientas">Herramientas</a>
+      <a href="#contacto" data-t="nav.contacto">Contacto</a>
+    </nav>
+    <div class="idiomas" role="group" aria-label="Idioma" data-t-aria="nav.idioma">
+      <button type="button" data-idioma-boton="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma-boton="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
     </div>
-  </nav>
+  </header>
 
-  <div class="wrap">
+  <main id="contenido">
 
-    <!-- HERO -->
-    <div class="hero-clean">
-      <div class="hero-header">
-        <p class="hero-eyebrow fade-in d1">// Protocolo Inicializado</p>
-        <h1 class="hero-name scramble-hero" data-scramble-text="Aitor Portales">Aitor Portales</h1>
-      </div>
-
-      <div class="hero-body">
-        <div class="hero-content">
-          <p class="hero-sub fade-in d3">
-            Soy Aitor, tengo 16 años y actualmente curso un CFGM de SMR.<br>
-            Estudio esto porque me encanta y aquí muestro mis proyectos personales: sistemas Linux, scripts y desarrollo
-            web.
+    <!-- ================= PRESENTACIÓN ================= -->
+    <section class="portada banda croma" id="inicio">
+      <h1><span>Aitor</span> <span>Portales</span></h1>
+      <div class="portada-texto">
+        <p class="lema" data-t="portada.lema">Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux.</p>
+        <div class="portada-lado">
+          <p data-t="portada.quien">Desarrollador autodidacta y estudiante de Sistemas Microinformáticos y Redes, en Palma de Mallorca.</p>
+          <p class="acciones">
+            <a class="boton" href="#contacto" data-t="portada.escribeme">Escríbeme</a>
+            <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>
           </p>
-
-          <!-- Micro-Badges -->
-          <div class="micro-badges-container fade-in d4">
-            <span class="micro-badge"><span class="status-dot"></span> Buscando mi primer trabajo</span>
-            <span class="micro-badge">📍 Mallorca</span>
-            <a href="https://github.com/aitorino2009" target="_blank" class="micro-badge badge-link">↗ GitHub</a>
-          </div>
-        </div>
-
-        <!-- Terminal Interactiva -->
-        <div class="terminal-isometric fade-in d4" style="animation-delay:0.7s"
-          onclick="document.getElementById('cmd-input').focus()">
-          <div class="terminal-prompt terminal-pristine"
-            style="height: 250px; display: flex; flex-direction: column; cursor: text; overflow: hidden;">
-            <div id="cmd-history"
-              style="flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0,255,136,0.3) transparent;">
-              <div class="t-line t-out" style="color: var(--muted); margin-bottom: 10px;">AitorOS v2.4.1 (tty1)<br>Type
-                'help' for a list of commands.</div>
-            </div>
-            <div class="t-line" style="flex-shrink: 0; padding-top: 4px; border-top: 1px solid rgba(0,255,136,0.08);">
-              <span class="t-user">aitor</span><span class="t-at">@</span><span class="t-host">portfolio</span><span
-                class="t-path">:~$</span>
-              <span id="cmd-input" class="t-cmd" contenteditable="true" spellcheck="false" autocomplete="off"
-                autocorrect="off"></span><span class="cursor"></span>
-            </div>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- HUD SYSADMIN -->
-    <div id="sys-hud">
-      <div class="hud-header">
-        <span>sys_monitor_daemon</span>
-      </div>
-      <div class="hud-row">
-        <div class="hud-box">CPU: <span id="hud-cpu" class="hud-val">12.4</span>%</div>
-        <div class="hud-box">NET: <span id="hud-net" class="hud-val">84</span> Mbps</div>
-        <div class="hud-box">UP: <span id="hud-up" class="hud-val">00:00:00</span></div>
-      </div>
-      <canvas id="hud-chart" width="200" height="40"></canvas>
-    </div>
+    <!-- ================= PROYECTO PRINCIPAL ================= -->
+    <section class="principal" id="principal" aria-labelledby="principal-titulo">
+      <div class="mesa-marco banda">
+        <div class="mesa">
+          <div class="mesa-cabeza">
+            <div>
+              <p class="mesa-antetitulo" id="principal-antetitulo" data-t="principal.antetitulo">Mi proyecto principal</p>
+              <h2 id="principal-titulo" data-t="principal.titulo">Plataforma multiagente para vídeo corto</h2>
+            </div>
+            <div>
+              <p class="mesa-antetitulo" data-t="principal.semanas">En sus primeras seis semanas</p>
+              <ul class="cifras">
+                <li><strong data-t="principal.visitas">+4,5 M</strong> <span data-t="principal.visitas.t">visitas</span></li>
+                <li><strong data-t="principal.publicaciones">+800</strong> <span data-t="principal.publicaciones.t">publicaciones</span></li>
+              </ul>
+            </div>
+          </div>
 
-    <!-- PROJECTS -->
-    <div id="projects">
-      <div class="projects-header reveal">
-        <h2 class="scramble" data-scramble-text="Proyectos">Proyectos</h2>
-        <span class="projects-count">03 proyectos documentados</span>
+          <div class="agentes" id="demo-agentes">
+            <div class="agentes-pistas">
+              <div class="pistas" id="pistas"></div>
+              <div class="mandos">
+                <button type="button" class="mando" id="agentes-play" data-t="agentes.pausar">Pausar</button>
+                <input type="range" id="agentes-tiempo" min="0" max="1000" value="0" aria-label="Avance de la demostración" data-t-aria="agentes.avance">
+              </div>
+            </div>
+            <div class="monitor">
+              <svg id="monitor" viewBox="0 0 180 320" role="img" aria-label="Vista previa del vídeo que montan los agentes" data-t-aria="agentes.monitor"></svg>
+              <div class="monitor-texto">
+                <p class="narracion" id="agentes-narracion"></p>
+                <button type="button" class="mando mando-fallo" id="agentes-fallo" data-t="agentes.fallo">Provocar un fallo</button>
+                <p class="nota-demo" data-t="agentes.nota">Demostración: el reparto y los tiempos son ilustrativos. También puedes tocar cualquier bloque para que falle.</p>
+              </div>
+            </div>
+            <p class="solo-lector" id="agentes-aviso" aria-live="polite"></p>
+          </div>
+          <noscript>
+            <p>Un planificador reparte el trabajo entre 8 agentes, valida cada resultado y guarda cada cambio en Git.</p>
+          </noscript>
+        </div>
       </div>
 
-      <!-- PROJECT 01 -->
-      <div class="project reveal" id="p1">
-        <div class="project-top" onclick="toggleProject('p1')">
+      <div class="principal-detalle banda">
+        <div class="principal-resumen">
+          <p class="texto-grande" data-t="principal.resumen">Automatiza todo el ciclo: de la idea a la edición, el control de calidad y la publicación en Instagram, TikTok y YouTube. En sus primeras seis semanas superó los 4,5 millones de visitas y las 800 publicaciones.</p>
+          <p data-t="principal.origen">Proyecto personal en Python y JavaScript, en marcha desde noviembre de 2026. Soy su único dueño.</p>
+          <p><a class="boton" id="principal-enlace" href="#principal" target="_blank" rel="noopener" hidden data-t="principal.enlace">Ver el proyecto</a></p>
+        </div>
+        <div class="principal-partes">
           <div>
-            <p class="project-num">01 / voluntario</p>
-            <h3 class="project-title">Resurrección del Chromebook N22</h3>
-            <p class="project-oneliner">
-              Transformé un Lenovo N22 con ChromeOS obsoleto en una máquina dual-boot
-              con Windows 11 Pro y Arch Linux + Hyprland, configurándolo todo en un eMMC de 30 GB.
-            </p>
-            <div class="project-badges">
-              <span class="badge badge-green">Voluntario</span>
-              <span class="badge badge-cyan">Arch Linux</span>
-              <span class="badge badge-cyan">Hyprland</span>
-              <span class="badge badge-orange">Hardware real</span>
-              <span class="badge badge-dim">Dual-boot</span>
-            </div>
+            <h3 data-t="principal.p1.t">Un planificador al mando</h3>
+            <p data-t="principal.p1">Coordina a 8 agentes de IA especializados: reparte el trabajo, valida los resultados y guarda cada cambio en Git.</p>
           </div>
-          <div class="project-toggle">
-            detalle <span class="arrow">↓</span>
-          </div>
-        </div>
-
-        <div class="project-detail">
-          <div class="project-detail-inner">
-            <div class="detail-block">
-              <h4>El reto</h4>
-              <p>
-                Tenía un Lenovo N22 con ChromeOS descontinuado que ya no recibía actualizaciones. El hardware seguía
-                funcionando, pero el software lo limitaba. Mi objetivo era convertirlo en una máquina completamente
-                funcional para evitar tirarlo.
-              </p>
-              <h4 class="mt">El problema técnico</h4>
-              <p>
-                El disco es un <strong>eMMC soldado de solo 30 GB</strong>. Instalar <strong>Windows 11 Pro</strong> y
-                <strong>Arch Linux con Hyprland</strong> en ese espacio tan reducido me obligó a planificar
-                cuidadosamente el particionado y a decidir qué instalar en cada sistema para que ambos fueran viables.
-              </p>
-            </div>
-            <div class="detail-block">
-              <h4>Proceso</h4>
-              <ul>
-                <li>Analicé el hardware y la compatibilidad de los drivers.</li>
-                <li>Desbloqueé el firmware del Chromebook.</li>
-                <li>Diseñé el esquema de particionado en los 30 GB disponibles.</li>
-                <li>Instalé Windows 11 Pro, ajustando el espacio al máximo.</li>
-                <li>Instalé manualmente <strong>Arch Linux</strong> desde cero.</li>
-                <li>Configuré <strong>Hyprland</strong> como el compositor Wayland.</li>
-                <li>Configuré el bootloader para gestionar el arranque dual.</li>
-              </ul>
-              <h4 class="mt">Resultado</h4>
-              <p>
-                El equipo funciona con un sistema dual-boot completamente operativo entre Windows 11 Pro y Arch Linux
-                con Hyprland. He documentado todo el proceso.
-              </p>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <div class="stack-pills">
-              <span class="pill">Arch Linux</span>
-              <span class="pill">Hyprland</span>
-              <span class="pill">Windows 11</span>
-              <span class="pill">eMMC</span>
-              <span class="pill">dual-boot</span>
-              <span class="pill">particionado</span>
-              <span class="pill">firmware</span>
-            </div>
-            <a class="project-link"
-              href="https://docs.google.com/document/d/1iiWD7zhe7ZtOto3Xele8JX4efWFJFII2Ccg9QgNet0E/edit?usp=sharing"
-              target="_blank">Ver documentación →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 02 -->
-      <div class="project reveal" id="p2">
-        <div class="project-top" onclick="toggleProject('p2')">
           <div>
-            <p class="project-num">02 / académico ampliado</p>
-            <h3 class="project-title">Instalación y configuración de Endeavour OS</h3>
-            <p class="project-oneliner">
-              Práctica de instalación del módulo SOM. Elegí Endeavour OS
-              (basada en Arch) por su proximidad al sistema real.
-              Instalada en hardware real.
-            </p>
-            <div class="project-badges">
-              <span class="badge badge-cyan">Arch Linux</span>
-              <span class="badge badge-orange">Hardware real</span>
-              <span class="badge badge-dim">CC BY-NC-SA 4.0</span>
-            </div>
+            <h3 data-t="principal.p2.t">Edición automática</h3>
+            <p data-t="principal.p2">Transcripción, subtítulos, encuadre, música y control de calidad.</p>
           </div>
-          <div class="project-toggle">
-            detalle <span class="arrow">↓</span>
-          </div>
-        </div>
-
-        <div class="project-detail">
-          <div class="project-detail-inner">
-            <div class="detail-block">
-              <h4>Contexto</h4>
-              <p>
-                Para una práctica de instalación del módulo SOM en 1º de SMR, elegí <strong>Endeavour OS</strong>. Es
-                una distribución basada en Arch Linux que ofrece un instalador gráfico, pero sin llegar a ocultar la
-                estructura interna del sistema operativo. La escogí para poder profundizar más allá del temario básico.
-              </p>
-              <h4 class="mt">Por qué Endeavour OS</h4>
-              <p>
-                Aunque Arch Linux puro requiere una instalación manual desde la TTY, Endeavour mantiene la misma
-                filosofía pero agiliza el proceso con su instalador gráfico. Esto me permitió estudiar cómo funciona el
-                sistema real por debajo sin tener que invertir horas extra configurando el particionado a mano.
-              </p>
-            </div>
-            <div class="detail-block">
-              <h4>Contenido de la documentación</h4>
-              <ul>
-                <li>Realicé un análisis de la distribución y la comparé con otras opciones.</li>
-                <li>Documenté el proceso de instalación paso a paso, incluyendo las capturas de pantalla.</li>
-                <li>Añadí la configuración del entorno post-instalación.</li>
-                <li>Publiqué todo el material bajo la licencia <strong>CC BY-NC-SA 4.0</strong>.</li>
-              </ul>
-              <h4 class="mt">Plataforma</h4>
-              <p>Equipo físico con un procesador Intel Core i5-7500 a 3.40GHz y 8 GB de memoria RAM.</p>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <div class="stack-pills">
-              <span class="pill">Endeavour OS</span>
-              <span class="pill">Arch Linux</span>
-              <span class="pill">Intel i5-7500</span>
-              <span class="pill">hardware real</span>
-              <span class="pill">configuración de entornos</span>
-            </div>
-            <a class="project-link"
-              href="https://docs.google.com/document/d/1aArPYXXUv8zWFP5ljBWw6gfAL4fG3lOFqeuj2AVRWhA/edit?usp=sharing"
-              target="_blank">Ver documentación →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 03 -->
-      <div class="project reveal" id="p3">
-        <div class="project-top" onclick="toggleProject('p3')">
           <div>
-            <p class="project-num">03 / personal · open source</p>
-            <h3 class="project-title">Instalador Automático de Arch Linux</h3>
-            <p class="project-oneliner">
-              Script en Bash de producción: 3 fases de configuración interactiva, cifrado LUKS2,
-              soporte BTRFS con subvolúmenes, 4 kernels, 6 entornos de escritorio y navegación
-              hacia atrás sin perder estado. Arch Linux completamente instalado en 5–10 minutos.
-            </p>
-            <div class="project-badges">
-              <span class="badge badge-green">Open Source</span>
-              <span class="badge badge-cyan">Bash</span>
-              <span class="badge badge-cyan">LUKS2</span>
-              <span class="badge badge-cyan">BTRFS</span>
-              <span class="badge badge-orange">Arch Linux</span>
-              <span class="badge badge-dim">set -euo pipefail</span>
-            </div>
+            <h3 data-t="principal.p3.t">Pruebas a diario</h3>
+            <div class="archivos" id="archivos" aria-hidden="true"></div>
+            <p data-t="principal.p3">Más de 500 archivos de Python, y más de 200 son de pruebas. Hay pruebas de regresión y chequeos de salud diarios.</p>
           </div>
-          <div class="project-toggle">
-            detalle <span class="arrow">↓</span>
-          </div>
-        </div>
-
-        <div class="project-detail">
-          <div class="project-detail-inner">
-            <div class="detail-block">
-              <h4>El problema</h4>
-              <p>
-                Instalar Arch Linux a mano requiere introducir más de 30 comandos en un orden exacto: el particionado,
-                el formateo, el montaje, <code>pacstrap</code>, <code>arch-chroot</code>, la configuración del gestor de
-                arranque, la red, la zona horaria y los usuarios. Un solo error te obliga a empezar casi desde cero.
-                Como instalo el sistema frecuentemente, necesitaba automatizar este proceso.
-              </p>
-              <h4 class="mt">La solución</h4>
-              <p>
-                Escribí un archivo <code>install.sh</code> utilizando <strong>set -euo pipefail</strong> para asegurar
-                una ejecución estricta y sin fallos silenciosos. El script recorre tres fases de configuración
-                interactiva antes de aplicar cualquier cambio en el disco duro. <strong>En cualquier pregunta del
-                  proceso, puedes pulsar <code>&lt;</code> y Enter para regresar al paso anterior sin perder los datos
-                  de las fases ya completadas.</strong>
-              </p>
-            </div>
-
-            <div class="detail-block">
-              <h4>Fase 1: El Sistema Base (11 decisiones)</h4>
-              <ul>
-                <li><strong>Detección automática</strong> de los discos mediante <code>lsblk</code>.</li>
-                <li><strong>Detección del firmware</strong> (UEFI o BIOS/Legacy) leyendo directamente desde
-                  <code>/sys/firmware/efi</code>.
-                </li>
-                <li>Configuración del tamaño de la partición Swap, comprobando que quepa físicamente en el disco.</li>
-                <li><strong>Cifrado mediante LUKS:</strong> LUKS2 con Argon2id para <code>systemd-boot</code>, y LUKS1
-                  con SHA-256 para GRUB por compatibilidad. La partición Swap cifrada utiliza el <code>PARTUUID</code>
-                  para evitar arranques lentos.</li>
-                <li><strong>Elección del sistema de archivos:</strong> <code>ext4</code> clásico o <code>btrfs</code>,
-                  creando automáticamente los subvolúmenes <code>@</code>, <code>@home</code>, <code>@snapshots</code> y
-                  <code>@log</code>.
-                </li>
-                <li>Creación de una partición <code>/home</code> separada si se usa ext4, calculando el espacio restante
-                  de forma dinámica.</li>
-                <li>Configuración del nombre del equipo, el idioma, la distribución del teclado y la zona horaria
-                  (validando esta última contra los archivos en <code>/usr/share/zoneinfo/</code>).</li>
-                <li><strong>Selección del kernel:</strong> <code>linux</code>, <code>linux-lts</code>,
-                  <code>linux-zen</code> o <code>linux-hardened</code>.
-                </li>
-                <li><strong>Selección del gestor de arranque:</strong> <code>GRUB</code> o <code>systemd-boot</code>.
-                </li>
-              </ul>
-            </div>
-
-            <div class="detail-block">
-              <h4>Fase 2: Usuarios y Seguridad</h4>
-              <ul>
-                <li>Creación del usuario principal y asignación automática a los grupos <code>wheel</code>,
-                  <code>audio</code>, <code>video</code> y <code>storage</code>.
-                </li>
-                <li>Establecimiento de las contraseñas para <code>root</code> y para el usuario, ocultando la entrada y
-                  exigiendo una <strong>doble confirmación</strong>.</li>
-              </ul>
-              <h4 class="mt">Fase 3: Entorno Gráfico y Paquetes Extra</h4>
-              <ul>
-                <li><strong>Selección de los drivers de vídeo:</strong> Intel, AMD, NVIDIA, VirtualBox, VMware o ninguno
-                  para servidores.</li>
-                <li><strong>Instalación del entorno de escritorio:</strong> GNOME, KDE Plasma, XFCE, Hyprland, i3-wm o
-                  ninguno.</li>
-                <li><strong>Instalación del gestor de paquetes AUR:</strong> <code>paru</code> o <code>yay</code>.</li>
-                <li><strong>Descarga de Dotfiles:</strong> Pide la URL de un repositorio Git y el nombre del script de
-                  instalación del usuario.</li>
-                <li><strong>Servicio SSH:</strong> Permite habilitar el demonio <code>sshd</code> para que arranque con
-                  el sistema.</li>
-              </ul>
-            </div>
-
-            <div class="detail-block">
-              <h4>Arquitectura del script</h4>
-              <ul>
-                <li><strong>Máquina de estados:</strong> Las variables <code>HISTORIAL[]</code> y <code>PASO</code>
-                  permiten retroceder de paso sin perder los datos ya introducidos.</li>
-                <li><strong>Interfaz visual mediante colores ANSI:</strong> Implementé las funciones <code>log()</code>,
-                  <code>warn()</code>, <code>error()</code>, <code>step()</code> y <code>pick()</code> para mejorar la
-                  legibilidad en la consola TTY.
-                </li>
-                <li><strong>Validación de los datos:</strong> El script verifica que el disco exista realmente, que las
-                  contraseñas coincidan y que el tamaño indicado para la partición Swap no exceda la capacidad del
-                  disco.</li>
-                <li><strong>Cero configuración posterior:</strong> Al terminar el script, el sistema arranca listo para
-                  usarse, incluyendo el entorno gráfico, el gestor AUR y las configuraciones personales del usuario.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <div class="stack-pills">
-              <span class="pill">Bash</span>
-              <span class="pill">LUKS2 / Argon2id</span>
-              <span class="pill">BTRFS subvols</span>
-              <span class="pill">GRUB / systemd-boot</span>
-              <span class="pill">pacstrap</span>
-              <span class="pill">arch-chroot</span>
-              <span class="pill">4 kernels</span>
-              <span class="pill">Hyprland · KDE · GNOME</span>
-              <span class="pill">paru / yay</span>
-            </div>
-            <a class="project-link" href="https://github.com/aitorino2009/Instalador-Arch-Linux" target="_blank">Ver
-              código en GitHub →</a>
+          <div>
+            <h3 data-t="principal.p4.t">Panel en cualquier pantalla</h3>
+            <p data-t="principal.p4">Panel web adaptable, con acceso remoto protegido por contraseña y 2FA.</p>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
-
-    <!-- TECH MARQUEE -->
-    <div class="tech-marquee-container reveal">
-      <div class="tech-marquee-track">
-        <!-- Repetimos la lista 2 veces para que el scroll sea infinito continuo -->
-        <div class="tech-marquee-content">
-          <span>Linux</span> <span class="dot">•</span>
-          <span>Bash</span> <span class="dot">•</span>
-          <span>Arch</span> <span class="dot">•</span>
-          <span>Redes</span> <span class="dot">•</span>
-          <span>Python</span> <span class="dot">•</span>
-          <span>Vanilla JS</span> <span class="dot">•</span>
-          <span>Windows Server</span> <span class="dot">•</span>
-          <span>Git</span> <span class="dot">•</span>
-          <span>Docker</span> <span class="dot">•</span>
+    <!-- ================= CÓMO TRABAJO CON LA IA ================= -->
+    <section class="metodo banda" id="metodo" aria-labelledby="metodo-titulo">
+      <div class="metodo-texto">
+        <h2 id="metodo-titulo" data-t="metodo.titulo">La IA escribe. Yo decido qué se queda.</h2>
+        <ul class="principios">
+          <li data-t="metodo.1"><strong>Comparo</strong> respuestas de distintos modelos y justifico cuál es mejor.</li>
+          <li data-t="metodo.2"><strong>Reviso, pruebo y depuro</strong> el código generado antes de aceptarlo.</li>
+          <li data-t="metodo.3"><strong>Arreglo los fallos de raíz</strong> y convierto los errores repetidos en instrucciones y skills reutilizables.</li>
+        </ul>
+      </div>
+      <div class="respuestas" id="demo-respuestas">
+        <p class="nota-demo" data-t="resp.nota">Demostración: elige tú</p>
+        <p class="encargo" data-t="resp.encargo">«Borra los registros que lleven siete días o más sin cambios.» ¿Qué respuesta aceptarías?</p>
+        <div class="opciones-codigo" role="group" aria-label="Respuestas" data-t-aria="resp.aria">
+          <button type="button" data-respuesta="a" aria-pressed="false">
+            <span data-t="resp.a">Respuesta A</span>
+            <code>rm <span>-rf</span> $DIR/*.log</code>
+          </button>
+          <button type="button" data-respuesta="b" aria-pressed="false">
+            <span data-t="resp.b">Respuesta B</span>
+            <code>find "${DIR:?}" <span>-type f</span> <span>-name '*.log'</span> <span>-mtime +6</span> <span>-delete</span></code>
+          </button>
         </div>
-        <div class="tech-marquee-content">
-          <span>Linux</span> <span class="dot">•</span>
-          <span>Bash</span> <span class="dot">•</span>
-          <span>Arch</span> <span class="dot">•</span>
-          <span>Redes</span> <span class="dot">•</span>
-          <span>Python</span> <span class="dot">•</span>
-          <span>Vanilla JS</span> <span class="dot">•</span>
-          <span>Windows Server</span> <span class="dot">•</span>
-          <span>Git</span> <span class="dot">•</span>
-          <span>Docker</span> <span class="dot">•</span>
+        <div class="veredicto" id="veredicto" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALADOR DE ARCH ================= -->
+    <section class="arch banda" id="instalador" aria-labelledby="arch-titulo">
+      <div class="arch-cabeza">
+        <h2 id="arch-titulo" data-t="arch.titulo">Instalador de Arch Linux</h2>
+        <p class="texto-grande" data-t="arch.resumen">Una de las instalaciones de Linux más exigentes, convertida en un proceso guiado. Respondes unas pocas preguntas y monta solo un sistema completo, a tu gusto y listo para usar.</p>
+        <div>
+          <p class="arch-datos" data-t="arch.datos">Bash. Código abierto con licencia MIT. Cifrado completo (LUKS), instantáneas de Btrfs, 4 kernels y 5 escritorios.</p>
+          <p><a class="boton boton-claro" href="https://github.com/cport4585/Instalador-Arch-Linux" target="_blank" rel="noopener" data-t="arch.enlace">Ver el código en GitHub</a></p>
         </div>
       </div>
-    </div>
-
-    <!-- GITHUB -->
-    <div id="github" class="reveal"
-      style="padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 2rem;">
-      <p class="section-label">// github</p>
-      <h2
-        style="font-family:var(--font-sans); font-weight:800; font-size:1.8rem; letter-spacing:-0.02em; margin-bottom:0.6rem;">
-        Repositorios</h2>
-      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:2rem;">Código, scripts y experimentos en progreso.
-      </p>
-      <div class="repos-grid">
-        <a class="repo-card" href="https://github.com/aitorino2009" target="_blank">
-          <p class="repo-name">↗ github.com/aitorino2009</p>
-          <p class="repo-desc">Python, JavaScript, Bash. Proyectos en activo.</p>
-        </a>
+      <div class="instalador" id="demo-instalador">
+        <div class="consola">
+          <p class="nota-demo" data-t="arch.nota">Simulación en el navegador. No instala nada: enseña cómo tus respuestas construyen el sistema.</p>
+          <form id="arch-form"></form>
+        </div>
+        <div class="equipo">
+          <svg id="arch-pantalla" class="pantalla" viewBox="0 0 320 200" role="img" aria-label=""></svg>
+          <div class="disco" id="arch-disco"></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- CONTACT -->
-    <div class="contact-strip reveal" id="contact">
-      <div class="cs-text">
-        <h3>¿Hablamos?</h3>
-        <p>Busco mi primer trabajo para romper mano en el mundo real. Si te cuadra, ¡no dudes en contactarme!</p>
+    <!-- ================= MÁS PROYECTOS ================= -->
+    <section class="mas banda" id="mas" aria-labelledby="mas-titulo">
+      <h2 id="mas-titulo" data-t="mas.titulo">Más software en marcha</h2>
+
+      <article class="obra">
+        <div class="obra-texto">
+          <h3 data-t="fin.titulo">Panel de finanzas</h3>
+          <p data-t="fin.texto">Centro de control de un negocio de comercio electrónico. Reúne ventas, gasto en publicidad, costes y tesorería en un solo sitio.</p>
+          <p data-t="fin.texto2">Integra las API de Shopify y Meta, Open Banking de solo lectura y alertas por Telegram.</p>
+          <p class="ficha" data-t="fin.ficha">Google Apps Script. Repositorio privado.</p>
+        </div>
+        <div class="obra-demo">
+          <div class="flujo" id="demo-finanzas">
+            <div class="flujo-fuentes" role="group" aria-label="Fuentes de datos" data-t-aria="fin.aria">
+              <button type="button" data-fuente="ventas" aria-pressed="false">Shopify</button>
+              <button type="button" data-fuente="publicidad" aria-pressed="false">Meta</button>
+              <button type="button" data-fuente="tesoreria" aria-pressed="false"><span>Open Banking</span> <small data-t="fin.lectura">solo lectura</small></button>
+            </div>
+            <div class="flujo-panel">
+              <span data-celda="ventas" data-t="fin.ventas">Ventas</span>
+              <span data-celda="publicidad" data-t="fin.publicidad">Publicidad</span>
+              <span data-celda="costes" data-t="fin.costes">Costes</span>
+              <span data-celda="tesoreria" data-t="fin.tesoreria">Tesorería</span>
+            </div>
+            <div class="flujo-aviso"><span data-t="fin.alerta">Alerta por Telegram</span></div>
+          </div>
+          <p class="nota-demo" data-t="fin.nota">Esquema: toca una fuente para ver qué aporta al panel.</p>
+        </div>
+      </article>
+
+      <article class="obra">
+        <div class="obra-texto">
+          <h3 data-t="tie.titulo">Monitor de tiendas online</h3>
+          <p data-t="tie.texto">Inteligencia competitiva: sigue decenas de tiendas y convierte su actividad en histórico para detectar tendencias.</p>
+          <p data-t="tie.texto2">Más de 70.000 líneas de código, con despliegue automático mediante GitHub Actions.</p>
+          <p class="ficha" data-t="tie.ficha">Google Apps Script. Repositorio privado.</p>
+        </div>
+        <div class="obra-demo" id="demo-tiendas">
+          <div class="matriz" id="matriz" aria-hidden="true"></div>
+          <div class="deslizador">
+            <label for="dias" data-t="tie.dias">Días de histórico</label>
+            <input type="range" id="dias" min="1" max="28" value="4">
+            <output id="dias-valor" for="dias">4</output>
+          </div>
+          <p class="lectura" id="tiendas-lectura" aria-live="polite"></p>
+          <p class="nota-demo" data-t="tie.nota">Datos de ejemplo: cada fila es una tienda inventada y cada columna, un día.</p>
+        </div>
+      </article>
+
+      <article class="obra">
+        <div class="obra-texto">
+          <h3 data-t="mcp.titulo">Servidor MCP para investigar anuncios</h3>
+          <p data-t="mcp.texto">Conecta Claude con la Biblioteca de anuncios oficial de Meta: 6&nbsp;herramientas y hasta 5.000&nbsp;anuncios por consulta.</p>
+          <p data-t="mcp.texto2">Valida los resultados con reglas deterministas: con los mismos datos, siempre la misma respuesta.</p>
+          <p class="ficha" data-t="mcp.ficha">Node.js. Repositorio privado.</p>
+        </div>
+        <div class="obra-demo" id="demo-mcp">
+          <canvas id="puntos" role="img" aria-label="5.000 puntos, uno por anuncio" data-t-aria="mcp.aria"></canvas>
+          <div class="reglas" role="group" aria-label="Reglas" data-t-aria="mcp.reglas">
+            <button type="button" data-regla="0" aria-pressed="true" data-t="mcp.r1">Activo</button>
+            <button type="button" data-regla="1" aria-pressed="false" data-t="mcp.r2">En vídeo</button>
+            <button type="button" data-regla="2" aria-pressed="false" data-t="mcp.r3">Más de 30 días</button>
+          </div>
+          <p class="lectura" id="mcp-lectura" aria-live="polite"></p>
+          <p class="nota-demo" data-t="mcp.nota">Demostración: 5.000 puntos, uno por anuncio, con datos y reglas de ejemplo.</p>
+        </div>
+      </article>
+
+      <div class="obra-par">
+        <article>
+          <h3 data-t="bus.titulo">Buscador de archivos</h3>
+          <p data-t="bus.texto">Herramienta de línea de comandos en Python que encuentra archivos por palabras, extensión y tamaño.</p>
+          <p><a class="enlace" href="https://github.com/cport4585/Buscador-de-archivos-Ultrarrapido" target="_blank" rel="noopener" data-t="bus.enlace">Ver el buscador en GitHub</a></p>
+          <div class="buscador" id="demo-buscador">
+            <div class="buscador-campos">
+              <label><span data-t="bus.palabras">Palabras</span><input type="text" id="bus-texto" autocomplete="off" spellcheck="false" value="informe"></label>
+              <label><span data-t="bus.extension">Extensión</span><select id="bus-ext"></select></label>
+              <label><span data-t="bus.tamano">Tamaño mínimo</span><select id="bus-tam">
+                  <option value="0" data-t="bus.cualquiera">Cualquiera</option>
+                  <option value="1">1 MB</option>
+                  <option value="10">10 MB</option>
+                  <option value="100">100 MB</option>
+                </select></label>
+            </div>
+            <p class="lectura" id="bus-cuenta" aria-live="polite"></p>
+            <ul id="bus-lista" tabindex="0" aria-label="Resultados" data-t-aria="bus.aria"></ul>
+          </div>
+          <p class="nota-demo" data-t="bus.nota">Demostración con archivos inventados. La herramienta real funciona en la terminal.</p>
+        </article>
+
+        <article>
+          <h3 data-t="ora.titulo">Monitor de capacidad en la nube</h3>
+          <p data-t="ora.texto">Vigila si hay servidores libres en Oracle Cloud y avisa por Telegram. En Python, con pruebas automáticas en cada cambio.</p>
+          <p><a class="enlace" href="https://github.com/cport4585/comprobador-oracle" target="_blank" rel="noopener" data-t="ora.enlace">Ver el monitor en GitHub</a></p>
+          <div class="vigia" id="demo-vigia">
+            <div class="racks" id="racks" aria-hidden="true"></div>
+            <div class="vigia-pie">
+              <button type="button" class="boton" id="vigia-boton" data-t="ora.comprobar">Comprobar</button>
+              <p class="lectura" id="vigia-estado" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="nota-demo" data-t="ora.nota">Simulación: no consulta Oracle Cloud ni envía mensajes.</p>
+        </article>
       </div>
-      <div class="cs-links">
-        <a class="btn btn-p"
-          href="mailto:aitorp2009@gmail.com?subject=Oferta%20de%20trabajo%3A%20%5BNombre%20de%20la%20empresa%5D&amp;body=Hola%20Aitor%2C%0A%0AHe%20visto%20tu%20portfolio%20y%20me%20han%20parecido%20muy%20interesantes%20las%20ganas%20que%20tienes%20de%20aprender%20y%20crear%20proyectos.%0A%0AMe%20gustar%C3%ADa%20hablar%20contigo%20sobre%20una%20posible%20oportunidad%20de%20trabajo.%0A%0AUn%20saludo%2C%0A%0A%5BTu%20Nombre%5D"
-          target="_blank">✉ aitorp2009@gmail.com</a>
-        <a class="btn btn-s" href="https://github.com/aitorino2009" target="_blank">↗ GitHub</a>
+    </section>
+
+    <!-- ================= LENOVO N22 ================= -->
+    <section class="n22 banda" id="n22" aria-labelledby="n22-titulo">
+      <div class="n22-dibujo">
+        <svg id="n22-portatil" viewBox="0 0 480 320" role="img" aria-label=""></svg>
+        <div class="arranque" role="group" aria-label="Elegir sistema" data-t-aria="n22.aria">
+          <button type="button" data-sistema="arch" aria-pressed="true">Arch Linux + Hyprland</button>
+          <button type="button" data-sistema="windows" aria-pressed="false">Windows 11 Pro</button>
+        </div>
+        <p class="nota-demo" data-t="n22.nota">Ilustración: elige qué sistema arranca.</p>
       </div>
-    </div>
+      <div class="n22-texto">
+        <h2 id="n22-titulo" data-t="n22.titulo">El Lenovo N22 que no acabó en la basura</h2>
+        <p data-t="n22.1">Era un Chromebook sin soporte: ChromeOS ya no recibía actualizaciones, pero el hardware seguía funcionando. El límite era el software.</p>
+        <p data-t="n22.2">Desbloqueé el firmware y repartí al milímetro un disco soldado de solo <strong>30&nbsp;GB</strong> para que cupieran dos sistemas: Windows 11 Pro y un Arch Linux instalado a mano, con Hyprland.</p>
+        <p data-t="n22.3">Hoy arranca con los dos, y todo el proceso está documentado.</p>
+        <p><a class="boton" href="https://docs.google.com/document/d/1iiWD7zhe7ZtOto3Xele8JX4efWFJFII2Ccg9QgNet0E/edit?usp=sharing" target="_blank" rel="noopener" data-t="n22.enlace">Leer la documentación</a></p>
+      </div>
+    </section>
 
-  </div>
+    <!-- ================= HERRAMIENTAS ================= -->
+    <section class="herramientas banda" id="herramientas" aria-labelledby="her-titulo">
+      <h2 id="her-titulo" data-t="her.titulo">Con qué trabajo</h2>
+      <dl>
+        <div>
+          <dt data-t="her.lenguajes">Lenguajes</dt>
+          <dd data-t="her.lenguajes.d">Python, Bash y HTML, consolidados. JavaScript y CSS, aprendiendo.</dd>
+        </div>
+        <div>
+          <dt data-t="her.ia">IA</dt>
+          <dd data-t="her.ia.d">Claude Code, Codex, MCP, sistemas multiagente y desarrollo guiado por especificaciones.</dd>
+        </div>
+        <div>
+          <dt data-t="her.entrega">Entrega</dt>
+          <dd data-t="her.entrega.d">Git, GitHub Actions, CI/CD, Docker, VirtualBox y VMware.</dd>
+        </div>
+        <div>
+          <dt data-t="her.sistemas">Sistemas</dt>
+          <dd data-t="her.sistemas.d">Linux (la mayoría de distribuciones), Windows y WSL2.</dd>
+        </div>
+        <div>
+          <dt data-t="her.video">Vídeo y API</dt>
+          <dd data-t="her.video.d">FFmpeg, OpenCV, Whisper y las API de Shopify, Meta y Telegram.</dd>
+        </div>
+        <div>
+          <dt data-t="her.idiomas">Idiomas</dt>
+          <dd data-t="her.idiomas.d">Castellano y catalán, nativos. Inglés, B1-B2. Alemán, A1.</dd>
+        </div>
+      </dl>
+    </section>
 
-  <footer>Aitor Portales Crespí · Palma de Mallorca · 2026</footer>
+    <!-- ================= CONTACTO ================= -->
+    <section class="contacto banda croma" id="contacto" aria-labelledby="con-titulo">
+      <h2 id="con-titulo" data-t="con.titulo">Cuéntame qué quieres construir</h2>
+      <div class="contacto-cuerpo">
+        <p class="texto-grande" data-t="con.texto">Tengo disponibilidad muy flexible, los siete días de la semana.</p>
+        <div>
+          <a class="correo" id="correo" href="mailto:aitorp2009@gmail.com">aitorp2009@gmail.com</a>
+          <p class="acciones">
+            <button type="button" class="boton" id="copiar-correo" data-t="con.copiar">Copiar correo</button>
+            <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>
+          </p>
+          <p class="solo-lector" id="copiar-aviso" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Script Principal -->
-  <script src="./src/js/main.js" defer></script>
-
+  <footer class="pie banda croma">
+    <p>Aitor Portales Crespí, Palma de Mallorca</p>
+    <p><a href="#inicio" data-t="pie.arriba">Volver arriba</a></p>
+  </footer>
 </body>
 
 </html>

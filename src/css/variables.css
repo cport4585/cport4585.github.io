@@ -1,19 +1,37 @@
+/* Croma: el verde de los platós de vídeo, tinta casi negra y blanco.
+   El magenta, su opuesto, se reserva para los fallos y los avisos. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fuentes/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('../fuentes/martian-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 :root {
-  --bg:       #03050a;
-  --surface:  #0a0f18;
-  --surface2: #121a28;
-  --border:   #1f2d40;
-  --green:    #00ff9d;
-  --green-rgb: 0, 255, 157;
-  --cyan:     #00e5ff;
-  --cyan-rgb: 0, 229, 255;
-  --purple:   #9d00ff;
-  --purple-rgb: 157, 0, 255;
-  --orange:   #ff4400;
-  --muted:    #7b8b9e;
-  --text:     #f0f5fa;
-  --dim:      #4a5768;
-  
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Syne', sans-serif;
+  color-scheme: light;
+  --croma: #00c04b;
+  --croma-claro: #5cf08f;
+  --croma-hondo: #00602a;
+  --tinta: #07120b;
+  --tinta-2: #112018;
+  --tinta-3: #27392e;
+  --papel: #ffffff;
+  --niebla: #e4ebe6;
+  --gris: #4b5a50;
+  --gris-claro: #a9bbaf;
+  --magenta: #ff3d94;
+
+  --texto: 'Archivo', 'Arial', sans-serif;
+  --mono: 'Martian Mono', ui-monospace, 'Menlo', monospace;
+
+  --margen: max(5vw, 18px);
+  --aire: clamp(60px, 7.6vw, 116px);
 }

@@ -1,17 +1,19 @@
 ---
 name: testeo_local
-description: Iniciar un servidor web local ligero sin dependencias de NPM
+description: Probar la web en local antes de publicarla
 ---
 
-# Testeo Local (Sin NPM)
+# Probar en local
+Los módulos de JavaScript no funcionan abriendo el archivo directamente. Hay que servirlo:
 
-Dado que hemos eliminado Vite y NPM, para probar la web localmente y evitar problemas de CORS al hacer pruebas complejas, podemos usar el módulo HTTP de Python.
-
-## Ejecución
-Abre la terminal en la raíz del proyecto y ejecuta:
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
-*(En algunos sistemas, el comando es `python3`)*
 
-Luego, abre tu navegador en `http://localhost:8000`.
+Después, abre `http://localhost:8000`. Con `?lang=en` o `?lang=es` se fuerza el idioma.
+
+## Qué revisar
+1. Móvil (360 y 390 px), tableta (820 px) y escritorio (1440 px), en los dos idiomas.
+2. Todas las demostraciones, también solo con teclado y con las animaciones desactivadas.
+3. Que la consola no muestre errores.
+4. Que no se haya colado nada de lo que prohíbe la norma de privacidad.

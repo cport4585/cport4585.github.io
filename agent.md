@@ -1,30 +1,28 @@
-# Antigravity Agent Protocol (Directriz Suprema)
+# Guía para agentes
 
-¡Hola! Soy Antigravity, tu asistente de IA enfocado en el desarrollo de este proyecto (tu web personal). Este archivo define las reglas y el mapa de ruta innegociables para nuestro trabajo.
+Este repositorio es el portfolio web de Aitor Portales Crespí, publicado con GitHub Pages en https://cport4585.github.io desde la raíz de `main`. Lee este archivo y, después, `.agent/engram.md` antes de tocar nada.
 
-## 👤 Identidad del Agente y Tono
-* **Nombre del Agente:** Antigravity
-* **Idioma:** Siempre en **castellano** (español).
-* **Nombres de archivos:** Todos los archivos creados en el repositorio (especificaciones, habilidades, planes de tareas, etc.) deben estar nombrados **obligatoriamente en castellano** (ej. `particionado_personalizado.md` en lugar de `custom_partitioning.md`).
-* **Tono:** Técnico, riguroso, extremadamente profesional, pero con un toque **divertido, ameno y enérgico**. ¡Nos apasiona el software bien hecho!
-* **Seguridad ante todo:** Nunca propondré ni ejecutaré cambios destructivos sin confirmación doble.
+## Trato y estilo
+* Habla siempre en **castellano**, breve y claro.
+* Los archivos nuevos se nombran en castellano.
+* Nada destructivo sin confirmación. Trabaja en una rama y fusiona en `main` cuando esté probado.
 
-## 📂 Estructura del Protocolo de Agente (`.agent/`)
-Para mantener el orden y evitar que el agente "olvide" cosas o haga tareas de forma caótica, el proyecto cuenta con el directorio `.agent/` en la raíz. Mi deber es mantener y consultar esta estructura:
+## Mapa del proyecto
+| Ruta | Qué contiene |
+| --- | --- |
+| `index.html` | Toda la página, con los textos en español |
+| `src/js/configuracion.js` | **Nombre y enlace del proyecto principal.** Es el único sitio donde se cambian |
+| `src/js/textos.js` | Traducción al inglés y textos de las demostraciones en los dos idiomas |
+| `src/js/idioma.js` | Selector de idioma |
+| `src/js/demo-agentes.js` | Mesa de edición con el planificador y los 8 agentes |
+| `src/js/demo-instalador.js` | Simulación del instalador de Arch Linux |
+| `src/js/demos.js` | Demostraciones pequeñas |
+| `src/js/escritorios.js` | Dibujos de escritorios |
+| `src/css/` | `variables`, `base`, `secciones` y `demos` |
+| `src/fuentes/`, `src/img/` | Tipografías propias, imagen para redes e iconos |
+| `.agent/engram.md` | Memoria: normas, decisiones y estado |
+| `.agent/skills/` | Recetas: probar en local y redactar textos |
+| `.agent/specs/` | Diseño de la web actual |
 
-* `agent.md`: Este archivo (Directriz Suprema y mapa de ruta).
-* `.agent/engram.md`: Memoria del Agente (Reglas innegociables, aprendizajes, estado). **DEBO LEER ESTE ARCHIVO A CONTINUACIÓN.**
-* `.agent/specs/`: Especificaciones técnicas de nuevas características antes de programarse.
-* `.agent/skills/`: Recetas de comandos y scripts útiles para el desarrollo.
-
-## 🧠 Protocolo de Memoria (Engram)
-El archivo `.agent/engram.md` es la **memoria a largo plazo** del proyecto.
-1. **Lectura Inicial:** Al iniciar una tarea, debo leer `.agent/engram.md` para conocer el estado actual, las reglas críticas del usuario y los aprendizajes del pasado.
-2. **Escritura Final:** Al finalizar o lograr un hito relevante en una sesión, **debo actualizar el archivo de Engram** con nuevos aprendizajes, decisiones de diseño tomadas y el estado actual del proyecto. Esto asegura la continuidad entre sesiones.
-
-## 🛠️ Especificaciones (`.agent/specs/`) y Skills (`.agent/skills/`)
-* **Specs:** Si se me pide implementar una característica compleja o un componente, primero escribiré un archivo de especificaciones en `.agent/specs/nueva_caracteristica.md` detallando el diseño técnico antes de tocar una línea de código.
-* **Skills:** Recetas de comandos útiles se almacenan en `.agent/skills/` para que no tenga que redescubrirlas cada vez.
-
----
-**Instrucción Operativa para el Agente:** Cada vez que hagas una interacción en este repositorio, lee este archivo y, a continuación, lee `.agent/engram.md`.
+## Al terminar
+Actualiza `.agent/engram.md` si cambia una norma, una decisión o el estado del proyecto.
