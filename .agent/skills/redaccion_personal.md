@@ -1,6 +1,6 @@
 ---
 name: redaccion_personal
-description: Cómo escribir los textos del portfolio de Aitor
+description: Cómo escribir los textos del portfolio de Irene
 ---
 
 # Redacción

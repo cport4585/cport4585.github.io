@@ -1,6 +1,6 @@
 # Guía para agentes
 
-Este repositorio es el portfolio web de Aitor Portales Crespí, publicado con GitHub Pages en https://cport4585.github.io desde la raíz de `main`. Lee este archivo y, después, `.agent/engram.md` antes de tocar nada.
+Este repositorio es el portfolio web de Irene Portales Crespí, publicado con GitHub Pages en https://cport4585.github.io desde la raíz de `main`. Lee este archivo y, después, `.agent/engram.md` antes de tocar nada.
 
 ## Trato y estilo
 * Habla siempre en **castellano**, breve y claro.

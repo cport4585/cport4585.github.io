@@ -35,7 +35,7 @@ alCambiarIdioma(() => {
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {
   let clave = 'copiado';
-  try { await navigator.clipboard.writeText('aitorp2009@gmail.com'); } catch { clave = 'copiar.no'; }
+  try { await navigator.clipboard.writeText('ireportales@gmail.com'); } catch { clave = 'copiar.no'; }
   document.getElementById('copiar-aviso').textContent = texto(clave);
   if (clave !== 'copiado') { getSelection().selectAllChildren(document.getElementById('correo')); return; }
   const antes = copiar.textContent;

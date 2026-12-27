@@ -9,7 +9,9 @@ export const INGLES = {
   'nav.contacto': 'Contact',
 
   'portada.lema': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools.',
-  'portada.quien': 'Self-taught developer and student of Microcomputer Systems and Networks, based in Palma de Mallorca, Spain.',
+  'portada.quien': 'Self-taught software developer with a background in social integration and customer service. Based in Palma de Mallorca, Spain.',
+  'hero.1': 'Software',
+  'hero.2': 'developer',
   'portada.escribeme': 'Email me',
 
   'principal.antetitulo': 'My main project',
@@ -27,7 +29,7 @@ export const INGLES = {
   'principal.p2.t': 'Automatic editing',
   'principal.p2': 'Transcription, subtitles, framing, music and quality control.',
   'principal.p3.t': 'Tested every day',
-  'principal.p3': 'More than 500 Python files, over 200 of them tests. Regression tests and health checks run daily.',
+  'principal.p3': 'More than 500 Python files and 1,400+ automated tests, run in CI on every push to main, plus daily health checks.',
   'principal.p4.t': 'A panel for any screen',
   'principal.p4': 'Responsive web panel, with remote access protected by password and 2FA.',
 
@@ -123,10 +125,10 @@ export const INGLES = {
   'her.video': 'Video and APIs',
   'her.video.d': 'FFmpeg, OpenCV, Whisper and the Shopify, Meta and Telegram APIs.',
   'her.idiomas': 'Spoken',
-  'her.idiomas.d': 'Spanish and Catalan, native. English, B1-B2. German, A1.',
+  'her.idiomas.d': 'Spanish and Catalan, native. English, C1. German, B1.',
 
   'con.titulo': 'Tell me what you want to build',
-  'con.texto': 'My availability is very flexible, seven days a week.',
+  'con.texto': 'Have a project or a role in mind? Drop me a line.',
   'con.copiar': 'Copy email',
   'pie.arriba': 'Back to top',
 };
@@ -134,11 +136,11 @@ export const INGLES = {
 // Textos que escribe JavaScript.
 export const DINAMICOS = {
   es: {
-    'titulo': 'Aitor Portales Crespí, desarrollador de sistemas multiagente y automatización',
+    'titulo': 'Irene Portales Crespí, desarrolladora de sistemas multiagente y automatización',
     'descripcion': 'Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.',
-    'correo.asunto': 'Hola, Aitor. He visto tu portfolio',
+    'correo.asunto': 'Hola, Irene. He visto tu portfolio',
     'copiado': 'Copiado',
-    'copiar.no': 'No se ha podido copiar. El correo es aitorp2009@gmail.com',
+    'copiar.no': 'No se ha podido copiar. El correo es ireportales@gmail.com',
 
     'ag.plan': 'Planificador',
     'ag.git': 'Git',
@@ -236,11 +238,11 @@ export const DINAMICOS = {
     'n22.windows': 'Portátil con Windows 11 Pro en pantalla',
   },
   en: {
-    'titulo': 'Aitor Portales Crespí, developer of multi-agent systems and automation',
+    'titulo': 'Irene Portales Crespí, developer of multi-agent systems and automation',
     'descripcion': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools. Palma de Mallorca, Spain.',
-    'correo.asunto': 'Hi Aitor, I have seen your portfolio',
+    'correo.asunto': 'Hi Irene, I have seen your portfolio',
     'copiado': 'Copied',
-    'copiar.no': 'Could not copy. The address is aitorp2009@gmail.com',
+    'copiar.no': 'Could not copy. The address is ireportales@gmail.com',
 
     'ag.plan': 'Planner',
     'ag.git': 'Git',

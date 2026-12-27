@@ -35,7 +35,7 @@ function cambiar(nuevo, guardar) {
   document.title = texto('titulo');
   document.querySelector('meta[name=description]').content = texto('descripcion');
   document.getElementById('correo').href =
-    `mailto:aitorp2009@gmail.com?subject=${encodeURIComponent(texto('correo.asunto'))}`;
+    `mailto:ireportales@gmail.com?subject=${encodeURIComponent(texto('correo.asunto'))}`;
   for (const b of document.querySelectorAll('[data-idioma-boton]')) {
     b.setAttribute('aria-pressed', String(b.dataset.idiomaBoton === nuevo));
   }

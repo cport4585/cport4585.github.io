@@ -18,20 +18,16 @@
 /* ---------- Portada ---------- */
 .portada { padding-block: clamp(10px, 2vw, 28px) clamp(28px, 3vw, 44px); }
 h1 {
-  font-size: clamp(3.4rem, 16.4vw, 9rem);
+  font-size: clamp(2rem, 10vw, 8rem);
   font-weight: 900;
   font-stretch: 125%;
-  line-height: .86;
-  letter-spacing: -.045em;
-  margin-left: -.045em;
+  line-height: .9;
+  letter-spacing: -.04em;
+  margin-left: -.04em;
   animation: reencuadre 1.1s cubic-bezier(.2, .8, .2, 1) both;
 }
 h1 span { display: block; }
 @keyframes reencuadre { from { font-stretch: 62%; } to { font-stretch: 125%; } }
-@media (min-width: 760px) {
-  h1 { font-size: min(10.85vw, 10.25rem); white-space: nowrap; }
-  h1 span { display: inline; }
-}
 .portada-texto { display: grid; gap: 22px; margin-top: clamp(20px, 2.4vw, 34px); }
 .lema { font-size: clamp(1.25rem, 2.15vw, 1.8rem); font-weight: 600; line-height: 1.28; max-width: 36em; }
 .portada-lado { display: grid; gap: 18px; align-content: start; }

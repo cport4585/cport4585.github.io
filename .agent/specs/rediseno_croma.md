@@ -1,6 +1,6 @@
 # Diseño de la web actual
 
-**Objetivo:** que en diez segundos quede claro quién es Aitor, qué construye y cuál es su mejor proyecto. La ven empresas y desarrolladores, y está enlazada desde su CV.
+**Objetivo:** que en diez segundos quede claro quién es Irene, qué construye y cuál es su mejor proyecto. La ven empresas y desarrolladores, y está enlazada desde su CV.
 
 | Sección | Qué enseña su demostración |
 | --- | --- |
