@@ -16,4 +16,5 @@
 
 ## Estado
 * Web rediseñada en diciembre de 2026. La versión anterior está en la rama `version-anterior`.
-* **Pendiente de Aitor:** rellenar el nombre y el enlace del proyecto principal en `src/js/configuracion.js` cuando su repositorio sea público.
+* El proyecto principal se llama ClipReactor. Usa Git para comprobar lo que cambia cada agente, no para guardar los cambios.
+* **Pendiente:** rellenar el enlace del proyecto principal en `src/js/configuracion.js` cuando su repositorio sea público.

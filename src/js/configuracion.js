@@ -8,6 +8,6 @@
 //   enlace: 'https://github.com/cport4585/mi-plataforma',
 // ============================================================
 export const PROYECTO_PRINCIPAL = {
-  nombre: '',
+  nombre: 'ClipReactor',
   enlace: '',
 };
