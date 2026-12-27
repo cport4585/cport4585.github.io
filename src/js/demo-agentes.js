@@ -3,38 +3,51 @@
 // y provocar fallos sin guardar estados intermedios.
 import { texto, alCambiarIdioma } from './idioma.js';
 
+// Los 8 agentes de ClipReactor (clipreactor/agents/ en su repositorio). El respaldo no
+// tiene tarea propia: solo entra cuando la verificación marca un fallo.
 const TAREAS = [
-  { id: 'idea', dura: 8, tras: [] },
-  { id: 'transcripcion', dura: 9, tras: ['idea'] },
-  { id: 'encuadre', dura: 13, tras: ['idea'] },
-  { id: 'musica', dura: 10, tras: ['idea'] },
-  { id: 'subtitulos', dura: 9, tras: ['transcripcion'] },
-  { id: 'edicion', dura: 13, tras: ['encuadre', 'musica', 'subtitulos'] },
-  { id: 'control', dura: 8, tras: ['edicion'] },
-  { id: 'publicacion', dura: 9, tras: ['control'] },
+  { id: 'campana', dura: 7, tras: [] },
+  { id: 'tareas', dura: 5, tras: ['campana'] },
+  { id: 'ideas', dura: 9, tras: ['tareas'] },
+  { id: 'editor', dura: 22, tras: ['ideas'] },
+  { id: 'publicar', dura: 8, tras: ['editor'] },
+  { id: 'resultados', dura: 7, tras: ['publicar'] },
+  { id: 'aprender', dura: 8, tras: ['editor'], espera: 5 },
 ];
+const RESPALDO = 'respaldo';
+const AGENTES = [...TAREAS.map((q) => q.id), RESPALDO];
+// Lo que pasa dentro del trabajo del editor, en fracciones de su bloque.
+const PASOS = { transcripcion: [0, 0.3], encuadre: [0.05, 0.35], musica: [0.3, 0.5], subtitulos: [0.42, 0.68], montaje: [0.6, 0.85], control: [0.85, 1] };
+const AVISOS_EDITOR = [['paso1', 0.08], ['paso2', 0.35], ['paso3', 0.62], ['paso4', 0.85]];
 const REVISION = 2.6;
 const VELOCIDAD = 5; // unidades del plan por segundo
-const FILAS = TAREAS.length + 2;
+const FILAS = AGENTES.length + 2;
 
 function planificar(fallos) {
   const listo = {};
   const bloques = [];
   const sucesos = [];
-  for (const { id, dura, tras } of TAREAS) {
-    let ini = tras.length ? Math.max(...tras.map((x) => listo[x])) + 1.2 : 0.6;
+  for (const { id, dura, tras, espera = 0 } of TAREAS) {
+    let ini = tras.length ? Math.max(...tras.map((x) => listo[x])) + 1.2 + espera : 0.6;
     const intentos = fallos.has(id) ? [{ d: dura, bien: false }, { d: dura * 0.7, bien: true }] : [{ d: dura, bien: true }];
     for (const [vez, { d, bien }] of intentos.entries()) {
       const fin = ini + d;
       const visto = fin + REVISION;
       bloques.push({ id, ini, fin, visto, bien });
       sucesos.push({ t: ini, clase: vez ? 'repite' : 'encarga', id }, { t: fin, clase: 'valida', id }, { t: visto, clase: bien ? 'guarda' : 'rechaza', id });
+      if (id === 'editor') for (const [clase, parte] of AVISOS_EDITOR) sucesos.push({ t: ini + d * parte, clase, id });
       ini = visto + 1.2;
       listo[id] = visto;
+      if (!bien) {
+        const sale = ini + 4;
+        bloques.push({ id: RESPALDO, ini, fin: sale, visto: sale, bien: true, ayuda: true });
+        sucesos.push({ t: ini, clase: 'respalda', id });
+        ini = sale + 1.2;
+      }
     }
   }
   sucesos.sort((a, b) => a.t - b.t);
-  return { bloques, sucesos, total: listo.publicacion + 2 };
+  return { bloques, sucesos, total: Math.max(...Object.values(listo)) + 2 };
 }
 
 const tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -61,7 +74,7 @@ export function iniciarAgentes(quieto) {
     const x = (v) => (v / plan.total) * 100;
     const filas = [
       `<div class="pista pista-guia"><span>${texto('ag.plan')}</span><div class="carril" data-carril="plan"></div></div>`,
-      ...TAREAS.map(({ id }) => `<div class="pista"><span>${texto('ag.' + id)}</span><div class="carril" data-carril="${id}"></div></div>`),
+      ...AGENTES.map((id) => `<div class="pista"><span>${texto('ag.' + id)}</span><div class="carril" data-carril="${id}">${id === RESPALDO && !fallos.size ? `<em class="carril-nota">${texto('ag.reserva')}</em>` : ''}</div></div>`),
       `<div class="pista pista-guia"><span>${texto('ag.git')}</span><div class="carril" data-carril="git"></div></div>`,
     ];
     pistas.innerHTML = `<svg class="hilos" viewBox="0 0 100 ${FILAS}" preserveAspectRatio="none" aria-hidden="true"></svg>${filas.join('')}<div class="cabezal"></div>`;
@@ -82,19 +95,19 @@ export function iniciarAgentes(quieto) {
       marcas.push({ el: p, en, clase });
     };
     for (const b of plan.bloques) {
-      const fila = TAREAS.findIndex((q) => q.id === b.id) + 1.5;
-      const el = document.createElement('button');
-      el.type = 'button';
+      const fila = AGENTES.indexOf(b.id) + 1.5;
+      const el = document.createElement(b.ayuda ? 'span' : 'button');
       el.className = 'bloque';
-      el.dataset.id = b.id;
+      if (!b.ayuda) { el.type = 'button'; el.dataset.id = b.id; }
       el.style.left = `${x(b.ini)}%`;
       el.style.width = `${x(b.fin - b.ini)}%`;
-      el.setAttribute('aria-label', texto(fallos.has(b.id) ? 'ag.arregla' : 'ag.falla', { t: texto('ag.' + b.id) }));
+      if (!b.ayuda) el.setAttribute('aria-label', texto(fallos.has(b.id) ? 'ag.arregla' : 'ag.falla', { t: texto('ag.' + b.id) }));
       carril(b.id).append(el);
       b.el = el;
       linea(b.ini, 0.5, fila, 'vivo');
       linea(b.visto, fila, fila, b.bien ? 'vivo' : 'malo', b.fin); // el tiempo de validación
       punto(b.ini, 'plan', 'marca-plan', 'vivo');
+      if (b.ayuda) continue;
       if (b.bien) {
         linea(b.visto, fila, FILAS - 0.5, 'vivo');
         punto(b.visto, 'git', 'marca-git', 'vivo');
@@ -140,15 +153,16 @@ export function iniciarAgentes(quieto) {
 
   function pintarMonitor() {
     const hecho = {};
-    for (const b of plan.bloques) if (b.bien) hecho[b.id] = tramo(t, b.ini, b.fin);
+    for (const b of plan.bloques) if (b.bien && !b.ayuda) hecho[b.id] = tramo(t, b.ini, b.fin);
+    for (const [paso, [a, z]] of Object.entries(PASOS)) hecho[paso] = tramo(hecho.editor, a, z);
     const z = 0.316 + 0.684 * suave(hecho.encuadre);
     parte('escena').setAttribute('transform', `translate(${90 - 90 * z} ${160 - 160 * z}) scale(${z})`);
-    parte('escena').setAttribute('opacity', hecho.idea);
-    parte('color').setAttribute('opacity', hecho.edicion);
+    parte('escena').setAttribute('opacity', hecho.ideas);
+    parte('color').setAttribute('opacity', hecho.montaje);
     parte('onda').innerHTML = hecho.transcripcion > 0 && hecho.subtitulos < 1
       ? ondas.map((h, i) => `<rect x="${20 + i * 9}" y="${288 - h / 2}" width="5" height="${h}" fill="${i / 16 < hecho.transcripcion ? '#5cf08f' : '#27392e'}"/>`).join('') : '';
     parte('musica').innerHTML = hecho.musica > 0
-      ? [0, 1, 2, 3].map((i) => { const h = (6 + 12 * Math.abs(Math.sin(t * 0.9 + i * 1.3))) * hecho.musica; return `<rect x="${136 + i * 7}" y="${42 - h}" width="4" height="${h}" fill="${hecho.edicion > 0.5 ? '#07120b' : '#fff'}"/>`; }).join('') : '';
+      ? [0, 1, 2, 3].map((i) => { const h = (6 + 12 * Math.abs(Math.sin(t * 0.9 + i * 1.3))) * hecho.musica; return `<rect x="${136 + i * 7}" y="${42 - h}" width="4" height="${h}" fill="${hecho.montaje > 0.5 ? '#07120b' : '#fff'}"/>`; }).join('') : '';
     const [uno, dos] = texto('ag.frase').split('|');
     parte('sub').innerHTML = hecho.subtitulos > 0
       ? `<g font-family="Archivo, sans-serif" font-weight="850" font-size="21" text-anchor="middle">
@@ -156,9 +170,9 @@ export function iniciarAgentes(quieto) {
           <text x="90" y="221" fill="#07120b" opacity="${tramo(hecho.subtitulos, 0, 0.3)}">${uno}</text>
           <rect x="24" y="230" width="132" height="28" fill="#00c04b" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}"/>
           <text x="90" y="251" fill="#07120b" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}">${dos}</text></g>` : '';
-    parte('control').setAttribute('opacity', hecho.control > 0 && hecho.publicacion < 0.05 ? 1 : 0);
+    parte('control').setAttribute('opacity', hecho.control > 0 && hecho.publicar < 0.05 ? 1 : 0);
     parte('pub').innerHTML = ['Instagram', 'TikTok', 'YouTube'].map((r, i) => {
-      const o = tramo(hecho.publicacion, i * 0.3, i * 0.3 + 0.25);
+      const o = tramo(hecho.publicar, i * 0.3, i * 0.3 + 0.25);
       return o ? `<g opacity="${o}"><rect x="14" y="${14 + i * 29}" width="92" height="25" rx="3" fill="#07120b"/><text x="24" y="${31.5 + i * 29}" font-family="Archivo, sans-serif" font-weight="700" font-size="14" fill="#fff">${r}</text></g>` : '';
     }).join('');
   }
@@ -233,7 +247,7 @@ export function iniciarAgentes(quieto) {
     plan.bloques.find((b) => b.id === id).el.focus({ preventScroll: true });
   });
   botonFallo.addEventListener('click', () => {
-    if (!fallos.size) { alternarFallo('subtitulos'); return; }
+    if (!fallos.size) { alternarFallo('editor'); return; }
     tocado = true;
     fallos.clear();
     plan = planificar(fallos);

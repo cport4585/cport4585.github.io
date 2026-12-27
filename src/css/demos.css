@@ -10,6 +10,7 @@
 .pista:last-of-type { border-bottom: 1px solid var(--tinta-3); }
 .pista > span { padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carril { position: relative; height: 100%; }
+.carril-nota { position: absolute; z-index: 1; left: 0; top: 50%; translate: 0 -50%; padding-right: 8px; line-height: 1.3; background: var(--tinta); font-style: normal; font-weight: 400; font-size: .84rem; color: #a9bbaf; white-space: nowrap; }
 .hilos { position: absolute; top: 0; bottom: 0; left: var(--rotulo); right: 0; width: calc(100% - var(--rotulo)); height: 100%; max-width: none; pointer-events: none; }
 .hilos line { stroke: var(--tinta-3); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .hilos line.vivo { stroke: var(--croma); }

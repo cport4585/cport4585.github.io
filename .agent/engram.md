@@ -11,7 +11,7 @@
 * **Dirección visual «croma» (diciembre de 2026).** El verde de los platós de vídeo une el proyecto principal con la terminal. Tinta casi negra y blanco de apoyo. El magenta se reserva para fallos y avisos. Sustituye a la estética neón anterior.
 * **Tipografía:** Archivo, con anchura variable, y Martian Mono solo para código. Las dos están en el repositorio con su licencia.
 * **La mesa de agentes se calcula entera a partir del instante `t`.** Por eso se puede avanzar, retroceder y provocar fallos sin estados intermedios.
-* **El reparto de tareas entre agentes de la demo es ilustrativo**, y así lo dice la página.
+* **Los 8 agentes de la demo son los de verdad** (carpeta `clipreactor/agents/` de ClipReactor). El respaldo solo aparece cuando hay un fallo. Los tiempos son ilustrativos, y así lo dice la página.
 * Se retiraron la terminal, el monitor con datos falsos, el sonido, el cursor propio y la práctica de clase.
 
 ## Estado
