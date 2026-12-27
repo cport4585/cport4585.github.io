@@ -1,7 +1,7 @@
 // Demostraciones pequeñas. Todos los datos son inventados y la página lo dice.
-import { texto, numero, alCambiarIdioma } from './idioma.js?v=caabf8144d';
-import { quieto } from './movimiento.js?v=caabf8144d';
-import { ESCRITORIOS } from './escritorios.js?v=caabf8144d';
+import { texto, numero, alCambiarIdioma } from './idioma.js?v=ae702e41b7';
+import { quieto } from './movimiento.js?v=ae702e41b7';
+import { ESCRITORIOS } from './escritorios.js?v=ae702e41b7';
 
 const $ = (id) => document.getElementById(id);
 
