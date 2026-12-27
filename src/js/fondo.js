@@ -1,18 +1,12 @@
-// Fondo vivo. En un plató la pantalla croma se sustituye por otra imagen;
-// aquí el verde se sustituye por una pantalla de puntos generada en directo.
+// El mundo de la página: miles de partículas en 3D, detrás de todo, que forman
+// una figura distinta en cada sección. Al bajar, la figura se deshace y se
+// convierte en la siguiente. WebGL a pelo, sin bibliotecas.
 //
-// Dos pasadas de WebGL:
-//  1. Un campo de ruido que fluye (fbm con deformación de dominio), calculado
-//     una vez por celda en una textura pequeña. Es barato: unos pocos miles de
-//     texeles por fotograma.
-//  2. Por cada píxel, un punto de semitono cuyo tamaño y color dependen del
-//     campo, con una luz suave debajo, el puntero como lente y ondas al tocar.
-//
-// Solo se dibuja mientras alguna zona con fondo vivo está en pantalla.
-
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=5d1d3fe94b';
-
-const VERTICES = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+// Cada sección dice en el HTML qué figura quiere y dónde:
+//   data-figura="moneda" data-lado="izq|dcha|centro"
+// Las figuras están en figuras.js.
+import { quieto, alCambiarMovimiento } from './movimiento.js';
+import { FIGURAS, generar } from './figuras.js';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -21,314 +15,368 @@ precision mediump float;
 #endif
 `;
 
-const CAMPO = PRECISION + `
-uniform float uT;
-uniform float uDesp;
-uniform float uEsc;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
-  return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);
-  for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+const PUNTOS_V = `precision highp float;
+attribute vec4 aA, aB, aR;
+uniform float uTa, uTb, uP, uT, uAsp, uTam, uBrillo;
+uniform vec4 uPos;   // x, y (en pantalla), escala, desorden
+uniform vec3 uGiro;  // x, y, z
+uniform vec3 uRaton; // x, y (en pantalla), fuerza
+uniform vec4 uOnda[3];
+varying vec4 vCol;
+
+mat2 gira(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+
+vec3 forma(vec4 d,float tipo){
+  if(tipo<.5)return d.xyz;
+  if(tipo<1.5){
+    if(d.z<-1.5){ // el núcleo
+      float k=sqrt(1.-d.y*d.y);
+      float q=.36+.018*sin(uT*1.7+d.x*3.+d.y*5.);
+      return vec3(cos(d.x+uT*.25)*k,d.y,sin(d.x+uT*.25)*k)*q;
+    }
+    float n=d.y;
+    float a=d.x+uT*(.42+.055*mod(n*3.,8.));
+    float q=.58+n*.088;
+    vec3 p=vec3(cos(a)*q,0.,sin(a)*q);
+    p.y+=d.z*.012; p.xz*=1.+d.z*.012;
+    p.xy=gira(n*.79+.35)*p.xy;
+    p.yz=gira(n*1.13-.5)*p.yz;
+    return p;
+  }
+  if(tipo<2.5){
+    float x=(fract(d.x+uT*(.018+.006*mod(d.y*5.,8.)))-.5)*7.;
+    float y=(d.y-3.5)*.27;
+    y+=sin(x*1.15+d.y*.55+uT*.5)*.2+d.z*d.z*d.z*.05;
+    return vec3(x,y,cos(x*.9+d.y*.8+uT*.3)*.5);
+  }
+  if(tipo<3.5){
+    float o=.86+.14*sin(uT*1.3+d.x*2.6+d.z*3.);
+    return vec3(d.x,d.y*o-.62,d.z);
+  }
+  float z=1.9-fract(d.y+uT*.012)*6.4;
+  float x=d.x;
+  float y=sin(x*1.1+uT*.55)*.17+sin(z*1.7-uT*.7+x*.5)*.15+sin(x*2.7-z*1.3+uT*.9)*.055;
+  return vec3(x,y-.62,z);
+}
+
+vec3 color(float t){
+  vec3 hondo=vec3(.015,.24,.12),croma=vec3(0.,.78,.32),claro=vec3(.72,1.,.82),magenta=vec3(1.,.16,.52);
+  vec3 c=mix(hondo,croma,clamp(t,0.,1.));
+  c=mix(c,claro,clamp(t-1.,0.,1.));
+  return mix(c,magenta,clamp(t-2.,0.,1.));
+}
+
 void main(){
-  vec2 p=vec2(gl_FragCoord.x,gl_FragCoord.y-uDesp)*uEsc;
-  float t=uT;
-  vec2 q=vec2(fbm(p+vec2(0.,t*.07)),fbm(p+vec2(5.2,1.3)-t*.06));
-  vec2 r=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+t*.05),fbm(p+3.2*q+vec2(8.3,2.8)-t*.04));
-  float f=fbm(p+2.6*r);
-  gl_FragColor=vec4(smoothstep(.32,.82,f),0.,0.,1.);
-}`;
+  // Cada partícula sale y llega a su ritmo; a mitad de camino hace un remolino.
+  float p=smoothstep(aR.x*.45,.55+aR.x*.45,uP);
+  vec3 q=mix(forma(aA,uTa),forma(aB,uTb),p);
+  float viaje=sin(p*3.14159);
+  vec3 g=aR.yzw*2.-1.;
+  q+=viaje*(g*.55+vec3(sin(q.y*3.+aR.z*6.),cos(q.x*3.+aR.y*6.),sin(q.z*3.+aR.w*6.))*.28);
+  q+=uPos.w*g*1.6;
+  q+=vec3(sin(uT*.8+aR.y*40.),cos(uT*.7+aR.z*40.),sin(uT*.9+aR.w*40.))*.006;
 
-const PANTALLA = PRECISION + `
-uniform sampler2D uC;
-uniform vec2 uCR;
-uniform vec2 uP;
-uniform float uCel;
-uniform float uDpr;
-uniform vec3 uR;
-uniform vec4 uO[5];
-uniform vec4 uZ[8];
-uniform float uZf[8];
-uniform vec2 uFoco;
-uniform float uSesgo;
-uniform float uBorde;
-uniform float uT;
-void main(){
-  vec2 px=gl_FragCoord.xy;
-  vec2 g=px/uCel;
-  vec2 id=floor(g);
-  vec2 lc=fract(g)-.5;
-  vec2 ce=(id+.5)*uCel;
-  float f=texture2D(uC,(id+.5)/uCR).r;
-  float luz=texture2D(uC,g/uCR).r;
+  q.xz=gira(uGiro.y)*q.xz;
+  q.yz=gira(uGiro.x)*q.yz;
+  q.xy=gira(uGiro.z)*q.xy;
+  q*=uPos.z;
 
-  vec2 dm=ce-uR.xy;
-  float dd=length(dm);
-  float radio=170.*uDpr;
-  float lente=exp(-dd*dd/(radio*radio))*uR.z;
+  float w=3.4-q.z;
+  vec2 s=q.xy*2.55/max(w,.2);
+  s.x/=uAsp;
+  s+=uPos.xy;
 
-  float onda=0.,frente=0.;
-  for(int i=0;i<5;i++){
-    vec4 o=uO[i];
-    float e=uT-o.z;
-    if(e>0.&&e<3.4){
-      float ra=e*440.*uDpr;
-      float an=46.*uDpr;
-      float x=(length(ce-o.xy)-ra)/an;
-      float fin=(1.-e/3.4)*o.w;
-      onda+=exp(-x*x)*fin;
-      frente+=exp(-(x-1.)*(x-1.)*5.)*fin;
+  // El puntero aparta las partículas; un clic lanza una onda.
+  vec2 dm=(s-uRaton.xy)*vec2(uAsp,1.);
+  float cerca=exp(-dot(dm,dm)*13.)*uRaton.z;
+  s+=normalize(dm+1e-4)*cerca*.13/vec2(uAsp,1.);
+  float golpe=0.;
+  for(int i=0;i<3;i++){
+    float e=uT-uOnda[i].z;
+    if(e>0.&&e<2.6){
+      vec2 dp=(s-uOnda[i].xy)*vec2(uAsp,1.);
+      float l=length(dp),k=exp(-pow(abs(l-e*1.25)*7.,2.))*(1.-e/2.6);
+      golpe+=k; s+=dp/(l+1e-3)*k*.09/vec2(uAsp,1.);
     }
   }
 
-  // Un foco que sigue al titular a la vista y deriva despacio: la luz
-  // siempre pasa por detrás de las letras grandes, en cualquier pantalla.
-  vec2 foco=uFoco+uP.y*vec2(.06*sin(uT*.13),.05*cos(uT*.11));
-  float sesgo=uSesgo*exp(-pow(length((ce-foco)/max(uP.x,uP.y)),2.)*4.);
+  float tono=mix(aA.w,aB.w,p);
+  vec3 c=color(tono);
+  c=mix(c,vec3(.85,1.,.92),clamp(cerca*.7,0.,1.));
+  c=mix(c,vec3(1.,.3,.62),clamp(golpe,0.,1.));
+  float chispa=step(.985,aR.w);
+  float hondura=smoothstep(6.6,2.3,w);
+  float titila=.78+.22*sin(uT*(1.+aR.y*2.)+aR.z*40.);
+  float a=uBrillo*hondura*titila*(.42+.3*min(tono,2.)+chispa*.6+golpe*.8+cerca*.4);
+  vCol=vec4(c,w<.3?0.:a);
+  gl_Position=vec4(s,0.,1.);
+  gl_PointSize=clamp(uTam*(.75+aR.y*.7+chispa*1.6+golpe*1.2)*(3.4/max(w,.2)),1.,22.);
+}`;
 
-  // Zonas de calma: la luz rodea los textos en vez de pasar por debajo.
-  float calma=0.;
-  for(int i=0;i<8;i++){
-    vec4 z=uZ[i];
-    vec2 cz=(z.xy+z.zw)*.5, hz=(z.zw-z.xy)*.5;
-    float d=length(max(abs(ce-cz)-hz,0.));
-    calma=max(calma,uZf[i]*(1.-smoothstep(0.,uBorde*uDpr,d)));
-  }
+const PUNTOS_F = PRECISION + `
+varying vec4 vCol;
+void main(){
+  float d=length(gl_PointCoord-.5)*2.;
+  float a=smoothstep(1.,.35,d)*.75+exp(-d*d*5.)*.5;
+  gl_FragColor=vec4(vCol.rgb*a*vCol.a,1.);
+}`;
 
-  float v=(f+sesgo+lente*.62+onda)*(1.-.85*calma);
-  luz*=1.-.85*calma;
-  vec2 empuje=dd>0.?dm/dd*lente*.2:vec2(0.);
-  float r=mix(.13,.47,smoothstep(.04,1.,v));
-  float aa=1.3/uCel;
-  float punto=smoothstep(r+aa,r-aa,length(lc-empuje));
-
-  vec3 tinta=vec3(.027,.071,.043);
-  vec3 apagado=vec3(.06,.115,.08);
-  vec3 hondo=vec3(.04,.21,.115);
-  vec3 croma=vec3(0.,.753,.294);
-  vec3 claro=vec3(.36,.94,.56);
-  vec3 magenta=vec3(1.,.24,.58);
-
-  vec3 col=mix(apagado,hondo,smoothstep(.06,.3,v));
-  col=mix(col,croma,smoothstep(.58,.95,v));
-  col=mix(col,claro,smoothstep(.98,1.32,v));
-  col=mix(col,magenta,clamp(frente*(1.-calma),0.,1.)*.9);
-
-  vec2 uv=px/uP;
-  float vineta=1.-smoothstep(.38,1.08,length((uv-.5)*vec2(1.2,1.)));
-  vec3 fondo=tinta+croma*(.06*smoothstep(.2,1.,luz)+.08*lente*(1.-calma))+claro*.05*onda*(1.-calma);
-  vec3 c=mix(fondo,col,punto);
-  c=mix(tinta,c,.5+.5*vineta);
+// El aire: oscuro, con luz que nace de la figura y dos velos que se mueven.
+const AIRE_V = 'attribute vec4 aA;void main(){gl_Position=vec4(aA.xy,0.,1.);}';
+const AIRE_F = PRECISION + `
+uniform vec2 uRes; uniform vec2 uLuz; uniform float uT,uBrillo,uDesp;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes*2.-1.;
+  float asp=uRes.x/uRes.y;
+  vec2 p=uv*vec2(asp,1.);
+  vec2 d=p-uLuz*vec2(asp,1.);
+  vec2 v=p*.7+vec2(0.,-uDesp);
+  float velo=n(v+n(v*1.3+uT*.05)*1.6+vec2(uT*.03,-uT*.02));
+  velo=velo*.65+n(v*2.3-uT*.04)*.35;
+  vec3 c=vec3(.012,.031,.021);
+  c+=vec3(0.,.17,.075)*exp(-dot(d,d)*1.15)*(.35+.65*uBrillo);
+  c+=vec3(.004,.075,.04)*smoothstep(.42,.95,velo);
+  c+=vec3(.12,.0,.05)*smoothstep(.55,1.,n(v*.8+7.+uT*.03))*.45;
+  c*=1.-.17*dot(uv,uv);
+  c+=(h(gl_FragCoord.xy+fract(uT))-.5)/150.;
   gl_FragColor=vec4(c,1.);
 }`;
 
-const ONDAS = 5;
+const suave = (x) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
+
+// Cómo se presenta cada figura: escala, inclinación, giro base y vaivén.
+const POSE = {
+  orbita: { e: 1.2, x: 0.35, y: 0, v: 0.35 },
+  carriles: { e: 1.15, x: 0.25, y: 0.1, v: 0.12 },
+  criba: { e: 0.98, x: 0.3, y: 0.6, v: 0.7 },
+  capas: { e: 0.92, x: 0.52, y: 0.65, v: 0.45 },
+  moneda: { e: 0.95, x: 0.12, y: 0, v: 0.95 },
+  barras: { e: 0.95, x: 0.42, y: 0.5, v: 0.4 },
+  anuncios: { e: 1, x: 0.05, y: 0, v: 0.35 },
+  lupa: { e: 1, x: 0.05, y: 0, v: 0.55 },
+  nube: { e: 1, x: 0.15, y: 0, v: 0.5 },
+  gigas: { e: 1, x: 0.05, y: 0, v: 0.6 },
+  terminal: { e: 1, x: 0.08, y: 0, v: 0.6 },
+  terreno: { e: 1.05, x: 0.2, y: 0, v: 0.06 },
+};
 
 export function iniciarFondo() {
   const raiz = document.documentElement;
-  // Lo crea este módulo: sin él no hay ningún hueco vacío en la página.
   const lienzo = document.createElement('canvas');
   lienzo.id = 'fondo';
   lienzo.setAttribute('aria-hidden', 'true');
   document.body.prepend(lienzo);
-  const zonas = [...document.querySelectorAll('.croma')];
-  const gl = lienzo.getContext('webgl', {
-    alpha: false, antialias: false, depth: false, stencil: false,
-    premultipliedAlpha: false, powerPreference: 'low-power',
-  });
+  const gl = lienzo.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
   if (!gl) { raiz.classList.add('sin-fondo'); return; }
 
-  // --- Programas ---
-  const compilar = (tipo, codigo) => {
-    const s = gl.createShader(tipo);
-    gl.shaderSource(s, codigo);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
-  };
-  const vertices = compilar(gl.VERTEX_SHADER, VERTICES);
-  const programa = (codigo, nombres) => {
+  const programa = (v, f) => {
     const p = gl.createProgram();
-    gl.attachShader(p, vertices);
-    gl.attachShader(p, compilar(gl.FRAGMENT_SHADER, codigo));
-    gl.bindAttribLocation(p, 0, 'a');
+    for (const [tipo, codigo] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
+      const sh = gl.createShader(tipo);
+      gl.shaderSource(sh, codigo);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    }
+    ['aA', 'aB', 'aR'].forEach((n, i) => gl.bindAttribLocation(p, i, n));
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u = {};
-    for (const nombre of nombres) u[nombre] = gl.getUniformLocation(p, nombre);
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i += 1) {
+      const { name } = gl.getActiveUniform(p, i);
+      u[name.replace('[0]', '')] = gl.getUniformLocation(p, name);
+    }
     return { p, u };
   };
-  const campo = programa(CAMPO, ['uT', 'uDesp', 'uEsc']);
-  const pantalla = programa(PANTALLA, ['uC', 'uCR', 'uP', 'uCel', 'uDpr', 'uR', 'uO', 'uZ', 'uZf', 'uFoco', 'uSesgo', 'uBorde', 'uT']);
-  const titulares = [document.querySelector('.portada h1'), document.querySelector('.contacto h2')];
-  function foco() {
-    for (const el of titulares) {
-      const r = el?.getBoundingClientRect();
-      if (r && r.bottom > 0 && r.top < innerHeight) return [(r.left + r.width * 0.72) * dpr, H - (r.top + r.height * 0.5) * dpr];
-    }
-    return [W * 0.75, H * 0.6];
-  }
+  const puntos = programa(PUNTOS_V, PUNTOS_F);
+  const aire = programa(AIRE_V, AIRE_F);
 
-  // Textos que el fondo rodea, con cuánta calma pide cada uno.
-  const CALMA = [
-    ['.marca', 0.55], ['.cabecera nav', 0.55], ['.idiomas', 0.55], ['.lema', 0.9],
-    ['.portada-lado', 0.9], ['.contacto-cuerpo > p', 0.9], ['.contacto-cuerpo > div', 0.9], ['.pie', 0.8],
-  ].map(([sel, f]) => [document.querySelector(sel), f]);
-  const zonasCalma = new Float32Array(32), fuerzaCalma = new Float32Array(8);
-  function medirCalma() {
-    const m = celdaCss < 12 ? 6 : 14;
-    CALMA.forEach(([el, f], i) => {
-      const r = el?.getBoundingClientRect();
-      if (!r || !r.width) { zonasCalma.set([-1e5, -1e5, -1e5, -1e5], i * 4); fuerzaCalma[i] = 0; return; }
-      zonasCalma.set([(r.left - m) * dpr, H - (r.bottom + m) * dpr, (r.right + m) * dpr, H - (r.top - m) * dpr], i * 4);
-      fuerzaCalma[i] = f;
+  const memoria = (datos) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, datos, gl.STATIC_DRAW);
+    return b;
+  };
+  const pequena = Math.min(screen.width, innerWidth) < 760;
+  const N = pequena ? 15000 : 38000;
+  const triangulo = memoria(new Float32Array([-1, -1, 0, 0, 3, -1, 0, 0, -1, 3, 0, 0]));
+  const suerte = memoria(Float32Array.from({ length: N * 4 }, Math.random));
+
+  // --- Escenas: una por cada sección con data-figura ---
+  const escenas = [...document.querySelectorAll('[data-figura]')].map((el) => ({
+    el, nombre: el.dataset.figura, lado: el.dataset.lado || 'centro', pose: POSE[el.dataset.figura],
+  }));
+  const figuras = {};
+  const cargar = (nombre) => { figuras[nombre] = memoria(generar(nombre, N)); };
+  escenas.forEach(({ nombre }) => figuras[nombre] || cargar(nombre));
+  // Las figuras con letras se rehacen cuando llega la tipografía.
+  document.fonts.load('900 100px Archivo', '30GB€').then(() => {
+    escenas.forEach(({ nombre }) => {
+      if (FIGURAS[nombre].datos) { gl.deleteBuffer(figuras[nombre]); cargar(nombre); }
     });
-  }
-
-  // Un triángulo que cubre toda la pantalla.
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-  // Textura del campo y el framebuffer que la rellena.
-  const textura = gl.createTexture();
-  const fbo = gl.createFramebuffer();
-  gl.bindTexture(gl.TEXTURE_2D, textura);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (!andando) dibujar();
+  }).catch(() => {});
+  const tapas = [...document.querySelectorAll('[data-tapa]')];
 
   // --- Medidas ---
-  let W = 0, H = 0, dpr = 1, celda = 12, celdaCss = 12, cols = 1, filas = 1;
+  let W = 0, H = 0, vw = 1, vh = 1, dpr = 1, calidad = 1;
   function medir() {
-    const cw = lienzo.clientWidth, ch = lienzo.clientHeight;
-    if (!cw || !ch) return false;
-    dpr = Math.min(window.devicePixelRatio || 1, cw < 760 ? 1.75 : 2);
-    if (cw * ch * dpr * dpr > 4.5e6) dpr = Math.sqrt(4.5e6 / (cw * ch));
-    const w = Math.round(cw * dpr), h = Math.round(ch * dpr);
-    celdaCss = cw < 600 ? 10 : 12;
-    const c = celdaCss * dpr;
-    if (w === W && h === H && c === celda) return true;
-    W = w; H = h; celda = c;
-    lienzo.width = W; lienzo.height = H;
-    cols = Math.ceil(W / celda); filas = Math.ceil(H / celda);
-    gl.bindTexture(gl.TEXTURE_2D, textura);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, filas, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, textura, 0);
-    return true;
+    vw = lienzo.clientWidth; vh = lienzo.clientHeight;
+    if (!vw || !vh) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75) * (calidad < 1 ? 0.75 : 1);
+    if (vw * vh * dpr * dpr > 5e6) dpr = Math.sqrt(5e6 / (vw * vh));
+    W = lienzo.width = Math.round(vw * dpr);
+    H = lienzo.height = Math.round(vh * dpr);
   }
 
-  // --- Estado del puntero y de las ondas ---
-  const raton = { x: -1e4, y: -1e4, ox: -1e4, oy: -1e4, fuerza: 0, objetivo: 0, ultimo: -10 };
-  const ondas = new Float32Array(ONDAS * 4).fill(-100);
-  let siguienteOnda = 0, tiempo = 0;
-  const lanzarOnda = (x, y, fuerza) => {
-    ondas.set([x, y, tiempo, fuerza], siguienteOnda * 4);
-    siguienteOnda = (siguienteOnda + 1) % ONDAS;
+  // Dónde va la figura de una escena, en coordenadas de pantalla (-1 a 1).
+  function lugar({ el, lado, pose, nombre }) {
+    if (nombre === 'terreno') return { x: 0, y: -0.12, e: pose.e, b: 1 };
+    if (nombre === 'carriles') return { x: 0, y: 0, e: pose.e, b: 0.8 };
+    if (vw >= 980) {
+      if (nombre === 'orbita') return { x: 0.4, y: 0.1 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
+      const x = Math.min(0.56, 666 / (vw / 2));
+      return { x: lado === 'izq' ? -x : lado === 'dcha' ? x : 0, y: 0, e: pose.e * (vw / vh < 1.35 ? 0.72 : 0.9), b: 1 };
+    }
+    // En vertical, la figura ocupa el hueco que cada sección deja arriba.
+    if (nombre === 'orbita') return { x: 0.12, y: 0.3 + (scrollY / vh) * 2, e: 0.62, b: 0.95 };
+    const centro = el.getBoundingClientRect().top + vh * 0.25;
+    return { x: 0, y: Math.min(1.5, Math.max(1 - (2 * centro) / vh, -1.4)), e: pose.e * Math.min(0.62, (vw / vh) * 1.08), b: 1 };
+  }
+
+  // --- Estado ---
+  let tiempo = 0, s = -1, brillo = 1, andando = false;
+  const raton = { x: 0, y: 0, ox: 0, oy: 0, f: 0, of: 0, px: 0, py: 0 };
+  const ondas = new Float32Array(12).fill(-99);
+  let turno = 0;
+  const lanzarOnda = (x, y) => { ondas.set([x, y, tiempo, 1], turno * 4); turno = (turno + 1) % 3; };
+
+  // Posición continua en la secuencia: 2,4 es «de la escena 2 a la 3, al 40 %».
+  function destino() {
+    let i = 0, p = 0;
+    for (let k = 1; k < escenas.length; k += 1) {
+      const q = (vh * 0.98 - escenas[k].el.getBoundingClientRect().top) / (vh * 0.62);
+      if (q <= 0) break;
+      if (q < 1) { p = q; break; }
+      i = k;
+    }
+    return Math.min(escenas.length - 1, i + p);
+  }
+
+  const enlazar = (indice, b) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.enableVertexAttribArray(indice);
+    gl.vertexAttribPointer(indice, 4, gl.FLOAT, false, 0, 0);
   };
 
   function dibujar() {
-    const desp = quieto() ? 0 : (scrollY * dpr * 0.35) / celda;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.viewport(0, 0, cols, filas);
-    gl.useProgram(campo.p);
-    gl.uniform1f(campo.u.uT, tiempo * 1.9);
-    gl.uniform1f(campo.u.uDesp, desp);
-    gl.uniform1f(campo.u.uEsc, 0.052 * (celdaCss / 12));
+    if (!W) return;
+    if (s < 0 || quieto()) s = destino();
+    const i = Math.min(escenas.length - 1, Math.floor(s)), j = Math.min(escenas.length - 1, i + 1);
+    const p = s - i, m = suave(p);
+    const A = escenas[i], B = escenas[j], la = lugar(A), lb = lugar(B);
+    const mez = (a, b) => a + (b - a) * m;
+    const x = mez(la.x, lb.x), y = mez(la.y, lb.y);
+
+    // Detrás de los paneles grandes la figura baja la luz para dejar leer.
+    let tapa = 1;
+    for (const el of tapas) {
+      const r = el.getBoundingClientRect();
+      const cubre = Math.min(r.bottom, vh * 0.85) - Math.max(r.top, vh * 0.15);
+      if (cubre > 0) tapa = Math.min(tapa, 1 - 0.62 * Math.min(1, cubre / (vh * 0.5)));
+    }
+    const luz = mez(la.b, lb.b) * tapa;
+    brillo = andando ? brillo + (luz - brillo) * 0.12 : luz;
+
+    gl.viewport(0, 0, W, H);
+    gl.disable(gl.BLEND);
+    gl.useProgram(aire.p);
+    gl.disableVertexAttribArray(1);
+    gl.disableVertexAttribArray(2);
+    enlazar(0, triangulo);
+    gl.uniform2f(aire.u.uRes, W, H);
+    gl.uniform2f(aire.u.uLuz, x, y);
+    gl.uniform1f(aire.u.uT, tiempo % 600);
+    gl.uniform1f(aire.u.uBrillo, brillo);
+    gl.uniform1f(aire.u.uDesp, (scrollY / vh) * 0.35);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, W, H);
-    gl.useProgram(pantalla.p);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, textura);
-    gl.uniform1i(pantalla.u.uC, 0);
-    gl.uniform2f(pantalla.u.uCR, cols, filas);
-    gl.uniform2f(pantalla.u.uP, W, H);
-    gl.uniform1f(pantalla.u.uCel, celda);
-    gl.uniform1f(pantalla.u.uDpr, dpr);
-    gl.uniform3f(pantalla.u.uR, raton.x, raton.y, raton.fuerza);
-    gl.uniform4fv(pantalla.u.uO, ondas);
-    medirCalma();
-    gl.uniform4fv(pantalla.u.uZ, zonasCalma);
-    gl.uniform1fv(pantalla.u.uZf, fuerzaCalma);
-    gl.uniform2fv(pantalla.u.uFoco, foco());
-    gl.uniform1f(pantalla.u.uSesgo, celdaCss < 12 ? 0.55 : 0.28);
-    gl.uniform1f(pantalla.u.uBorde, celdaCss < 12 ? 16 : 64);
-    gl.uniform1f(pantalla.u.uT, tiempo);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(puntos.p);
+    enlazar(0, figuras[A.nombre]);
+    enlazar(1, figuras[B.nombre]);
+    enlazar(2, suerte);
+    const { u } = puntos;
+    gl.uniform1f(u.uTa, FIGURAS[A.nombre].tipo);
+    gl.uniform1f(u.uTb, FIGURAS[B.nombre].tipo);
+    gl.uniform1f(u.uP, p);
+    gl.uniform1f(u.uT, tiempo);
+    gl.uniform1f(u.uAsp, W / H);
+    gl.uniform1f(u.uTam, (pequena ? 2.3 : 2.5) * dpr * Math.max(1, vh / 950));
+    gl.uniform1f(u.uBrillo, brillo * (calidad < 1 ? 1.35 : 1));
+    // Al entrar, las partículas llegan desde todas partes hasta formar la figura.
+    gl.uniform4f(u.uPos, x, y, mez(la.e, lb.e), quieto() ? 0 : (1 - suave(tiempo / 2.1)) ** 2);
+    const vaiven = (q) => q.y + q.v * Math.sin(tiempo * 0.38);
+    gl.uniform3f(u.uGiro, mez(A.pose.x, B.pose.x) - raton.py * 0.16, mez(vaiven(A.pose), vaiven(B.pose)) + raton.px * 0.28, 0);
+    gl.uniform3f(u.uRaton, raton.x, raton.y, raton.f);
+    gl.uniform4fv(u.uOnda, ondas);
+    gl.drawArrays(gl.POINTS, 0, Math.floor(N * calidad));
   }
 
   // --- Interacción ---
-  const interactivo = 'a,button,input,select,textarea,label,summary,[role=group]';
+  const enPantalla = (e) => [(e.clientX / vw) * 2 - 1, 1 - (e.clientY / vh) * 2];
   addEventListener('pointermove', (e) => {
-    if (quieto()) return;
-    raton.ox = e.clientX * dpr;
-    raton.oy = H - e.clientY * dpr;
-    raton.objetivo = 1;
-    raton.ultimo = tiempo;
+    [raton.ox, raton.oy] = enPantalla(e);
+    raton.of = e.pointerType === 'mouse' ? 1 : 0;
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { raton.objetivo = 0; });
+  raiz.addEventListener('pointerleave', () => { raton.of = 0; });
   addEventListener('pointerdown', (e) => {
-    if (quieto() || !e.target.closest?.('.croma') || e.target.closest(interactivo)) return;
-    lanzarOnda(e.clientX * dpr, H - e.clientY * dpr, 1);
-    raton.ultimo = tiempo;
+    if (!quieto() && !e.target.closest?.('a,button,input,select,label')) lanzarOnda(...enPantalla(e));
   }, { passive: true });
 
-  // --- Bucle: solo mientras se ve alguna zona con fondo vivo ---
-  const enVista = new Set();
-  let andando = false, anterior = 0, proximaSola = 2.5;
+  // --- Bucle ---
+  let anterior = 0, lentos = 0, cuadros = 0;
   function cuadro(ahora) {
     if (!andando) return;
-    const dt = Math.min(0.05, (ahora - anterior) / 1000 || 0);
+    const real = (ahora - anterior) / 1000 || 0, dt = Math.min(0.05, real);
     anterior = ahora;
     tiempo += dt;
-
-    // El puntero llega con suavidad y se apaga si se queda quieto.
-    if (tiempo - raton.ultimo > 1.6) raton.objetivo = 0;
-    const k = 1 - Math.exp(-dt * 9);
-    raton.x = raton.fuerza < 0.01 ? raton.ox : raton.x + (raton.ox - raton.x) * k;
-    raton.y = raton.fuerza < 0.01 ? raton.oy : raton.y + (raton.oy - raton.y) * k;
-    raton.fuerza += (raton.objetivo - raton.fuerza) * (1 - Math.exp(-dt * 4));
-
-    // Si nadie toca nada, de vez en cuando sale una onda sola.
-    if (tiempo > proximaSola && tiempo - raton.ultimo > 5) {
-      lanzarOnda(W * (0.35 + Math.random() * 0.6), H * (0.25 + Math.random() * 0.6), 0.7);
-      proximaSola = tiempo + 6 + Math.random() * 4;
-    }
-
+    const k = 1 - Math.exp(-dt * 8);
+    raton.x += (raton.ox - raton.x) * k;
+    raton.y += (raton.oy - raton.y) * k;
+    raton.px += (raton.ox - raton.px) * k * 0.4;
+    raton.py += (raton.oy - raton.py) * k * 0.4;
+    raton.f += (raton.of - raton.f) * k;
+    s += (destino() - s) * (1 - Math.exp(-dt * 7));
     dibujar();
+    // Si el equipo va justo, menos partículas y menos resolución.
+    if (cuadros < 150 && real < 0.5) {
+      cuadros += 1;
+      if (real > 0.03) lentos += 1;
+      if (cuadros === 150 && lentos > 75) { calidad = 0.5; medir(); }
+    }
     requestAnimationFrame(cuadro);
   }
   function decidir() {
-    const debe = enVista.size > 0 && !document.hidden && !quieto();
-    if (debe && !andando) { andando = true; anterior = performance.now(); requestAnimationFrame(cuadro); }
-    else if (!debe) andando = false;
+    const debe = !document.hidden && !quieto();
+    if (debe && !andando) {
+      andando = true;
+      anterior = performance.now();
+      requestAnimationFrame(cuadro);
+    } else if (!debe) andando = false;
   }
-  const observador = new IntersectionObserver((entradas) => {
-    for (const e of entradas) e.isIntersecting ? enVista.add(e.target) : enVista.delete(e.target);
-    decidir();
-  });
-  zonas.forEach((z) => observador.observe(z));
   document.addEventListener('visibilitychange', decidir);
   new ResizeObserver(() => { medir(); if (!andando) dibujar(); }).observe(lienzo);
-  addEventListener('scroll', () => { if (!andando && enVista.size) dibujar(); }, { passive: true });
-
-  lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); andando = false; raiz.classList.replace('con-fondo', 'sin-fondo'); });
-
-  // Quieta: un fotograma fijo. Al activarla, arranca con una onda.
-  alCambiarMovimiento(() => {
-    if (quieto()) { raton.fuerza = raton.objetivo = 0; ondas.fill(-100); }
-    else lanzarOnda(W * 0.72, H * 0.42, 1);
-    decidir();
-    dibujar();
-  });
+  addEventListener('scroll', () => { if (!andando) dibujar(); }, { passive: true });
+  alCambiarMovimiento(() => { raton.f = 0; decidir(); dibujar(); });
+  lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); andando = false; raiz.classList.add('sin-fondo'); });
 
   medir();
-  if (quieto()) tiempo = 7; else lanzarOnda(W * 0.72, H * 0.42, 1);
+  if (quieto()) tiempo = 5;
   dibujar();
-  raiz.classList.add('con-fondo');
+  decidir();
 }
