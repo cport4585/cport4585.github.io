@@ -14,6 +14,7 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `src/js/configuracion.js` | **Nombre y enlace del proyecto principal.** Es el único sitio donde se cambian |
 | `src/js/textos.js` | Traducción al inglés y textos de las demostraciones en los dos idiomas |
 | `src/js/idioma.js` | Selector de idioma |
+| `src/js/movimiento.js` | Si la página se anima o no: ajuste del sistema y botón de la portada |
 | `src/js/fondo.js` | Fondo vivo con WebGL detrás de las zonas `.croma` |
 | `src/js/demo-agentes.js` | Mesa de edición con el planificador y los 8 agentes |
 | `src/js/demo-instalador.js` | Simulación del instalador de Arch Linux |
@@ -24,6 +25,9 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `.agent/engram.md` | Memoria: normas, decisiones y estado |
 | `.agent/skills/` | Recetas: probar en local y redactar textos |
 | `.agent/specs/` | Diseño de la web actual |
+
+## Antes de publicar
+Ejecuta `python3 herramientas/versionar.py`. Pone la misma versión a todos los estilos y módulos para que nadie reciba la página nueva con archivos viejos guardados en su navegador. Con `--comprobar` avisa si falta hacerlo.
 
 ## Al terminar
 Actualiza `.agent/engram.md` si cambia una norma, una decisión o el estado del proyecto.

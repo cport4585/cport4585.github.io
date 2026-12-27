@@ -10,6 +10,8 @@
 //
 // Solo se dibuja mientras alguna zona con fondo vivo está en pantalla.
 
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=5d1d3fe94b';
+
 const VERTICES = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -122,11 +124,15 @@ void main(){
 
 const ONDAS = 5;
 
-export function iniciarFondo(quieto) {
+export function iniciarFondo() {
   const raiz = document.documentElement;
-  const lienzo = document.getElementById('fondo');
+  // Lo crea este módulo: sin él no hay ningún hueco vacío en la página.
+  const lienzo = document.createElement('canvas');
+  lienzo.id = 'fondo';
+  lienzo.setAttribute('aria-hidden', 'true');
+  document.body.prepend(lienzo);
   const zonas = [...document.querySelectorAll('.croma')];
-  const gl = lienzo?.getContext('webgl', {
+  const gl = lienzo.getContext('webgl', {
     alpha: false, antialias: false, depth: false, stencil: false,
     premultipliedAlpha: false, powerPreference: 'low-power',
   });
@@ -225,11 +231,11 @@ export function iniciarFondo(quieto) {
   };
 
   function dibujar() {
-    const desp = quieto ? 0 : (scrollY * dpr * 0.35) / celda;
+    const desp = quieto() ? 0 : (scrollY * dpr * 0.35) / celda;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.viewport(0, 0, cols, filas);
     gl.useProgram(campo.p);
-    gl.uniform1f(campo.u.uT, tiempo);
+    gl.uniform1f(campo.u.uT, tiempo * 1.9);
     gl.uniform1f(campo.u.uDesp, desp);
     gl.uniform1f(campo.u.uEsc, 0.052 * (celdaCss / 12));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -251,24 +257,15 @@ export function iniciarFondo(quieto) {
     gl.uniform1fv(pantalla.u.uZf, fuerzaCalma);
     gl.uniform2fv(pantalla.u.uFoco, foco());
     gl.uniform1f(pantalla.u.uSesgo, celdaCss < 12 ? 0.55 : 0.28);
-    gl.uniform1f(pantalla.u.uBorde, celdaCss < 12 ? 16 : 34);
+    gl.uniform1f(pantalla.u.uBorde, celdaCss < 12 ? 16 : 64);
     gl.uniform1f(pantalla.u.uT, tiempo);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  // Sin animación: un único fotograma bonito, repintado solo al cambiar de tamaño.
-  if (quieto) {
-    tiempo = 14;
-    const pintar = () => { if (medir()) dibujar(); };
-    pintar();
-    new ResizeObserver(pintar).observe(lienzo);
-    raiz.classList.add('con-fondo');
-    return;
   }
 
   // --- Interacción ---
   const interactivo = 'a,button,input,select,textarea,label,summary,[role=group]';
   addEventListener('pointermove', (e) => {
+    if (quieto()) return;
     raton.ox = e.clientX * dpr;
     raton.oy = H - e.clientY * dpr;
     raton.objetivo = 1;
@@ -276,7 +273,7 @@ export function iniciarFondo(quieto) {
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { raton.objetivo = 0; });
   addEventListener('pointerdown', (e) => {
-    if (!e.target.closest?.('.croma') || e.target.closest(interactivo)) return;
+    if (quieto() || !e.target.closest?.('.croma') || e.target.closest(interactivo)) return;
     lanzarOnda(e.clientX * dpr, H - e.clientY * dpr, 1);
     raton.ultimo = tiempo;
   }, { passive: true });
@@ -307,7 +304,7 @@ export function iniciarFondo(quieto) {
     requestAnimationFrame(cuadro);
   }
   function decidir() {
-    const debe = enVista.size > 0 && !document.hidden;
+    const debe = enVista.size > 0 && !document.hidden && !quieto();
     if (debe && !andando) { andando = true; anterior = performance.now(); requestAnimationFrame(cuadro); }
     else if (!debe) andando = false;
   }
@@ -322,8 +319,16 @@ export function iniciarFondo(quieto) {
 
   lienzo.addEventListener('webglcontextlost', (e) => { e.preventDefault(); andando = false; raiz.classList.replace('con-fondo', 'sin-fondo'); });
 
+  // Quieta: un fotograma fijo. Al activarla, arranca con una onda.
+  alCambiarMovimiento(() => {
+    if (quieto()) { raton.fuerza = raton.objetivo = 0; ondas.fill(-100); }
+    else lanzarOnda(W * 0.72, H * 0.42, 1);
+    decidir();
+    dibujar();
+  });
+
   medir();
-  lanzarOnda(W * 0.72, H * 0.42, 1);
+  if (quieto()) tiempo = 7; else lanzarOnda(W * 0.72, H * 0.42, 1);
   dibujar();
   raiz.classList.add('con-fondo');
 }

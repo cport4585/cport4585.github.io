@@ -112,7 +112,6 @@ input[type=range]::-webkit-slider-thumb {
 }
 input[type=range]::-moz-range-thumb { width: 14px; height: 28px; border: 0; border-radius: 3px; background: var(--tirador); }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+/* .quieto: lo pone el <head> según el sistema o el botón de la portada. */
+html.quieto { scroll-behavior: auto; }
+html.quieto *, html.quieto *::before, html.quieto *::after { animation: none !important; transition: none !important; }

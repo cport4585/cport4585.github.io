@@ -1,6 +1,7 @@
 // Demostraciones pequeñas. Todos los datos son inventados y la página lo dice.
-import { texto, numero, alCambiarIdioma } from './idioma.js';
-import { ESCRITORIOS } from './escritorios.js';
+import { texto, numero, alCambiarIdioma } from './idioma.js?v=5d1d3fe94b';
+import { quieto } from './movimiento.js?v=5d1d3fe94b';
+import { ESCRITORIOS } from './escritorios.js?v=5d1d3fe94b';
 
 const $ = (id) => document.getElementById(id);
 
@@ -148,7 +149,7 @@ export function iniciarBuscador() {
   alCambiarIdioma(() => { opciones(); pintar(); });
 }
 
-export function iniciarVigia(quieto) {
+export function iniciarVigia() {
   const racks = $('racks'), boton = $('vigia-boton'), estado = $('vigia-estado');
   racks.innerHTML = '<div><i></i><i></i><i></i><i></i><i></i></div>'.repeat(6);
   const luces = [...racks.querySelectorAll('i')];
@@ -169,7 +170,7 @@ export function iniciarVigia(quieto) {
     luces.forEach((l) => l.classList.remove('libre'));
     clave = 'or.mirando';
     decir();
-    if (quieto) { terminar(); return; }
+    if (quieto()) { terminar(); return; }
     luces.forEach((l, i) => setTimeout(() => l.classList.add('mirado'), Math.floor(i / 5) * 130));
     setTimeout(terminar, 1050);
   });

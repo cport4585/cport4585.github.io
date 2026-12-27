@@ -1,6 +1,7 @@
 // Simulación del instalador de Arch: cada respuesta cambia el disco y la pantalla.
-import { texto, alCambiarIdioma } from './idioma.js';
-import { ESCRITORIOS } from './escritorios.js';
+import { texto, alCambiarIdioma } from './idioma.js?v=5d1d3fe94b';
+import { quieto } from './movimiento.js?v=5d1d3fe94b';
+import { ESCRITORIOS } from './escritorios.js?v=5d1d3fe94b';
 
 const NOMBRES = { gnome: 'GNOME', kde: 'KDE Plasma', xfce: 'XFCE', hyprland: 'Hyprland', i3: 'i3' };
 const PREGUNTAS = [
@@ -10,7 +11,7 @@ const PREGUNTAS = [
   { id: 'escritorio', opciones: ['gnome', 'kde', 'xfce', 'hyprland', 'i3'], rotulo: (o) => NOMBRES[o] },
 ];
 
-export function iniciarInstalador(quieto) {
+export function iniciarInstalador() {
   const form = document.getElementById('arch-form');
   const pantalla = document.getElementById('arch-pantalla');
   const disco = document.getElementById('arch-disco');
@@ -72,7 +73,7 @@ export function iniciarInstalador(quieto) {
     paso += 1;
     hechos = 0;
     if (paso === 4) {
-      if (quieto) { hechos = tareas().length; } else {
+      if (quieto()) { hechos = tareas().length; } else {
         clearInterval(reloj);
         reloj = setInterval(() => {
           hechos += 1;

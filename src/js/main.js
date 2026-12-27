@@ -1,17 +1,16 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js';
-import { iniciarFondo } from './fondo.js';
-import { iniciarAgentes } from './demo-agentes.js';
-import { iniciarInstalador } from './demo-instalador.js';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=5d1d3fe94b';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=5d1d3fe94b';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=5d1d3fe94b';
+import { iniciarFondo } from './fondo.js?v=5d1d3fe94b';
+import { iniciarAgentes } from './demo-agentes.js?v=5d1d3fe94b';
+import { iniciarInstalador } from './demo-instalador.js?v=5d1d3fe94b';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js';
-
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+} from './demos.js?v=5d1d3fe94b';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
-const probar = (fn) => { try { fn(quieto); } catch (error) { console.error(error); } };
+const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
 
 [
   iniciarFondo, iniciarArchivos, iniciarAgentes, iniciarRespuestas, iniciarInstalador, iniciarFinanzas,
@@ -32,6 +31,16 @@ alCambiarIdioma(() => {
     boton.hidden = false;
   }
 });
+
+// Botón para activar o parar las animaciones.
+const botonMovimiento = document.getElementById('boton-movimiento');
+const rotularMovimiento = () => {
+  botonMovimiento.textContent = texto(quieto() ? 'mov.activar' : 'mov.parar');
+  botonMovimiento.classList.toggle('activar', quieto());
+};
+botonMovimiento.addEventListener('click', cambiarMovimiento);
+alCambiarMovimiento(rotularMovimiento);
+alCambiarIdioma(rotularMovimiento);
 
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {

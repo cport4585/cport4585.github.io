@@ -10,6 +10,7 @@ export const INGLES = {
 
   'portada.lema': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools.',
   'portada.quien': 'Self-taught software developer with a background in social integration and customer service. Based in Palma de Mallorca, Spain.',
+  'movimiento.parar': 'Stop animation',
   'hero.1': 'Software',
   'hero.2': 'developer',
   'portada.escribeme': 'Email me',
@@ -125,7 +126,7 @@ export const INGLES = {
   'her.video': 'Video and APIs',
   'her.video.d': 'FFmpeg, OpenCV, Whisper and the Shopify, Meta and Telegram APIs.',
   'her.idiomas': 'Spoken',
-  'her.idiomas.d': 'Spanish and Catalan, native. English, C1. German, B1.',
+  'her.idiomas.d': 'Spanish and Catalan, native. English, C1. German, B1 for understanding, A2 for speaking and writing.',
 
   'con.titulo': 'Tell me what you want to build',
   'con.texto': 'Have a project or a role in mind? Drop me a line.',
@@ -139,6 +140,7 @@ export const DINAMICOS = {
     'titulo': 'Irene Portales Crespí, desarrolladora de sistemas multiagente y automatización',
     'descripcion': 'Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.',
     'correo.asunto': 'Hola, Irene. He visto tu portfolio',
+    'mov.parar': 'Parar animación', 'mov.activar': 'Activar animación',
     'copiado': 'Copiado',
     'copiar.no': 'No se ha podido copiar. El correo es ireportales@gmail.com',
 
@@ -241,6 +243,7 @@ export const DINAMICOS = {
     'titulo': 'Irene Portales Crespí, developer of multi-agent systems and automation',
     'descripcion': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools. Palma de Mallorca, Spain.',
     'correo.asunto': 'Hi Irene, I have seen your portfolio',
+    'mov.parar': 'Stop animation', 'mov.activar': 'Play animation',
     'copiado': 'Copied',
     'copiar.no': 'Could not copy. The address is ireportales@gmail.com',
 

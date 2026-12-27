@@ -1,7 +1,8 @@
 // Mesa de edición: un planificador reparte el trabajo entre 8 agentes.
 // Todo se calcula a partir del instante t, así que se puede avanzar, retroceder
 // y provocar fallos sin guardar estados intermedios.
-import { texto, alCambiarIdioma } from './idioma.js';
+import { texto, alCambiarIdioma } from './idioma.js?v=5d1d3fe94b';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=5d1d3fe94b';
 
 // Los 8 agentes de ClipReactor (clipreactor/agents/ en su repositorio). El respaldo no
 // tiene tarea propia: solo entra cuando la verificación marca un fallo.
@@ -53,7 +54,7 @@ function planificar(fallos) {
 const tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const suave = (x) => x * x * (3 - 2 * x);
 
-export function iniciarAgentes(quieto) {
+export function iniciarAgentes() {
   const pistas = document.getElementById('pistas');
   const boton = document.getElementById('agentes-play');
   const botonFallo = document.getElementById('agentes-fallo');
@@ -64,7 +65,7 @@ export function iniciarAgentes(quieto) {
 
   const fallos = new Set();
   let plan = planificar(fallos);
-  let t = quieto ? 46 : 0;
+  let t = quieto() ? 46 : 0;
   let andando = false;
   let anterior = 0;
   let marcas = [];
@@ -234,11 +235,11 @@ export function iniciarAgentes(quieto) {
     construir();
     const primero = plan.bloques.find((b) => b.id === id);
     t = fallos.has(id) ? Math.max(0, primero.ini - 0.5) : Math.min(t, plan.total);
-    if (quieto && fallos.has(id)) t = primero.visto + 0.5;
+    if (quieto() && fallos.has(id)) t = primero.visto + 0.5;
     pintar();
     rotular();
     aviso.textContent = texto(fallos.has(id) ? 'ag.avisofallo' : 'ag.avisobien', { e: texto('el.' + id) });
-    if (!quieto && fallos.has(id)) arrancar();
+    if (!quieto() && fallos.has(id)) arrancar();
   }
   pistas.addEventListener('click', (e) => {
     const id = e.target.closest?.('.bloque')?.dataset.id;
@@ -261,11 +262,19 @@ export function iniciarAgentes(quieto) {
   alCambiarIdioma(() => { construir(); pintar(); rotular(); });
 
   // Empieza sola al verse, se detiene al salir de la pantalla y nunca se repite sin permiso.
-  if (!quieto) {
-    let pausadaPorVista = false;
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && (!tocado || pausadaPorVista) && t < plan.total) { pausadaPorVista = false; arrancar(); }
-      else if (!e.isIntersecting && andando) { pausadaPorVista = true; parar(); }
-    }, { threshold: 0.25 }).observe(pistas);
-  }
+  let pausadaPorVista = false, visible = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !quieto() && (!tocado || pausadaPorVista) && t < plan.total) { pausadaPorVista = false; arrancar(); }
+    else if (!visible && andando) { pausadaPorVista = true; parar(); }
+  }, { threshold: 0.25 }).observe(pistas);
+
+  // Botón de la portada: al parar se detiene; al activar empieza desde el principio.
+  alCambiarMovimiento(() => {
+    if (quieto()) { parar(); return; }
+    if (tocado) return;
+    t = 0;
+    pintar();
+    if (visible) arrancar();
+  });
 }

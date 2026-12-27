@@ -34,20 +34,22 @@
       if (i !== 'es' && i !== 'en') i = /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
       r.dataset.idioma = i;
       r.classList.add('js');
+      // Quieta si el sistema pide menos movimiento, salvo que se haya elegido otra cosa con el botón.
+      var m; try { m = localStorage.getItem('movimiento'); } catch (e) { }
+      if (m ? m === 'no' : matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('quieto');
       if (i === 'en') { r.classList.add('traduciendo'); setTimeout(function () { r.classList.remove('traduciendo'); }, 2000); }
     })();
   </script>
 
   <link rel="preload" href="src/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/css/variables.css">
-  <link rel="stylesheet" href="src/css/base.css">
-  <link rel="stylesheet" href="src/css/secciones.css">
-  <link rel="stylesheet" href="src/css/demos.css">
-  <script type="module" src="src/js/main.js"></script>
+  <link rel="stylesheet" href="src/css/variables.css?v=5d1d3fe94b">
+  <link rel="stylesheet" href="src/css/base.css?v=5d1d3fe94b">
+  <link rel="stylesheet" href="src/css/secciones.css?v=5d1d3fe94b">
+  <link rel="stylesheet" href="src/css/demos.css?v=5d1d3fe94b">
+  <script type="module" src="src/js/main.js?v=5d1d3fe94b"></script>
 </head>
 
 <body>
-  <canvas id="fondo" aria-hidden="true"></canvas>
   <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
   <header class="cabecera banda croma">
@@ -76,6 +78,7 @@
           <p class="acciones">
             <a class="boton" href="#contacto" data-t="portada.escribeme">Escríbeme</a>
             <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>
+            <button type="button" class="boton-movimiento" id="boton-movimiento" data-t="movimiento.parar">Parar animación</button>
           </p>
         </div>
       </div>
@@ -351,7 +354,7 @@
         </div>
         <div>
           <dt data-t="her.idiomas">Idiomas</dt>
-          <dd data-t="her.idiomas.d">Castellano y catalán, nativos. Inglés, C1. Alemán, B1.</dd>
+          <dd data-t="her.idiomas.d">Castellano y catalán, nativos. Inglés, C1. Alemán, B1 de comprensión y A2 al hablar y escribir.</dd>
         </div>
       </dl>
     </section>
