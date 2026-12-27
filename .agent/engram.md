@@ -8,7 +8,8 @@
 5. **Accesible.** Todo se maneja con teclado, contraste AA y sin animaciones para quien las desactiva. Sin sonido.
 
 ## Decisiones
-* **Dirección visual «croma» (diciembre de 2026).** El verde de los platós de vídeo une el proyecto principal con la terminal. Tinta casi negra y blanco de apoyo. El magenta se reserva para fallos y avisos. Sustituye a la estética neón anterior.
+* **Dirección visual «croma» (diciembre de 2026).** Como en un plató, la pantalla verde se sustituye por otra imagen: un fondo vivo con WebGL (`src/js/fondo.js`), una pantalla de puntos de luz donde fluye un campo de ruido. Tinta casi negra de base, el verde croma como luz y en los botones, y el magenta solo para fallos, avisos y el borde de las ondas.
+* **Fondo vivo:** un lienzo fijo detrás de toda la página; las zonas `.croma` (cabecera, portada, contacto y pie) son transparentes y lo dejan ver. Dos pasadas: el campo se calcula por celda en una textura pequeña y luego se dibuja un punto por celda. El puntero hace de lente, un clic lanza una onda, el foco de luz sigue al titular visible y la luz rodea los párrafos (zonas de calma) para que se lean bien. Solo se dibuja mientras alguna zona `.croma` está en pantalla. Con movimiento reducido es un fotograma fijo, y sin WebGL queda un degradado oscuro.
 * **Tipografía:** Archivo, con anchura variable, y Martian Mono solo para código. Las dos están en el repositorio con su licencia.
 * **La mesa de agentes se calcula entera a partir del instante `t`.** Por eso se puede avanzar, retroceder y provocar fallos sin estados intermedios.
 * **Los 8 agentes de la demo son los de verdad** (carpeta `clipreactor/agents/` de ClipReactor). El respaldo solo aparece cuando hay un fallo. Los tiempos son ilustrativos, y así lo dice la página.

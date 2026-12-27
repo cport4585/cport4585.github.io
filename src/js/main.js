@@ -1,5 +1,6 @@
 import { PROYECTO_PRINCIPAL } from './configuracion.js';
 import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js';
+import { iniciarFondo } from './fondo.js';
 import { iniciarAgentes } from './demo-agentes.js';
 import { iniciarInstalador } from './demo-instalador.js';
 import {
@@ -13,7 +14,7 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const probar = (fn) => { try { fn(quieto); } catch (error) { console.error(error); } };
 
 [
-  iniciarArchivos, iniciarAgentes, iniciarRespuestas, iniciarInstalador, iniciarFinanzas,
+  iniciarFondo, iniciarArchivos, iniciarAgentes, iniciarRespuestas, iniciarInstalador, iniciarFinanzas,
   iniciarTiendas, iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
 ].forEach(probar);
 

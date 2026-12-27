@@ -34,8 +34,8 @@ h1 span { display: block; }
 @media (min-width: 900px) { .portada-texto { grid-template-columns: 7fr 4fr; gap: 6vw; } }
 
 /* ---------- Proyecto principal ---------- */
-.mesa-marco { background: linear-gradient(var(--croma) 62%, var(--papel) 0); }
-.mesa { background: var(--tinta); color: #fff; border-radius: 6px; padding: clamp(18px, 2.2vw, 32px); }
+.mesa-marco { background: linear-gradient(transparent 62%, var(--papel) 0); }
+.mesa { background: var(--tinta); color: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #23392c, 0 30px 80px -30px rgba(0,0,0,.6); padding: clamp(18px, 2.2vw, 32px); }
 .mesa-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 20px; }
 .mesa h2 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
 .mesa-antetitulo { color: var(--croma-claro); font-weight: 600; margin-bottom: 4px; }
@@ -117,3 +117,19 @@ h1 span { display: block; }
   .mesa-marco { padding-inline: 0; background: none; }
   .mesa { border-radius: 0; padding: 24px 18px; }
 }
+
+/* ---------- Zonas sobre el fondo vivo ---------- */
+.principal-detalle, .mas, .herramientas { background: var(--papel); }
+.croma :focus-visible { outline-color: #fff; }
+.croma :is(h1, h2, p, .marca, nav a, .correo) { text-shadow: 0 0 28px rgba(7, 18, 11, .95), 0 0 10px rgba(7, 18, 11, .7); }
+.portada-lado > p:first-child { color: #d3ddd6; }
+.croma .boton { background: var(--croma); border-color: var(--croma); color: var(--tinta); text-shadow: none; }
+.croma .boton-linea { background: rgba(7, 18, 11, .35); border-color: #fff; color: #fff; }
+@media (hover: hover) {
+  .croma .boton:hover { background: #fff; border-color: #fff; color: var(--tinta); }
+  .croma .boton-linea:hover { background: #fff; color: var(--tinta); }
+}
+.croma .idiomas { border-color: #fff; background: rgba(7, 18, 11, .35); }
+.croma .idiomas button[aria-pressed=true] { background: #fff; color: var(--tinta); text-shadow: none; }
+.croma .correo { text-decoration-color: var(--croma); }
+@media (max-width: 759px) { .mesa { box-shadow: 0 -1px 0 #23392c; } }
