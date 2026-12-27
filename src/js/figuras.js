@@ -115,15 +115,19 @@ export const FIGURAS = {
   barras: {
     tipo: 3,
     punto(r) {
-      const nx = 9, nz = 5, i = Math.floor(r() * nx), j = Math.floor(r() * nz);
+      const nx = 7, nz = 4, i = Math.floor(r() * nx), j = Math.floor(r() * nz);
       const ruido = Math.abs(Math.sin(i * 12.9 + j * 78.2)) * 0.32;
-      const alto = 0.14 + (i / (nx - 1)) ** 1.6 * 1.15 * (0.62 + ruido) + ruido * 0.25;
-      const b = 0.082, x0 = (i / (nx - 1) - 0.5) * 2.1, z0 = (j / (nz - 1) - 0.5) * 1.15;
+      const alto = 0.12 + (i / (nx - 1)) ** 1.5 * 1.2 * (0.7 + ruido) + ruido * 0.22;
+      const b = 0.1, x0 = (i / (nx - 1) - 0.5) * 2, z0 = (j / (nz - 1) - 0.5) * 1.05;
       const s = () => (r() < 0.5 ? -b : b), u = (r() * 2 - 1) * b;
       const viva = j === 2;
-      if (r() < 0.55) return [x0 + s(), r() * alto, z0 + s(), viva ? 1.5 : 0.6];
+      if (r() < 0.3) return [x0 + s(), r() * alto, z0 + s(), viva ? 1.9 : 1.2];
+      if (r() < 0.45) { // caras
+        const [x, z] = r() < 0.5 ? [u, s()] : [s(), u];
+        return [x0 + x, r() * alto, z0 + z, viva ? 0.9 : 0.35];
+      }
       const [x, z] = r() < 0.5 ? [u, s()] : [s(), u];
-      return [x0 + x, r() < 0.82 ? alto : 0, z0 + z, viva ? 2 : 1.15];
+      return [x0 + x, r() < 0.82 ? alto : 0, z0 + z, viva ? 2 : 1.3];
     },
   },
   // 5.000 anuncios en una pared curva; unos pocos cumplen las reglas.

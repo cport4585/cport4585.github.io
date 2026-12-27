@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=5d1d3fe94b';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=5d1d3fe94b';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=5d1d3fe94b';
-import { iniciarFondo } from './fondo.js?v=5d1d3fe94b';
-import { iniciarAgentes } from './demo-agentes.js?v=5d1d3fe94b';
-import { iniciarInstalador } from './demo-instalador.js?v=5d1d3fe94b';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=caabf8144d';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=caabf8144d';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=caabf8144d';
+import { iniciarFondo } from './fondo.js?v=caabf8144d';
+import { iniciarAgentes } from './demo-agentes.js?v=caabf8144d';
+import { iniciarInstalador } from './demo-instalador.js?v=caabf8144d';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=5d1d3fe94b';
+} from './demos.js?v=caabf8144d';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
@@ -35,12 +35,31 @@ alCambiarIdioma(() => {
 // Botón para activar o parar las animaciones.
 const botonMovimiento = document.getElementById('boton-movimiento');
 const rotularMovimiento = () => {
-  botonMovimiento.textContent = texto(quieto() ? 'mov.activar' : 'mov.parar');
+  const rotulo = texto(quieto() ? 'mov.activar' : 'mov.parar');
+  botonMovimiento.setAttribute('aria-label', rotulo);
+  botonMovimiento.title = rotulo;
   botonMovimiento.classList.toggle('activar', quieto());
 };
 botonMovimiento.addEventListener('click', cambiarMovimiento);
 alCambiarMovimiento(rotularMovimiento);
 alCambiarIdioma(rotularMovimiento);
+
+// Los bloques que quedan más abajo entran con suavidad al llegar a ellos.
+if (!quieto()) {
+  const entrada = new IntersectionObserver((vistos) => {
+    for (const { target, isIntersecting } of vistos) {
+      if (!isIntersecting) continue;
+      target.classList.add('visto');
+      target.classList.remove('por-ver');
+      entrada.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const el of document.querySelectorAll('.columna > *, .mesa, .principal-resumen, .principal-partes > div, .instalador, .contacto h2, .contacto-cuerpo > *')) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.classList.add('por-ver');
+    entrada.observe(el);
+  }
+}
 
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {

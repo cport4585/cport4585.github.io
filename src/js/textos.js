@@ -10,7 +10,7 @@ export const INGLES = {
 
   'portada.lema': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools.',
   'portada.quien': 'Self-taught software developer with a background in social integration and customer service. Based in Palma de Mallorca, Spain.',
-  'movimiento.parar': 'Stop animation',
+  'destacado.que': 'My main project: 8 AI agents that turn ideas into published videos.',
   'hero.1': 'Software',
   'hero.2': 'developer',
   'portada.escribeme': 'Email me',

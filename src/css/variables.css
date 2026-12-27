@@ -1,4 +1,4 @@
-/* Croma: el verde de los platós de vídeo, tinta casi negra y blanco.
+/* Croma: el verde de los platós de vídeo como luz, sobre tinta casi negra.
    El magenta, su opuesto, se reserva para los fallos y los avisos. */
 @font-face {
   font-family: 'Archivo';
@@ -16,16 +16,15 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   --croma: #00c04b;
   --croma-claro: #5cf08f;
   --croma-hondo: #00602a;
   --tinta: #07120b;
   --tinta-2: #112018;
   --tinta-3: #27392e;
-  --papel: #ffffff;
-  --niebla: #e4ebe6;
-  --gris: #4b5a50;
+  --celda: #182b20;
+  --borde: #45634f;
   --gris-claro: #a9bbaf;
   --magenta: #ff3d94;
 

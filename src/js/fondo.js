@@ -5,8 +5,8 @@
 // Cada sección dice en el HTML qué figura quiere y dónde:
 //   data-figura="moneda" data-lado="izq|dcha|centro"
 // Las figuras están en figuras.js.
-import { quieto, alCambiarMovimiento } from './movimiento.js';
-import { FIGURAS, generar } from './figuras.js';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=caabf8144d';
+import { FIGURAS, generar } from './figuras.js?v=caabf8144d';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -31,7 +31,7 @@ vec3 forma(vec4 d,float tipo){
   if(tipo<1.5){
     if(d.z<-1.5){ // el núcleo
       float k=sqrt(1.-d.y*d.y);
-      float q=.36+.018*sin(uT*1.7+d.x*3.+d.y*5.);
+      float q=.37+.012*sin(uT*1.7+d.y*9.)+.006*sin(d.x*8.+uT);
       return vec3(cos(d.x+uT*.25)*k,d.y,sin(d.x+uT*.25)*k)*q;
     }
     float n=d.y;
@@ -107,7 +107,7 @@ void main(){
   float chispa=step(.985,aR.w);
   float hondura=smoothstep(6.6,2.3,w);
   float titila=.78+.22*sin(uT*(1.+aR.y*2.)+aR.z*40.);
-  float a=uBrillo*hondura*titila*(.42+.3*min(tono,2.)+chispa*.6+golpe*.8+cerca*.4);
+  float a=min(uBrillo,2.)*hondura*titila*(.42+.3*min(tono,2.)+chispa*.6+golpe*.8+cerca*.4);
   vCol=vec4(c,w<.3?0.:a);
   gl_Position=vec4(s,0.,1.);
   gl_PointSize=clamp(uTam*(.75+aR.y*.7+chispa*1.6+golpe*1.2)*(3.4/max(w,.2)),1.,22.);
@@ -149,18 +149,18 @@ const suave = (x) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 
 
 // Cómo se presenta cada figura: escala, inclinación, giro base y vaivén.
 const POSE = {
-  orbita: { e: 1.2, x: 0.35, y: 0, v: 0.35 },
-  carriles: { e: 1.15, x: 0.25, y: 0.1, v: 0.12 },
-  criba: { e: 0.98, x: 0.3, y: 0.6, v: 0.7 },
-  capas: { e: 0.92, x: 0.52, y: 0.65, v: 0.45 },
+  orbita: { e: 1.06, x: -0.3, y: 0, v: 0.35 },
+  carriles: { e: 1.15, x: -0.2, y: 0.1, v: 0.12 },
+  criba: { e: 0.98, x: -0.28, y: 0.6, v: 0.7 },
+  capas: { e: 0.92, x: -0.45, y: 0.65, v: 0.45 },
   moneda: { e: 0.95, x: 0.12, y: 0, v: 0.95 },
-  barras: { e: 0.95, x: 0.42, y: 0.5, v: 0.4 },
+  barras: { e: 1, x: -0.34, y: 0.42, v: 0.35 },
   anuncios: { e: 1, x: 0.05, y: 0, v: 0.35 },
   lupa: { e: 1, x: 0.05, y: 0, v: 0.55 },
   nube: { e: 1, x: 0.15, y: 0, v: 0.5 },
   gigas: { e: 1, x: 0.05, y: 0, v: 0.6 },
   terminal: { e: 1, x: 0.08, y: 0, v: 0.6 },
-  terreno: { e: 1.05, x: 0.2, y: 0, v: 0.06 },
+  terreno: { e: 1.05, x: -0.1, y: 0, v: 0.06 },
 };
 
 export function iniciarFondo() {
@@ -234,17 +234,19 @@ export function iniciarFondo() {
 
   // Dónde va la figura de una escena, en coordenadas de pantalla (-1 a 1).
   function lugar({ el, lado, pose, nombre }) {
-    if (nombre === 'terreno') return { x: 0, y: -0.12, e: pose.e, b: 1 };
-    if (nombre === 'carriles') return { x: 0, y: 0, e: pose.e, b: 0.8 };
+    if (nombre === 'terreno') return { x: 0, y: -0.2, e: pose.e, b: 1.9 };
+    if (nombre === 'carriles') return { x: 0, y: 0, e: pose.e, b: 1.25 };
     if (vw >= 980) {
-      if (nombre === 'orbita') return { x: 0.4, y: 0.1 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
+      if (nombre === 'orbita') return { x: 0.42, y: 0.32 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
       const x = Math.min(0.56, 666 / (vw / 2));
       return { x: lado === 'izq' ? -x : lado === 'dcha' ? x : 0, y: 0, e: pose.e * (vw / vh < 1.35 ? 0.72 : 0.9), b: 1 };
     }
     // En vertical, la figura ocupa el hueco que cada sección deja arriba.
-    if (nombre === 'orbita') return { x: 0.12, y: 0.3 + (scrollY / vh) * 2, e: 0.62, b: 0.95 };
-    const centro = el.getBoundingClientRect().top + vh * 0.25;
-    return { x: 0, y: Math.min(1.5, Math.max(1 - (2 * centro) / vh, -1.4)), e: pose.e * Math.min(0.62, (vw / vh) * 1.08), b: 1 };
+    if (nombre === 'orbita') return { x: 0.1, y: 0.5 + (scrollY / vh) * 2, e: 0.52, b: 0.9 };
+    // y baja la luz en cuanto el texto empieza a pasarle por encima.
+    const { top } = el.getBoundingClientRect(), centro = top + vh * 0.25;
+    const b = Math.min(1, Math.max(0.16, 1.15 + (top / vh) * 2.4));
+    return { x: 0, y: Math.min(1.5, Math.max(1 - (2 * centro) / vh, -1.4)), e: pose.e * Math.min(0.62, (vw / vh) * 1.08), b };
   }
 
   // --- Estado ---
@@ -353,11 +355,14 @@ export function iniciarFondo() {
     raton.f += (raton.of - raton.f) * k;
     s += (destino() - s) * (1 - Math.exp(-dt * 7));
     dibujar();
-    // Si el equipo va justo, menos partículas y menos resolución.
-    if (cuadros < 150 && real < 0.5) {
+    // Si el equipo va justo, menos partículas y menos resolución, en dos pasos.
+    if (calidad > 0.3 && real < 0.5) {
       cuadros += 1;
       if (real > 0.03) lentos += 1;
-      if (cuadros === 150 && lentos > 75) { calidad = 0.5; medir(); }
+      if (cuadros === 120) {
+        if (lentos > 60) { calidad *= 0.55; medir(); }
+        cuadros = lentos = 0;
+      }
     }
     requestAnimationFrame(cuadro);
   }

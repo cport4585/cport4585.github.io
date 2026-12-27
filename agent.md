@@ -14,8 +14,9 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `src/js/configuracion.js` | **Nombre y enlace del proyecto principal.** Es el único sitio donde se cambian |
 | `src/js/textos.js` | Traducción al inglés y textos de las demostraciones en los dos idiomas |
 | `src/js/idioma.js` | Selector de idioma |
-| `src/js/movimiento.js` | Si la página se anima o no: ajuste del sistema y botón de la portada |
-| `src/js/fondo.js` | Fondo vivo con WebGL detrás de las zonas `.croma` |
+| `src/js/movimiento.js` | Parar y reactivar las animaciones |
+| `src/js/fondo.js` | Motor del mundo 3D: cámara, luz, transiciones, puntero |
+| `src/js/figuras.js` | Figuras que forman las partículas |
 | `src/js/demo-agentes.js` | Mesa de edición con el planificador y los 8 agentes |
 | `src/js/demo-instalador.js` | Simulación del instalador de Arch Linux |
 | `src/js/demos.js` | Demostraciones pequeñas |

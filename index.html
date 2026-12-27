@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Irene Portales Crespí, desarrolladora de sistemas multiagente y automatización</title>
   <meta name="description" content="Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.">
-  <meta name="theme-color" content="#07120b">
+  <meta name="theme-color" content="#030806">
   <link rel="canonical" href="https://cport4585.github.io/">
 
   <meta property="og:type" content="website">
@@ -34,25 +34,24 @@
       if (i !== 'es' && i !== 'en') i = /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
       r.dataset.idioma = i;
       r.classList.add('js');
-      // Quieta si el sistema pide menos movimiento, salvo que se haya elegido otra cosa con el botón.
-      var m; try { m = localStorage.getItem('movimiento'); } catch (e) { }
-      if (m ? m === 'no' : matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('quieto');
+      // La página se anima siempre, salvo que se haya parado con el botón.
+      try { if (localStorage.getItem('animacion') === 'no') r.classList.add('quieto'); } catch (e) { }
       if (i === 'en') { r.classList.add('traduciendo'); setTimeout(function () { r.classList.remove('traduciendo'); }, 2000); }
     })();
   </script>
 
   <link rel="preload" href="src/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/css/variables.css?v=5d1d3fe94b">
-  <link rel="stylesheet" href="src/css/base.css?v=5d1d3fe94b">
-  <link rel="stylesheet" href="src/css/secciones.css?v=5d1d3fe94b">
-  <link rel="stylesheet" href="src/css/demos.css?v=5d1d3fe94b">
-  <script type="module" src="src/js/main.js?v=5d1d3fe94b"></script>
+  <link rel="stylesheet" href="src/css/variables.css?v=caabf8144d">
+  <link rel="stylesheet" href="src/css/base.css?v=caabf8144d">
+  <link rel="stylesheet" href="src/css/secciones.css?v=caabf8144d">
+  <link rel="stylesheet" href="src/css/demos.css?v=caabf8144d">
+  <script type="module" src="src/js/main.js?v=caabf8144d"></script>
 </head>
 
 <body>
   <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
-  <header class="cabecera banda croma">
+  <header class="cabecera banda">
     <a class="marca" href="#inicio">Irene Portales Crespí</a>
     <nav aria-label="Secciones" data-t-aria="nav.aria">
       <a href="#principal" data-t="nav.proyectos">Proyectos</a>
@@ -65,11 +64,12 @@
       <button type="button" data-idioma-boton="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
     </div>
   </header>
+  <button type="button" class="boton-movimiento" id="boton-movimiento" aria-label="Parar animación"></button>
 
   <main id="contenido">
 
     <!-- ================= PRESENTACIÓN ================= -->
-    <section class="portada banda croma" id="inicio">
+    <section class="portada banda" id="inicio" data-figura="orbita">
       <h1><span data-t="hero.1">Desarrolladora</span> <span data-t="hero.2">de software</span></h1>
       <div class="portada-texto">
         <p class="lema" data-t="portada.lema">Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux.</p>
@@ -78,16 +78,21 @@
           <p class="acciones">
             <a class="boton" href="#contacto" data-t="portada.escribeme">Escríbeme</a>
             <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>
-            <button type="button" class="boton-movimiento" id="boton-movimiento" data-t="movimiento.parar">Parar animación</button>
           </p>
         </div>
       </div>
+      <a class="destacado" href="#principal">
+        <b>ClipReactor</b>
+        <span data-t="destacado.que">Mi proyecto principal: 8 agentes de IA que convierten ideas en vídeos publicados.</span>
+        <b class="cifra"><span data-t="principal.visitas">+4,5 M</span><small data-t="principal.visitas.t">visitas</small></b>
+        <b class="cifra"><span data-t="principal.publicaciones">+800</span><small data-t="principal.publicaciones.t">publicaciones</small></b>
+      </a>
     </section>
 
     <!-- ================= PROYECTO PRINCIPAL ================= -->
-    <section class="principal" id="principal" aria-labelledby="principal-titulo">
+    <section class="principal" id="principal" data-figura="carriles" aria-labelledby="principal-titulo">
       <div class="mesa-marco banda">
-        <div class="mesa">
+        <div class="mesa" data-tapa>
           <div class="mesa-cabeza">
             <div>
               <p class="mesa-antetitulo" id="principal-antetitulo" data-t="principal.antetitulo">Mi proyecto principal</p>
@@ -126,7 +131,7 @@
         </div>
       </div>
 
-      <div class="principal-detalle banda">
+      <div class="principal-detalle banda" data-tapa>
         <div class="principal-resumen">
           <p class="texto-grande" data-t="principal.resumen">Automatiza todo el ciclo: de la idea a la edición, el control de calidad y la publicación en Instagram, TikTok y YouTube. En sus primeras seis semanas superó los 4,5 millones de visitas y las 800 publicaciones.</p>
           <p data-t="principal.origen">Proyecto personal en Python y JavaScript, en marcha desde noviembre de 2026. Soy su única dueña.</p>
@@ -155,16 +160,15 @@
     </section>
 
     <!-- ================= CÓMO TRABAJO CON LA IA ================= -->
-    <section class="metodo banda" id="metodo" aria-labelledby="metodo-titulo">
-      <div class="metodo-texto">
+    <section class="metodo escena banda" id="metodo" data-figura="criba" data-lado="dcha" aria-labelledby="metodo-titulo">
+      <div class="columna">
         <h2 id="metodo-titulo" data-t="metodo.titulo">La IA escribe. Yo decido qué se queda.</h2>
         <ul class="principios">
           <li data-t="metodo.1"><strong>Comparo</strong> respuestas de distintos modelos y justifico cuál es mejor.</li>
           <li data-t="metodo.2"><strong>Reviso, pruebo y depuro</strong> el código generado antes de aceptarlo.</li>
           <li data-t="metodo.3"><strong>Arreglo los fallos de raíz</strong> y convierto los errores repetidos en instrucciones y skills reutilizables.</li>
         </ul>
-      </div>
-      <div class="respuestas" id="demo-respuestas">
+      <div class="respuestas panel" id="demo-respuestas">
         <p class="nota-demo" data-t="resp.nota">Demostración: elige tú</p>
         <p class="encargo" data-t="resp.encargo">«Borra los registros que lleven siete días o más sin cambios.» ¿Qué respuesta aceptarías?</p>
         <div class="opciones-codigo" role="group" aria-label="Respuestas" data-t-aria="resp.aria">
@@ -179,19 +183,21 @@
         </div>
         <div class="veredicto" id="veredicto" aria-live="polite"></div>
       </div>
+      </div>
     </section>
 
     <!-- ================= INSTALADOR DE ARCH ================= -->
-    <section class="arch banda" id="instalador" aria-labelledby="arch-titulo">
-      <div class="arch-cabeza">
+    <section class="arch" id="instalador" aria-labelledby="arch-titulo">
+      <div class="escena banda" data-figura="capas" data-lado="dcha">
+      <div class="columna">
         <h2 id="arch-titulo" data-t="arch.titulo">Instalador de Arch Linux</h2>
         <p class="texto-grande" data-t="arch.resumen">Una de las instalaciones de Linux más exigentes, convertida en un proceso guiado. Respondes unas pocas preguntas y monta solo un sistema completo, a tu gusto y listo para usar.</p>
-        <div>
           <p class="arch-datos" data-t="arch.datos">Bash. Código abierto con licencia MIT. Cifrado completo (LUKS), instantáneas de Btrfs, 4 kernels y 5 escritorios.</p>
-          <p><a class="boton boton-claro" href="https://github.com/cport4585/Instalador-Arch-Linux" target="_blank" rel="noopener" data-t="arch.enlace">Ver el código en GitHub</a></p>
-        </div>
+          <p><a class="boton" href="https://github.com/cport4585/Instalador-Arch-Linux" target="_blank" rel="noopener" data-t="arch.enlace">Ver el código en GitHub</a></p>
       </div>
-      <div class="instalador" id="demo-instalador">
+      </div>
+      <div class="arch-demo banda">
+      <div class="instalador panel" id="demo-instalador" data-tapa>
         <div class="consola">
           <p class="nota-demo" data-t="arch.nota">Simulación en el navegador. No instala nada: enseña cómo tus respuestas construyen el sistema.</p>
           <form id="arch-form"></form>
@@ -201,20 +207,19 @@
           <div class="disco" id="arch-disco"></div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ================= MÁS PROYECTOS ================= -->
-    <section class="mas banda" id="mas" aria-labelledby="mas-titulo">
-      <h2 id="mas-titulo" data-t="mas.titulo">Más software en marcha</h2>
-
-      <article class="obra">
-        <div class="obra-texto">
+    <section class="mas" id="mas" aria-labelledby="mas-titulo">
+      <article class="escena banda" data-figura="moneda" data-lado="izq">
+        <div class="columna">
+          <h2 class="mas-titulo" id="mas-titulo" data-t="mas.titulo">Más software en marcha</h2>
           <h3 data-t="fin.titulo">Panel de finanzas</h3>
           <p data-t="fin.texto">Centro de control de un negocio de comercio electrónico. Reúne ventas, gasto en publicidad, costes y tesorería en un solo sitio.</p>
           <p data-t="fin.texto2">Integra las API de Shopify y Meta, Open Banking de solo lectura y alertas por Telegram.</p>
           <p class="ficha" data-t="fin.ficha">Google Apps Script. Repositorio privado.</p>
-        </div>
-        <div class="obra-demo">
+        <div class="obra-demo panel">
           <div class="flujo" id="demo-finanzas">
             <div class="flujo-fuentes" role="group" aria-label="Fuentes de datos" data-t-aria="fin.aria">
               <button type="button" data-fuente="ventas" aria-pressed="false">Shopify</button>
@@ -231,16 +236,16 @@
           </div>
           <p class="nota-demo" data-t="fin.nota">Esquema: toca una fuente para ver qué aporta al panel.</p>
         </div>
+        </div>
       </article>
 
-      <article class="obra">
-        <div class="obra-texto">
+      <article class="escena banda" data-figura="barras" data-lado="dcha">
+        <div class="columna">
           <h3 data-t="tie.titulo">Monitor de tiendas online</h3>
           <p data-t="tie.texto">Inteligencia competitiva: sigue decenas de tiendas y convierte su actividad en histórico para detectar tendencias.</p>
           <p data-t="tie.texto2">Más de 70.000 líneas de código, con despliegue automático mediante GitHub Actions.</p>
           <p class="ficha" data-t="tie.ficha">Google Apps Script. Repositorio privado.</p>
-        </div>
-        <div class="obra-demo" id="demo-tiendas">
+        <div class="obra-demo panel" id="demo-tiendas">
           <div class="matriz" id="matriz" aria-hidden="true"></div>
           <div class="deslizador">
             <label for="dias" data-t="tie.dias">Días de histórico</label>
@@ -250,16 +255,16 @@
           <p class="lectura" id="tiendas-lectura" aria-live="polite"></p>
           <p class="nota-demo" data-t="tie.nota">Datos de ejemplo: cada fila es una tienda inventada y cada columna, un día.</p>
         </div>
+        </div>
       </article>
 
-      <article class="obra">
-        <div class="obra-texto">
+      <article class="escena banda" data-figura="anuncios" data-lado="izq">
+        <div class="columna">
           <h3 data-t="mcp.titulo">Servidor MCP para investigar anuncios</h3>
           <p data-t="mcp.texto">Conecta Claude con la Biblioteca de anuncios oficial de Meta: 6&nbsp;herramientas y hasta 5.000&nbsp;anuncios por consulta.</p>
           <p data-t="mcp.texto2">Valida los resultados con reglas deterministas: con los mismos datos, siempre la misma respuesta.</p>
           <p class="ficha" data-t="mcp.ficha">Node.js. Repositorio privado.</p>
-        </div>
-        <div class="obra-demo" id="demo-mcp">
+        <div class="obra-demo panel" id="demo-mcp">
           <canvas id="puntos" role="img" aria-label="5.000 puntos, uno por anuncio" data-t-aria="mcp.aria"></canvas>
           <div class="reglas" role="group" aria-label="Reglas" data-t-aria="mcp.reglas">
             <button type="button" data-regla="0" aria-pressed="true" data-t="mcp.r1">Activo</button>
@@ -269,14 +274,15 @@
           <p class="lectura" id="mcp-lectura" aria-live="polite"></p>
           <p class="nota-demo" data-t="mcp.nota">Demostración: 5.000 puntos, uno por anuncio, con datos y reglas de ejemplo.</p>
         </div>
+        </div>
       </article>
 
-      <div class="obra-par">
-        <article>
+      <article class="escena banda" data-figura="lupa" data-lado="dcha">
+        <div class="columna">
           <h3 data-t="bus.titulo">Buscador de archivos</h3>
           <p data-t="bus.texto">Herramienta de línea de comandos en Python que encuentra archivos por palabras, extensión y tamaño.</p>
           <p><a class="enlace" href="https://github.com/cport4585/Buscador-de-archivos-Ultrarrapido" target="_blank" rel="noopener" data-t="bus.enlace">Ver el buscador en GitHub</a></p>
-          <div class="buscador" id="demo-buscador">
+          <div class="buscador panel" id="demo-buscador">
             <div class="buscador-campos">
               <label><span data-t="bus.palabras">Palabras</span><input type="text" id="bus-texto" autocomplete="off" spellcheck="false" value="informe"></label>
               <label><span data-t="bus.extension">Extensión</span><select id="bus-ext"></select></label>
@@ -291,13 +297,15 @@
             <ul id="bus-lista" tabindex="0" aria-label="Resultados" data-t-aria="bus.aria"></ul>
           </div>
           <p class="nota-demo" data-t="bus.nota">Demostración con archivos inventados. La herramienta real funciona en la terminal.</p>
-        </article>
+        </div>
+      </article>
 
-        <article>
+      <article class="escena banda" data-figura="nube" data-lado="izq">
+        <div class="columna">
           <h3 data-t="ora.titulo">Monitor de capacidad en la nube</h3>
           <p data-t="ora.texto">Vigila si hay servidores libres en Oracle Cloud y avisa por Telegram. En Python, con pruebas automáticas en cada cambio.</p>
           <p><a class="enlace" href="https://github.com/cport4585/comprobador-oracle" target="_blank" rel="noopener" data-t="ora.enlace">Ver el monitor en GitHub</a></p>
-          <div class="vigia" id="demo-vigia">
+          <div class="vigia panel" id="demo-vigia">
             <div class="racks" id="racks" aria-hidden="true"></div>
             <div class="vigia-pie">
               <button type="button" class="boton" id="vigia-boton" data-t="ora.comprobar">Comprobar</button>
@@ -305,12 +313,18 @@
             </div>
           </div>
           <p class="nota-demo" data-t="ora.nota">Simulación: no consulta Oracle Cloud ni envía mensajes.</p>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
     <!-- ================= LENOVO N22 ================= -->
-    <section class="n22 banda" id="n22" aria-labelledby="n22-titulo">
+    <section class="n22 escena banda" id="n22" data-figura="gigas" data-lado="dcha" aria-labelledby="n22-titulo">
+      <div class="columna">
+        <h2 id="n22-titulo" data-t="n22.titulo">El Lenovo N22 que no acabó en la basura</h2>
+        <p data-t="n22.1">Era un Chromebook sin soporte: ChromeOS ya no recibía actualizaciones, pero el hardware seguía funcionando. El límite era el software.</p>
+        <p data-t="n22.2">Desbloqueé el firmware y repartí al milímetro un disco soldado de solo <strong>30&nbsp;GB</strong> para que cupieran dos sistemas: Windows 11 Pro y un Arch Linux instalado a mano, con Hyprland.</p>
+        <p data-t="n22.3">Hoy arranca con los dos, y todo el proceso está documentado.</p>
+        <p><a class="boton" href="https://docs.google.com/document/d/1iiWD7zhe7ZtOto3Xele8JX4efWFJFII2Ccg9QgNet0E/edit?usp=sharing" target="_blank" rel="noopener" data-t="n22.enlace">Leer la documentación</a></p>
       <div class="n22-dibujo">
         <svg id="n22-portatil" viewBox="0 0 480 320" role="img" aria-label=""></svg>
         <div class="arranque" role="group" aria-label="Elegir sistema" data-t-aria="n22.aria">
@@ -319,17 +333,12 @@
         </div>
         <p class="nota-demo" data-t="n22.nota">Ilustración: elige qué sistema arranca.</p>
       </div>
-      <div class="n22-texto">
-        <h2 id="n22-titulo" data-t="n22.titulo">El Lenovo N22 que no acabó en la basura</h2>
-        <p data-t="n22.1">Era un Chromebook sin soporte: ChromeOS ya no recibía actualizaciones, pero el hardware seguía funcionando. El límite era el software.</p>
-        <p data-t="n22.2">Desbloqueé el firmware y repartí al milímetro un disco soldado de solo <strong>30&nbsp;GB</strong> para que cupieran dos sistemas: Windows 11 Pro y un Arch Linux instalado a mano, con Hyprland.</p>
-        <p data-t="n22.3">Hoy arranca con los dos, y todo el proceso está documentado.</p>
-        <p><a class="boton" href="https://docs.google.com/document/d/1iiWD7zhe7ZtOto3Xele8JX4efWFJFII2Ccg9QgNet0E/edit?usp=sharing" target="_blank" rel="noopener" data-t="n22.enlace">Leer la documentación</a></p>
       </div>
     </section>
 
     <!-- ================= HERRAMIENTAS ================= -->
-    <section class="herramientas banda" id="herramientas" aria-labelledby="her-titulo">
+    <section class="herramientas escena banda" id="herramientas" aria-labelledby="her-titulo" data-figura="terminal" data-lado="izq">
+      <div class="columna">
       <h2 id="her-titulo" data-t="her.titulo">Con qué trabajo</h2>
       <dl>
         <div>
@@ -357,10 +366,11 @@
           <dd data-t="her.idiomas.d">Castellano y catalán, nativos. Inglés, C1. Alemán, B1 de comprensión y A2 al hablar y escribir.</dd>
         </div>
       </dl>
+      </div>
     </section>
 
     <!-- ================= CONTACTO ================= -->
-    <section class="contacto banda croma" id="contacto" aria-labelledby="con-titulo">
+    <section class="contacto banda" id="contacto" data-figura="terreno" aria-labelledby="con-titulo">
       <h2 id="con-titulo" data-t="con.titulo">Cuéntame qué quieres construir</h2>
       <div class="contacto-cuerpo">
         <p class="texto-grande" data-t="con.texto">¿Tienes un proyecto o una oferta? Escríbeme y lo hablamos.</p>
@@ -376,7 +386,7 @@
     </section>
   </main>
 
-  <footer class="pie banda croma">
+  <footer class="pie banda">
     <p>Irene Portales Crespí, Palma de Mallorca</p>
     <p><a href="#inicio" data-t="pie.arriba">Volver arriba</a></p>
   </footer>

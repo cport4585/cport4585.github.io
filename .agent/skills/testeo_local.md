@@ -14,6 +14,6 @@ Después, abre `http://localhost:8000`. Con `?lang=en` o `?lang=es` se fuerza el
 
 ## Qué revisar
 1. Móvil (360 y 390 px), tableta (820 px) y escritorio (1440 px), en los dos idiomas.
-2. Todas las demostraciones, también solo con teclado y con las animaciones desactivadas.
+2. Todas las demostraciones, también solo con teclado y con la animación parada.
 3. Que la consola no muestre errores.
 4. Que no se haya colado nada de lo que prohíbe la norma de privacidad.
