@@ -5,8 +5,8 @@
 // Cada sección dice en el HTML qué figura quiere y dónde:
 //   data-figura="moneda" data-lado="izq|dcha|centro"
 // Las figuras están en figuras.js.
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=ae702e41b7';
-import { FIGURAS, generar } from './figuras.js?v=ae702e41b7';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=5388d9d623';
+import { FIGURAS, generar } from './figuras.js?v=5388d9d623';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
