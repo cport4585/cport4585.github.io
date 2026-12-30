@@ -1,6 +1,6 @@
 // Español e inglés. El español vive en index.html y aquí solo está su traducción;
 // los textos que genera JavaScript están en los dos idiomas en textos.js.
-import { INGLES, DINAMICOS } from './textos.js?v=9ca0d1ba8d';
+import { INGLES, DINAMICOS } from './textos.js?v=ae46294606';
 
 const raiz = document.documentElement;
 const original = new Map();
@@ -35,7 +35,7 @@ function cambiar(nuevo, guardar) {
   document.title = texto('titulo');
   document.querySelector('meta[name=description]').content = texto('descripcion');
   document.getElementById('correo').href =
-    `mailto:ireportales@gmail.com?subject=${encodeURIComponent(texto('correo.asunto'))}`;
+    `mailto:aitorp2009@gmail.com?subject=${encodeURIComponent(texto('correo.asunto'))}`;
   for (const b of document.querySelectorAll('[data-idioma-boton]')) {
     b.setAttribute('aria-pressed', String(b.dataset.idiomaBoton === nuevo));
   }

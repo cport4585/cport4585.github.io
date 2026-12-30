@@ -57,7 +57,10 @@ svg, canvas { display: block; max-width: 100%; }
   line-height: 1.38;
   font-weight: 500;
 }
-.nota-demo { font-size: .875rem; line-height: 1.45; color: var(--gris-claro); }
+/* Marca mínima en lo que es una demostración o lleva datos de ejemplo. */
+.demo { display: inline-block; justify-self: start; width: fit-content; padding: 2px 9px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  font-size: .72rem; font-weight: 650; line-height: 1.5; color: var(--gris-claro); }
 .lectura { font-weight: 650; }
 
 .boton {

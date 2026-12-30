@@ -2,7 +2,7 @@
 
 ## Normas vigentes
 1. **Sin compilar y sin dependencias.** HTML, CSS y JavaScript (módulos ES) tal cual los sirve GitHub Pages. Nada de NPM, bibliotecas ni peticiones a otros servidores.
-2. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Toda simulación lleva una nota visible que dice que lo es.
+2. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Lo que enseña datos de ejemplo o simulados lleva una marca mínima `<span class="demo">` en su panel, no una frase explicativa: las frases largas del tipo «Simulación en el navegador. No instala nada…» se retiraron en diciembre de 2026 porque sonaban a texto generado. Llevan marca: mesa de agentes, instalador, tiendas, MCP, buscador y nube.
 3. **Privacidad.** La web y el repositorio son públicos: ni edad, ni teléfono, ni dirección, ni centro de estudios, ni nombres de su tienda, clientes, creadores o cuentas de redes sociales, ni enlaces a repositorios privados. Contacto: el correo de la web y GitHub (`cport4585`).
 4. **Dos idiomas.** Cada texto con `data-t` en `index.html` necesita su traducción en `src/js/textos.js`.
 5. **Accesible.** Todo se maneja con teclado, contraste AA y un botón para parar las animaciones. Sin sonido.

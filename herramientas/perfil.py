@@ -21,7 +21,7 @@ PERFILES = {
         'nombre': 'Aitor Portales Crespí',
         'rol': 'Desarrollador',          # castellano, masculino
         'dueno': 'Soy su único dueño.',
-        'correo': 'ireportales@gmail.com',
+        'correo': 'aitorp2009@gmail.com',
         'idioma': 'es',
     },
     'irene': {

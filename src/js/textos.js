@@ -1,6 +1,7 @@
 // Traducción al inglés de los textos de index.html (atributos data-t y data-t-aria).
 export const INGLES = {
   'saltar': 'Skip to content',
+  'demo': 'Demo',
   'nav.aria': 'Sections',
   'nav.idioma': 'Language',
   'nav.proyectos': 'Projects',
@@ -38,14 +39,12 @@ export const INGLES = {
   'agentes.fallo': 'Trigger a failure',
   'agentes.avance': 'Demo progress',
   'agentes.monitor': 'Preview of the video the agents are putting together',
-  'agentes.nota': 'Demo with ClipReactor’s 8 real agents. The timings are illustrative. You can also tap any block to make it fail.',
 
   'metodo.titulo': 'AI writes it. I decide what stays.',
   'metodo.1': '<strong>I compare</strong> answers from different models and justify which one is better.',
   'metodo.2': '<strong>I review, test and debug</strong> generated code before accepting it.',
   'metodo.3': '<strong>I fix failures at the root</strong> and turn repeated mistakes into reusable instructions and skills.',
 
-  'resp.nota': 'Demo: your turn to choose',
   'resp.encargo': '“Delete the logs that have gone seven days or more without changes.” Which answer would you accept?',
   'resp.aria': 'Answers',
   'resp.a': 'Answer A',
@@ -55,7 +54,6 @@ export const INGLES = {
   'arch.resumen': 'One of the most demanding Linux installs, turned into a guided process. You answer a few questions and it builds a complete system on its own, to your taste and ready to use.',
   'arch.datos': 'Bash. Open source under the MIT licence. Full encryption (LUKS), Btrfs snapshots, 4 kernels and 5 desktops.',
   'arch.enlace': 'See the code on GitHub',
-  'arch.nota': 'In-browser simulation. It installs nothing: it shows how your answers build the system.',
 
   'mas.titulo': 'More software up and running',
 
@@ -70,14 +68,12 @@ export const INGLES = {
   'fin.costes': 'Costs',
   'fin.tesoreria': 'Cash',
   'fin.alerta': 'Telegram alert',
-  'fin.nota': 'Diagram: tap a source to see what it brings to the dashboard.',
 
   'tie.titulo': 'Online store monitor',
   'tie.texto': 'Competitive intelligence: it follows dozens of stores and turns their activity into a history that reveals trends.',
   'tie.texto2': 'More than 70,000 lines of code, deployed automatically with GitHub Actions.',
   'tie.ficha': 'Google Apps Script. Private repository.',
   'tie.dias': 'Days of history',
-  'tie.nota': 'Sample data: each row is a made-up store and each column is a day.',
 
   'mcp.titulo': 'MCP server for ad research',
   'mcp.texto': 'It connects Claude to Meta’s official Ad Library: 6 tools and up to 5,000 ads per query.',
@@ -88,7 +84,6 @@ export const INGLES = {
   'mcp.r1': 'Active',
   'mcp.r2': 'Video',
   'mcp.r3': 'Over 30 days',
-  'mcp.nota': 'Demo: 5,000 dots, one per ad, with sample data and rules.',
 
   'bus.titulo': 'File finder',
   'bus.texto': 'A Python command-line tool that finds files by words, extension and size.',
@@ -98,17 +93,14 @@ export const INGLES = {
   'bus.tamano': 'Minimum size',
   'bus.cualquiera': 'Any',
   'bus.aria': 'Results',
-  'bus.nota': 'Demo with made-up files. The real tool runs in the terminal.',
 
   'ora.titulo': 'Cloud capacity monitor',
   'ora.texto': 'It watches for free servers on Oracle Cloud and sends a Telegram alert. Written in Python, with automated tests on every change.',
   'ora.enlace': 'See the monitor on GitHub',
   'ora.comprobar': 'Check',
-  'ora.nota': 'Simulation: it does not query Oracle Cloud or send messages.',
 
   'n22.titulo': 'The Lenovo N22 that stayed out of the bin',
   'n22.aria': 'Choose a system',
-  'n22.nota': 'Illustration: choose which system boots.',
   'n22.1': 'It was an unsupported Chromebook: ChromeOS no longer got updates, but the hardware still worked. The software was the limit.',
   'n22.2': 'I unlocked the firmware and carefully divided a soldered disk of just <strong>30\u00a0GB</strong> to fit two systems: Windows 11 Pro and a hand-installed Arch Linux with Hyprland.',
   'n22.3': 'Today it boots both, and the whole process is documented.',
@@ -142,7 +134,7 @@ export const DINAMICOS = {
     'correo.asunto': 'Hola, Aitor. He visto tu portfolio',
     'mov.parar': 'Parar animación', 'mov.activar': 'Activar animación',
     'copiado': 'Copiado',
-    'copiar.no': 'No se ha podido copiar. El correo es ireportales@gmail.com',
+    'copiar.no': 'No se ha podido copiar. El correo es aitorp2009@gmail.com',
 
     'ag.plan': 'Planificador',
     'ag.git': 'Git',
@@ -245,7 +237,7 @@ export const DINAMICOS = {
     'correo.asunto': 'Hi Aitor, I have seen your portfolio',
     'mov.parar': 'Stop animation', 'mov.activar': 'Play animation',
     'copiado': 'Copied',
-    'copiar.no': 'Could not copy. The address is ireportales@gmail.com',
+    'copiar.no': 'Could not copy. The address is aitorp2009@gmail.com',
 
     'ag.plan': 'Planner',
     'ag.git': 'Git',

@@ -41,11 +41,11 @@
   </script>
 
   <link rel="preload" href="src/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/css/variables.css?v=9ca0d1ba8d">
-  <link rel="stylesheet" href="src/css/base.css?v=9ca0d1ba8d">
-  <link rel="stylesheet" href="src/css/secciones.css?v=9ca0d1ba8d">
-  <link rel="stylesheet" href="src/css/demos.css?v=9ca0d1ba8d">
-  <script type="module" src="src/js/main.js?v=9ca0d1ba8d"></script>
+  <link rel="stylesheet" href="src/css/variables.css?v=ae46294606">
+  <link rel="stylesheet" href="src/css/base.css?v=ae46294606">
+  <link rel="stylesheet" href="src/css/secciones.css?v=ae46294606">
+  <link rel="stylesheet" href="src/css/demos.css?v=ae46294606">
+  <script type="module" src="src/js/main.js?v=ae46294606"></script>
 </head>
 
 <body>
@@ -120,7 +120,7 @@
               <div class="monitor-texto">
                 <p class="narracion" id="agentes-narracion"></p>
                 <button type="button" class="mando mando-fallo" id="agentes-fallo" data-t="agentes.fallo">Provocar un fallo</button>
-                <p class="nota-demo" data-t="agentes.nota">Demostración con los 8 agentes reales de ClipReactor. Los tiempos son ilustrativos. También puedes tocar cualquier bloque para que falle.</p>
+                <span class="demo" data-t="demo">Demo</span>
               </div>
             </div>
             <p class="solo-lector" id="agentes-aviso" aria-live="polite"></p>
@@ -169,7 +169,6 @@
           <li data-t="metodo.3"><strong>Arreglo los fallos de raíz</strong> y convierto los errores repetidos en instrucciones y skills reutilizables.</li>
         </ul>
       <div class="respuestas panel" id="demo-respuestas">
-        <p class="nota-demo" data-t="resp.nota">Demostración: elige tú</p>
         <p class="encargo" data-t="resp.encargo">«Borra los registros que lleven siete días o más sin cambios.» ¿Qué respuesta aceptarías?</p>
         <div class="opciones-codigo" role="group" aria-label="Respuestas" data-t-aria="resp.aria">
           <button type="button" data-respuesta="a" aria-pressed="false">
@@ -199,7 +198,7 @@
       <div class="arch-demo banda">
       <div class="instalador panel" id="demo-instalador" data-tapa>
         <div class="consola">
-          <p class="nota-demo" data-t="arch.nota">Simulación en el navegador. No instala nada: enseña cómo tus respuestas construyen el sistema.</p>
+          <span class="demo" data-t="demo">Demo</span>
           <form id="arch-form"></form>
         </div>
         <div class="equipo">
@@ -234,7 +233,6 @@
             </div>
             <div class="flujo-aviso"><span data-t="fin.alerta">Alerta por Telegram</span></div>
           </div>
-          <p class="nota-demo" data-t="fin.nota">Esquema: toca una fuente para ver qué aporta al panel.</p>
         </div>
         </div>
       </article>
@@ -253,7 +251,7 @@
             <output id="dias-valor" for="dias">4</output>
           </div>
           <p class="lectura" id="tiendas-lectura" aria-live="polite"></p>
-          <p class="nota-demo" data-t="tie.nota">Datos de ejemplo: cada fila es una tienda inventada y cada columna, un día.</p>
+          <span class="demo" data-t="demo">Demo</span>
         </div>
         </div>
       </article>
@@ -272,7 +270,7 @@
             <button type="button" data-regla="2" aria-pressed="false" data-t="mcp.r3">Más de 30 días</button>
           </div>
           <p class="lectura" id="mcp-lectura" aria-live="polite"></p>
-          <p class="nota-demo" data-t="mcp.nota">Demostración: 5.000 puntos, uno por anuncio, con datos y reglas de ejemplo.</p>
+          <span class="demo" data-t="demo">Demo</span>
         </div>
         </div>
       </article>
@@ -296,7 +294,7 @@
             <p class="lectura" id="bus-cuenta" aria-live="polite"></p>
             <ul id="bus-lista" tabindex="0" aria-label="Resultados" data-t-aria="bus.aria"></ul>
           </div>
-          <p class="nota-demo" data-t="bus.nota">Demostración con archivos inventados. La herramienta real funciona en la terminal.</p>
+          <span class="demo" data-t="demo">Demo</span>
         </div>
       </article>
 
@@ -312,7 +310,7 @@
               <p class="lectura" id="vigia-estado" aria-live="polite"></p>
             </div>
           </div>
-          <p class="nota-demo" data-t="ora.nota">Simulación: no consulta Oracle Cloud ni envía mensajes.</p>
+          <span class="demo" data-t="demo">Demo</span>
         </div>
       </article>
     </section>
@@ -331,7 +329,6 @@
           <button type="button" data-sistema="arch" aria-pressed="true">Arch Linux + Hyprland</button>
           <button type="button" data-sistema="windows" aria-pressed="false">Windows 11 Pro</button>
         </div>
-        <p class="nota-demo" data-t="n22.nota">Ilustración: elige qué sistema arranca.</p>
       </div>
       </div>
     </section>
@@ -375,7 +372,7 @@
       <div class="contacto-cuerpo">
         <p class="texto-grande" data-t="con.texto">¿Tienes un proyecto o una oferta? Escríbeme y lo hablamos.</p>
         <div>
-          <a class="correo" id="correo" href="mailto:ireportales@gmail.com">ireportales@gmail.com</a>
+          <a class="correo" id="correo" href="mailto:aitorp2009@gmail.com">aitorp2009@gmail.com</a>
           <p class="acciones">
             <button type="button" class="boton" id="copiar-correo" data-t="con.copiar">Copiar correo</button>
             <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>

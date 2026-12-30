@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=9ca0d1ba8d';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=9ca0d1ba8d';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=9ca0d1ba8d';
-import { iniciarFondo } from './fondo.js?v=9ca0d1ba8d';
-import { iniciarAgentes } from './demo-agentes.js?v=9ca0d1ba8d';
-import { iniciarInstalador } from './demo-instalador.js?v=9ca0d1ba8d';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=ae46294606';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=ae46294606';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=ae46294606';
+import { iniciarFondo } from './fondo.js?v=ae46294606';
+import { iniciarAgentes } from './demo-agentes.js?v=ae46294606';
+import { iniciarInstalador } from './demo-instalador.js?v=ae46294606';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=9ca0d1ba8d';
+} from './demos.js?v=ae46294606';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
@@ -64,7 +64,7 @@ if (!quieto()) {
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {
   let clave = 'copiado';
-  try { await navigator.clipboard.writeText('ireportales@gmail.com'); } catch { clave = 'copiar.no'; }
+  try { await navigator.clipboard.writeText('aitorp2009@gmail.com'); } catch { clave = 'copiar.no'; }
   document.getElementById('copiar-aviso').textContent = texto(clave);
   if (clave !== 'copiado') { getSelection().selectAllChildren(document.getElementById('correo')); return; }
   const antes = copiar.textContent;
