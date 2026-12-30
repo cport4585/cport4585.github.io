@@ -18,6 +18,7 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `src/js/movimiento.js` | Parar y reactivar las animaciones |
 | `src/js/fondo.js` | Motor del mundo 3D: cámara, luz, transiciones, puntero |
 | `src/js/figuras.js` | Figuras que forman las partículas |
+| `src/js/colores.js` | El color de cada uno de los 8 agentes |
 | `src/js/demo-agentes.js` | Mesa de edición con el planificador y los 8 agentes |
 | `src/js/demo-instalador.js` | Simulación del instalador de Arch Linux |
 | `src/js/demos.js` | Demostraciones pequeñas |

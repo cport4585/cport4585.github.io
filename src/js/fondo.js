@@ -5,8 +5,9 @@
 // Cada sección dice en el HTML qué figura quiere y dónde:
 //   data-figura="moneda" data-lado="izq|dcha|centro"
 // Las figuras están en figuras.js.
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=ae46294606';
-import { FIGURAS, generar } from './figuras.js?v=ae46294606';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=747beeee7d';
+import { FIGURAS, generar } from './figuras.js?v=747beeee7d';
+import { COLORES, rgb } from './colores.js?v=747beeee7d';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -22,6 +23,7 @@ uniform vec4 uPos;   // x, y (en pantalla), escala, desorden
 uniform vec3 uGiro;  // x, y, z
 uniform vec3 uRaton; // x, y (en pantalla), fuerza
 uniform vec4 uOnda[3];
+uniform vec3 uCa[3], uCb[3], uAg[8]; // color, claro y contraste; y los 8 agentes
 varying vec4 vCol;
 
 mat2 gira(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -59,11 +61,21 @@ vec3 forma(vec4 d,float tipo){
   return vec3(x,y-.62,z);
 }
 
-vec3 color(float t){
-  vec3 hondo=vec3(.015,.24,.12),croma=vec3(0.,.78,.32),claro=vec3(.72,1.,.82),magenta=vec3(1.,.16,.52);
-  vec3 c=mix(hondo,croma,clamp(t,0.,1.));
+vec3 agente(float n){
+  int i=int(mod(n+.5,8.));
+  for(int k=0;k<8;k++)if(k==i)return uAg[k];
+  return uAg[0];
+}
+vec3 color(vec4 d,float tipo,vec3 base,vec3 claro,vec3 otro){
+  float t=d.w;
+  if((tipo>.5&&tipo<1.5&&d.z>-1.5)||(tipo>1.5&&tipo<2.5)){base=agente(d.y);claro=mix(base,vec3(1.),.4);}
+  if(tipo>3.5){
+    float x=clamp((d.x+4.25)/8.5,0.,.999)*7.;
+    base=mix(agente(floor(x)),agente(floor(x)+1.),fract(x));claro=mix(base,vec3(1.),.6);
+  }
+  vec3 c=mix(base*.28,base,clamp(t,0.,1.));
   c=mix(c,claro,clamp(t-1.,0.,1.));
-  return mix(c,magenta,clamp(t-2.,0.,1.));
+  return mix(c,otro,clamp(t-2.,0.,1.));
 }
 
 void main(){
@@ -101,9 +113,9 @@ void main(){
   }
 
   float tono=mix(aA.w,aB.w,p);
-  vec3 c=color(tono);
-  c=mix(c,vec3(.85,1.,.92),clamp(cerca*.7,0.,1.));
-  c=mix(c,vec3(1.,.3,.62),clamp(golpe,0.,1.));
+  vec3 c=mix(color(aA,uTa,uCa[0],uCa[1],uCa[2]),color(aB,uTb,uCb[0],uCb[1],uCb[2]),p);
+  c=mix(c,vec3(1.),clamp(cerca*.7,0.,1.));
+  c=mix(c,vec3(1.),clamp(golpe,0.,1.));
   float chispa=step(.985,aR.w);
   float hondura=smoothstep(6.6,2.3,w);
   float titila=.78+.22*sin(uT*(1.+aR.y*2.)+aR.z*40.);
@@ -124,7 +136,7 @@ void main(){
 // El aire: oscuro, con luz que nace de la figura y dos velos que se mueven.
 const AIRE_V = 'attribute vec4 aA;void main(){gl_Position=vec4(aA.xy,0.,1.);}';
 const AIRE_F = PRECISION + `
-uniform vec2 uRes; uniform vec2 uLuz; uniform float uT,uBrillo,uDesp;
+uniform vec2 uRes; uniform vec2 uLuz; uniform vec3 uTinte; uniform float uT,uBrillo,uDesp;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
@@ -136,10 +148,9 @@ void main(){
   vec2 v=p*.7+vec2(0.,-uDesp);
   float velo=n(v+n(v*1.3+uT*.05)*1.6+vec2(uT*.03,-uT*.02));
   velo=velo*.65+n(v*2.3-uT*.04)*.35;
-  vec3 c=vec3(.012,.031,.021);
-  c+=vec3(0.,.17,.075)*exp(-dot(d,d)*1.15)*(.35+.65*uBrillo);
-  c+=vec3(.004,.075,.04)*smoothstep(.42,.95,velo);
-  c+=vec3(.12,.0,.05)*smoothstep(.55,1.,n(v*.8+7.+uT*.03))*.45;
+  vec3 c=vec3(.022,.024,.031);
+  c+=uTinte*.2*exp(-dot(d,d)*1.15)*(.35+.65*uBrillo);
+  c+=(uTinte*.055+.012)*smoothstep(.42,.95,velo);
   c*=1.-.17*dot(uv,uv);
   c+=(h(gl_FragCoord.xy+fract(uT))-.5)/150.;
   gl_FragColor=vec4(c,1.);
@@ -161,6 +172,23 @@ const POSE = {
   gigas: { e: 1, x: 0.05, y: 0, v: 0.6 },
   terminal: { e: 1, x: 0.08, y: 0, v: 0.6 },
   terreno: { e: 1.05, x: -0.1, y: 0, v: 0.06 },
+};
+
+// Color, tono claro y contraste de cada figura. Los dos primeros son los mismos
+// que --acento y --acento-claro en variables.css.
+const COLOR = {
+  orbita: ['#8f98ad', '#dfe5f2', '#ffffff'],
+  carriles: ['#1fd267', '#7bf0a5', '#ffffff'],
+  criba: ['#4db8ff', '#d3eeff', '#ff4657'],
+  capas: ['#1793d1', '#a5dbff', '#ffc53d'],
+  moneda: ['#ffab1a', '#fff0c9', '#ffffff'],
+  barras: ['#1fd3b4', '#d2fff6', '#ff8a4c'],
+  anuncios: ['#7d62f5', '#e6deff', '#ff8fc7'],
+  lupa: ['#ff7a36', '#ffe0cf', '#ffffff'],
+  nube: ['#8db8e6', '#ffffff', '#1fd267'],
+  gigas: ['#45c840', '#d8ffd4', '#ffffff'],
+  terminal: ['#aab2c2', '#ffffff', '#ffffff'],
+  terreno: ['#7d86a0', '#ffffff', '#ffffff'],
 };
 
 export function iniciarFondo() {
@@ -209,6 +237,8 @@ export function iniciarFondo() {
   const escenas = [...document.querySelectorAll('[data-figura]')].map((el) => ({
     el, nombre: el.dataset.figura, lado: el.dataset.lado || 'centro', pose: POSE[el.dataset.figura],
   }));
+  escenas.forEach((e) => { e.color = COLOR[e.nombre].map(rgb); });
+  const agentes = new Float32Array(COLORES.flatMap(rgb));
   const figuras = {};
   const cargar = (nombre) => { figuras[nombre] = memoria(generar(nombre, N)); };
   escenas.forEach(({ nombre }) => figuras[nombre] || cargar(nombre));
@@ -301,6 +331,7 @@ export function iniciarFondo() {
     enlazar(0, triangulo);
     gl.uniform2f(aire.u.uRes, W, H);
     gl.uniform2f(aire.u.uLuz, x, y);
+    gl.uniform3fv(aire.u.uTinte, A.color[0].map((v, k) => mez(v, B.color[0][k])));
     gl.uniform1f(aire.u.uT, tiempo % 600);
     gl.uniform1f(aire.u.uBrillo, brillo);
     gl.uniform1f(aire.u.uDesp, (scrollY / vh) * 0.35);
@@ -315,6 +346,9 @@ export function iniciarFondo() {
     const { u } = puntos;
     gl.uniform1f(u.uTa, FIGURAS[A.nombre].tipo);
     gl.uniform1f(u.uTb, FIGURAS[B.nombre].tipo);
+    gl.uniform3fv(u.uCa, A.color.flat());
+    gl.uniform3fv(u.uCb, B.color.flat());
+    gl.uniform3fv(u.uAg, agentes);
     gl.uniform1f(u.uP, p);
     gl.uniform1f(u.uT, tiempo);
     gl.uniform1f(u.uAsp, W / H);

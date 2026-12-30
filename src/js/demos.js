@@ -1,7 +1,7 @@
 // Demostraciones pequeñas. Todos los datos son inventados y la página lo dice.
-import { texto, numero, alCambiarIdioma } from './idioma.js?v=ae46294606';
-import { quieto } from './movimiento.js?v=ae46294606';
-import { ESCRITORIOS } from './escritorios.js?v=ae46294606';
+import { texto, numero, alCambiarIdioma } from './idioma.js?v=747beeee7d';
+import { quieto } from './movimiento.js?v=747beeee7d';
+import { ESCRITORIOS } from './escritorios.js?v=747beeee7d';
 
 const $ = (id) => document.getElementById(id);
 
@@ -85,12 +85,13 @@ export function iniciarAnuncios() {
     lienzo.width = ancho * dpr;
     lienzo.height = alto * dpr;
     const c = lienzo.getContext('2d');
+    const acento = getComputedStyle(lienzo).getPropertyValue('--acento-claro').trim();
     c.scale(dpr, dpr);
     let pasan = 0;
     anuncios.forEach((a, i) => {
       const bien = [...activas].every((k) => a[k]);
       if (bien) pasan += 1;
-      c.fillStyle = !activas.size ? '#a9bbaf' : bien ? '#5cf08f' : '#27392e';
+      c.fillStyle = !activas.size ? '#b3b8c4' : bien ? acento : '#343842';
       const lado = paso * (bien ? 0.74 : 0.42);
       c.fillRect(paso * (2 + (i % columnas)) - lado / 2, paso * (2 + Math.floor(i / columnas)) - lado / 2, lado, lado);
     });
@@ -184,14 +185,14 @@ export function iniciarPortatil() {
   const pintar = () => {
     svg.innerHTML = `
       <defs><clipPath id="n22-corte"><rect width="320" height="200"/></clipPath></defs>
-      <ellipse cx="240" cy="304" rx="226" ry="9" fill="#07120b" opacity=".16"/>
-      <rect x="52" y="8" width="376" height="250" rx="14" fill="#27392e"/>
-      <rect x="52" y="8" width="376" height="250" rx="14" fill="none" stroke="#4b5a50" stroke-width="2"/>
-      <circle cx="240" cy="19" r="2.5" fill="#7d9285"/>
+      <ellipse cx="240" cy="304" rx="226" ry="9" fill="#0b0c10" opacity=".16"/>
+      <rect x="52" y="8" width="376" height="250" rx="14" fill="#343842"/>
+      <rect x="52" y="8" width="376" height="250" rx="14" fill="none" stroke="#555a66" stroke-width="2"/>
+      <circle cx="240" cy="19" r="2.5" fill="#8b909d"/>
       <g transform="translate(68 30) scale(1.075 1.06)" clip-path="url(#n22-corte)">${ESCRITORIOS[sistema === 'arch' ? 'hyprland' : 'windows']}</g>
-      <path d="M22 258 H458 L474 288 Q474 302 460 302 H20 Q6 302 6 288Z" fill="#112018"/>
-      <path d="M22 258 H458 L462 266 H18Z" fill="#4b5a50"/>
-      <path d="M192 266 H288 L284 274 H196Z" fill="#07120b"/>`;
+      <path d="M22 258 H458 L474 288 Q474 302 460 302 H20 Q6 302 6 288Z" fill="#17191f"/>
+      <path d="M22 258 H458 L462 266 H18Z" fill="#555a66"/>
+      <path d="M192 266 H288 L284 274 H196Z" fill="#0b0c10"/>`;
     svg.setAttribute('aria-label', texto('n22.' + sistema));
   };
   botones.forEach((b) => b.addEventListener('click', () => { sistema = b.dataset.sistema; marcar(botones, b); pintar(); }));

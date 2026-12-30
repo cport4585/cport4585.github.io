@@ -2,7 +2,8 @@
 // En las figuras quietas: x, y, z y tono. En las que se mueven solas (órbita,
 // carriles, barras y terreno), el shader de fondo.js interpreta los tres primeros.
 //
-// Tono: 0 verde hondo, 1 verde croma, 2 casi blanco, 3 magenta.
+// Tono: 0 apagado, 1 color de la sección, 2 su tono claro, 3 el de contraste.
+// En la órbita, los carriles y el terreno el color es el de cada agente.
 // El objeto cabe más o menos en una esfera de radio 1.
 
 function azar(semilla) {
@@ -56,7 +57,7 @@ export const FIGURAS = {
       const anillo = Math.floor(r() * 8);
       const cola = Math.min(1, -Math.log(1 - r() * 0.985) * 0.24);
       const cabeza = cola < 0.035;
-      return [-cola * TAU + anillo * 1.9, anillo, r() * 2 - 1, anillo === 5 ? 3 : cabeza ? 2 : 1.25 * (1 - cola) + 0.12];
+      return [-cola * TAU + anillo * 1.9, anillo, r() * 2 - 1, cabeza ? 1.7 : 1.25 * (1 - cola) + 0.12];
     },
   },
   // 8 carriles de trabajo que cruzan la pantalla.
@@ -64,7 +65,7 @@ export const FIGURAS = {
     tipo: 2,
     punto(r) {
       const carril = Math.floor(r() * 8);
-      return [r(), carril, r() * 2 - 1, carril === 3 && r() < 0.5 ? 3 : r() < 0.1 ? 1.9 : r() * 1.1];
+      return [r(), carril, r() * 2 - 1, r() < 0.1 ? 1.5 : r() * 1.1];
     },
   },
   // Del caos (una respuesta sin revisar) al orden (la que se acepta).
@@ -191,7 +192,7 @@ export const FIGURAS = {
     tipo: 4,
     punto(r) {
       const c = Math.floor(r() * 150) / 149;
-      return [(c - 0.5) * 8.5, r(), r(), r() < 0.03 ? 3 : r() < 0.1 ? 1.9 : 1];
+      return [(c - 0.5) * 8.5, r(), r(), r() < 0.1 ? 1.6 : 1];
     },
   },
 };

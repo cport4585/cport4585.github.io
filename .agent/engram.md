@@ -2,13 +2,13 @@
 
 ## Normas vigentes
 1. **Sin compilar y sin dependencias.** HTML, CSS y JavaScript (módulos ES) tal cual los sirve GitHub Pages. Nada de NPM, bibliotecas ni peticiones a otros servidores.
-2. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Lo que enseña datos de ejemplo o simulados lleva una marca mínima `<span class="demo">` en su panel, no una frase explicativa: las frases largas del tipo «Simulación en el navegador. No instala nada…» se retiraron en diciembre de 2026 porque sonaban a texto generado. Llevan marca: mesa de agentes, instalador, tiendas, MCP, buscador y nube.
+2. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Lo que enseña datos de ejemplo o simulados lleva la palabra «Simulación» (`<span class="demo">`) en su panel, no una frase explicativa: las frases largas del tipo «Simulación en el navegador. No instala nada…» se retiraron en diciembre de 2026 porque sonaban a texto generado. Llevan marca: mesa de agentes, instalador, tiendas, MCP, buscador y nube.
 3. **Privacidad.** La web y el repositorio son públicos: ni edad, ni teléfono, ni dirección, ni centro de estudios, ni nombres de su tienda, clientes, creadores o cuentas de redes sociales, ni enlaces a repositorios privados. Contacto: el correo de la web y GitHub (`cport4585`).
 4. **Dos idiomas.** Cada texto con `data-t` en `index.html` necesita su traducción en `src/js/textos.js`.
 5. **Accesible.** Todo se maneja con teclado, contraste AA y un botón para parar las animaciones. Sin sonido.
 
 ## Decisiones
-* **Un mundo 3D detrás de toda la página (diciembre de 2026).** Sustituye al verde plano y al fondo de puntos de luz, que solo estaba en la portada. Detalle en `.agent/specs/mundo_3d.md`. Base casi negra, verde croma como luz y magenta como acento y para los fallos.
+* **Un mundo 3D detrás de toda la página (diciembre de 2026).** Sustituye al verde plano y al fondo de puntos de luz, que solo estaba en la portada. Detalle en `.agent/specs/mundo_3d.md`. Base casi negra, un color de luz por proyecto (`COLOR` en `fondo.js`, los mismos que `--acento` en `variables.css`) y uno por agente (`colores.js`). El rojo se reserva para los fallos.
 * **La animación está activa siempre desde el principio**, por petición expresa, también si el sistema pide menos movimiento. A cambio hay un botón fijo para pararla y la elección se recuerda.
 * **Calidad adaptable:** si el equipo va justo, `fondo.js` baja solo el número de partículas y la resolución. Sin WebGL queda un fondo oscuro con brillo verde.
 * **Tipografía:** Archivo, con anchura variable, y Martian Mono solo para código. Las dos están en el repositorio con su licencia.
@@ -21,6 +21,9 @@
 * Se retiraron la terminal, el monitor con datos falsos, el sonido, el cursor propio y la práctica de clase.
 
 * **Los archivos van con versión (`?v=`).** En diciembre de 2026 se publicó sin ella y se vio la página nueva con los estilos viejos: una franja blanca y ningún fondo. Por eso existe `herramientas/versionar.py`.
+
+* **Revisión con la skill `frontend-design` (diciembre de 2026).** Se quitó lo que delata a una web generada: un único verde sobre negro, bloques que entran deslizándose, etiquetas encima de los títulos y cifras repetidas. No volver a ponerlo.
+* **Trayectoria, idiomas y disponibilidad son de cada persona** y viven en `herramientas/perfil.py`. No mezclar los de un perfil con los del otro.
 
 ## Estado
 * Web rediseñada en diciembre de 2026. La versión anterior está en la rama `version-anterior`.

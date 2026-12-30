@@ -1,5 +1,5 @@
-/* Croma: el verde de los platós de vídeo como luz, sobre tinta casi negra.
-   El magenta, su opuesto, se reserva para los fallos y los avisos. */
+/* Fondo oscuro neutro y un color por proyecto. El mismo color tiñe la sección,
+   sus botones y su figura de partículas (ver COLOR en fondo.js). */
 @font-face {
   font-family: 'Archivo';
   src: url('../fuentes/archivo.woff2') format('woff2');
@@ -17,16 +17,15 @@
 
 :root {
   color-scheme: dark;
-  --croma: #00c04b;
-  --croma-claro: #5cf08f;
-  --croma-hondo: #00602a;
-  --tinta: #07120b;
-  --tinta-2: #112018;
-  --tinta-3: #27392e;
-  --celda: #182b20;
-  --borde: #45634f;
-  --gris-claro: #a9bbaf;
-  --magenta: #ff3d94;
+  --acento: #ffffff;
+  --acento-claro: #ffffff;
+  --tinta: #0b0c10;
+  --tinta-2: #17191f;
+  --tinta-3: #343842;
+  --celda: #1e2129;
+  --borde: #575d6b;
+  --gris-claro: #b3b8c4;
+  --fallo: #ff4657;
 
   --texto: 'Archivo', 'Arial', sans-serif;
   --mono: 'Martian Mono', ui-monospace, 'Menlo', monospace;
@@ -34,3 +33,13 @@
   --margen: max(5vw, 18px);
   --aire: clamp(60px, 7.6vw, 116px);
 }
+
+[data-figura=carriles] { --acento: #1fd267; --acento-claro: #7bf0a5; }
+[data-figura=criba] { --acento: #4db8ff; --acento-claro: #a5dbff; }
+.arch { --acento: #2ea3e6; --acento-claro: #8fd2fb; }
+[data-figura=moneda] { --acento: #ffb627; --acento-claro: #ffd987; }
+[data-figura=barras] { --acento: #1fd3b4; --acento-claro: #86f0dd; }
+[data-figura=anuncios] { --acento: #a48bff; --acento-claro: #cfc2ff; }
+[data-figura=lupa] { --acento: #ff8a4c; --acento-claro: #ffc0a0; }
+[data-figura=nube] { --acento: #a9cdf2; --acento-claro: #dbeafa; }
+[data-figura=gigas] { --acento: #5fd35a; --acento-claro: #aef0a9; }

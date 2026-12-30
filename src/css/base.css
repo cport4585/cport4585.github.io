@@ -4,10 +4,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html.traduciendo body { visibility: hidden; }
 
 html {
-  background:
-    radial-gradient(60% 55% at 80% 22%, #0e3b23, transparent 70%),
-    radial-gradient(45% 40% at 12% 88%, #0a2c1a, transparent 70%),
-    var(--tinta);
+  background: radial-gradient(60% 55% at 80% 22%, #23262f, transparent 70%), var(--tinta);
 }
 body {
   margin: 0;
@@ -57,10 +54,8 @@ svg, canvas { display: block; max-width: 100%; }
   line-height: 1.38;
   font-weight: 500;
 }
-/* Marca mínima en lo que es una demostración o lleva datos de ejemplo. */
-.demo { display: inline-block; justify-self: start; width: fit-content; padding: 2px 9px;
-  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
-  font-size: .72rem; font-weight: 650; line-height: 1.5; color: var(--gris-claro); }
+/* En los paneles con datos de ejemplo. */
+.demo { justify-self: start; font-size: .875rem; color: var(--gris-claro); }
 .lectura { font-weight: 650; }
 
 .boton {
@@ -69,9 +64,9 @@ svg, canvas { display: block; max-width: 100%; }
   justify-content: center;
   min-height: 48px;
   padding: 10px 22px;
-  border: 2px solid var(--croma);
+  border: 2px solid var(--acento);
   border-radius: 4px;
-  background: var(--croma);
+  background: var(--acento);
   color: var(--tinta);
   font-weight: 700;
   line-height: 1.2;
@@ -80,10 +75,10 @@ svg, canvas { display: block; max-width: 100%; }
 }
 .boton[hidden] { display: none; }
 @media (hover: hover) { .boton:hover { background: #fff; border-color: #fff; } }
-.boton-linea { background: rgba(5, 15, 10, .45); border-color: #fff; color: #fff; }
+.boton-linea { background: rgba(10, 11, 15, .45); border-color: #fff; color: #fff; }
 @media (hover: hover) { .boton-linea:hover { background: #fff; color: var(--tinta); } }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-.enlace { display: inline-block; padding-block: 8px; font-weight: 700; text-decoration-thickness: 3px; text-decoration-color: var(--croma); }
+.enlace { display: inline-block; padding-block: 8px; font-weight: 700; text-decoration-thickness: 3px; text-decoration-color: var(--acento); }
 @media (hover: hover) { .enlace:hover { text-decoration-color: currentColor; } }
 
 .solo-lector {
@@ -100,7 +95,7 @@ svg, canvas { display: block; max-width: 100%; }
 input[type=range] {
   -webkit-appearance: none; appearance: none;
   width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer;
-  --carril: #3d5a49; --tirador: #fff;
+  --carril: #4a4f5c; --tirador: #fff;
 }
 input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--carril); }
 input[type=range]::-moz-range-track { height: 4px; background: var(--carril); }
@@ -113,3 +108,5 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 28px; border: 0; bord
 /* .quieto: lo pone el <head> si se ha parado la animación con el botón. */
 html.quieto { scroll-behavior: auto; }
 html.quieto *, html.quieto *::before, html.quieto *::after { animation: none !important; transition: none !important; }
+
+.junto { white-space: nowrap; }

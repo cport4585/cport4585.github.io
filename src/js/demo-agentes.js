@@ -1,8 +1,9 @@
 // Mesa de edición: un planificador reparte el trabajo entre 8 agentes.
 // Todo se calcula a partir del instante t, así que se puede avanzar, retroceder
 // y provocar fallos sin guardar estados intermedios.
-import { texto, alCambiarIdioma } from './idioma.js?v=ae46294606';
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=ae46294606';
+import { texto, alCambiarIdioma } from './idioma.js?v=747beeee7d';
+import { COLORES } from './colores.js?v=747beeee7d';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=747beeee7d';
 
 // Los 8 agentes de ClipReactor (clipreactor/agents/ en su repositorio). El respaldo no
 // tiene tarea propia: solo entra cuando la verificación marca un fallo.
@@ -70,7 +71,7 @@ export function iniciarAgentes() {
   let anterior = 0;
   let marcas = [];
 
-  // --- Pistas ---
+  // --- Pistas --- (los colores son los mismos que en las órbitas de la portada)
   function construir() {
     const x = (v) => (v / plan.total) * 100;
     const filas = [
@@ -82,9 +83,11 @@ export function iniciarAgentes() {
     const hilos = pistas.querySelector('.hilos');
     const carril = (id) => pistas.querySelector(`[data-carril="${id}"]`);
     marcas = [];
+    let color = '#fff';
     const linea = (en, y1, y2, clase, desde = en) => {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       for (const [k, v] of Object.entries({ x1: x(desde), x2: x(en), y1, y2 })) l.setAttribute(k, v);
+      l.style.setProperty('--c', color);
       hilos.append(l);
       marcas.push({ el: l, en, clase });
     };
@@ -92,13 +95,16 @@ export function iniciarAgentes() {
       const p = document.createElement('i');
       p.className = tipo;
       p.style.left = `${x(en)}%`;
+      p.style.setProperty('--c', color);
       carril(donde).append(p);
       marcas.push({ el: p, en, clase });
     };
     for (const b of plan.bloques) {
       const fila = AGENTES.indexOf(b.id) + 1.5;
+      color = COLORES[fila - 1.5];
       const el = document.createElement(b.ayuda ? 'span' : 'button');
       el.className = 'bloque';
+      el.style.setProperty('--c', color);
       if (!b.ayuda) { el.type = 'button'; el.dataset.id = b.id; }
       el.style.left = `${x(b.ini)}%`;
       el.style.width = `${x(b.fin - b.ini)}%`;
@@ -123,9 +129,9 @@ export function iniciarAgentes() {
   monitor.innerHTML = `
     <defs><clipPath id="m-corte"><rect width="180" height="320" rx="0"/></clipPath></defs>
     <g clip-path="url(#m-corte)">
-      <rect width="180" height="320" fill="#112018"/>
+      <rect width="180" height="320" fill="#17191f"/>
       <g id="m-escena">
-        <g id="m-boceto" fill="none" stroke="#a9bbaf" stroke-width="2.5">
+        <g id="m-boceto" fill="none" stroke="#b3b8c4" stroke-width="2.5">
           <rect x="-195" y="0" width="570" height="320"/>
           <circle cx="118" cy="92" r="30"/>
           <path d="M-195 214 L-120 150 L-70 188 L-10 112 L40 170 L74 138 L130 196 L196 128 L262 190 L320 152 L375 206"/>
@@ -158,23 +164,23 @@ export function iniciarAgentes() {
     for (const [paso, [a, z]] of Object.entries(PASOS)) hecho[paso] = tramo(hecho.editor, a, z);
     const z = 0.316 + 0.684 * suave(hecho.encuadre);
     parte('escena').setAttribute('transform', `translate(${90 - 90 * z} ${160 - 160 * z}) scale(${z})`);
-    parte('escena').setAttribute('opacity', hecho.ideas);
+    parte('escena').setAttribute('opacity', Math.max(0.45, hecho.ideas));
     parte('color').setAttribute('opacity', hecho.montaje);
     parte('onda').innerHTML = hecho.transcripcion > 0 && hecho.subtitulos < 1
-      ? ondas.map((h, i) => `<rect x="${20 + i * 9}" y="${288 - h / 2}" width="5" height="${h}" fill="${i / 16 < hecho.transcripcion ? '#5cf08f' : '#27392e'}"/>`).join('') : '';
+      ? ondas.map((h, i) => `<rect x="${20 + i * 9}" y="${288 - h / 2}" width="5" height="${h}" fill="${i / 16 < hecho.transcripcion ? '#ffffff' : '#555a66'}"/>`).join('') : '';
     parte('musica').innerHTML = hecho.musica > 0
-      ? [0, 1, 2, 3].map((i) => { const h = (6 + 12 * Math.abs(Math.sin(t * 0.9 + i * 1.3))) * hecho.musica; return `<rect x="${136 + i * 7}" y="${42 - h}" width="4" height="${h}" fill="${hecho.montaje > 0.5 ? '#07120b' : '#fff'}"/>`; }).join('') : '';
+      ? [0, 1, 2, 3].map((i) => { const h = (6 + 12 * Math.abs(Math.sin(t * 0.9 + i * 1.3))) * hecho.musica; return `<rect x="${136 + i * 7}" y="${42 - h}" width="4" height="${h}" fill="${hecho.montaje > 0.5 ? '#0b0c10' : '#fff'}"/>`; }).join('') : '';
     const [uno, dos] = texto('ag.frase').split('|');
     parte('sub').innerHTML = hecho.subtitulos > 0
       ? `<g font-family="Archivo, sans-serif" font-weight="850" font-size="21" text-anchor="middle">
           <rect x="14" y="${200}" width="152" height="28" fill="#fff" opacity="${tramo(hecho.subtitulos, 0, 0.3)}"/>
-          <text x="90" y="221" fill="#07120b" opacity="${tramo(hecho.subtitulos, 0, 0.3)}">${uno}</text>
-          <rect x="24" y="230" width="132" height="28" fill="#00c04b" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}"/>
-          <text x="90" y="251" fill="#07120b" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}">${dos}</text></g>` : '';
+          <text x="90" y="221" fill="#0b0c10" opacity="${tramo(hecho.subtitulos, 0, 0.3)}">${uno}</text>
+          <rect x="24" y="230" width="132" height="28" fill="#ffc53d" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}"/>
+          <text x="90" y="251" fill="#0b0c10" opacity="${tramo(hecho.subtitulos, 0.5, 0.8)}">${dos}</text></g>` : '';
     parte('control').setAttribute('opacity', hecho.control > 0 && hecho.publicar < 0.05 ? 1 : 0);
     parte('pub').innerHTML = ['Instagram', 'TikTok', 'YouTube'].map((r, i) => {
       const o = tramo(hecho.publicar, i * 0.3, i * 0.3 + 0.25);
-      return o ? `<g opacity="${o}"><rect x="14" y="${14 + i * 29}" width="92" height="25" rx="3" fill="#07120b"/><text x="24" y="${31.5 + i * 29}" font-family="Archivo, sans-serif" font-weight="700" font-size="14" fill="#fff">${r}</text></g>` : '';
+      return o ? `<g opacity="${o}"><rect x="14" y="${14 + i * 29}" width="92" height="25" rx="3" fill="#0b0c10"/><text x="24" y="${31.5 + i * 29}" font-family="Archivo, sans-serif" font-weight="700" font-size="14" fill="#fff">${r}</text></g>` : '';
     }).join('');
   }
 

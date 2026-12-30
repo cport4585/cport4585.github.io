@@ -1,7 +1,7 @@
 // Simulación del instalador de Arch: cada respuesta cambia el disco y la pantalla.
-import { texto, alCambiarIdioma } from './idioma.js?v=ae46294606';
-import { quieto } from './movimiento.js?v=ae46294606';
-import { ESCRITORIOS } from './escritorios.js?v=ae46294606';
+import { texto, alCambiarIdioma } from './idioma.js?v=747beeee7d';
+import { quieto } from './movimiento.js?v=747beeee7d';
+import { ESCRITORIOS } from './escritorios.js?v=747beeee7d';
 
 const NOMBRES = { gnome: 'GNOME', kde: 'KDE Plasma', xfce: 'XFCE', hyprland: 'Hyprland', i3: 'i3' };
 const PREGUNTAS = [
@@ -34,9 +34,9 @@ export function iniciarInstalador() {
       pantalla.innerHTML = ESCRITORIOS[elegido.escritorio];
     } else {
       const total = tareas().length;
-      pantalla.innerHTML = `<rect width="320" height="200" fill="#07120b"/>
+      pantalla.innerHTML = `<rect width="320" height="200" fill="#0b0c10"/>
         <text x="160" y="92" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#fff">${texto('ar.instalando')}</text>
-        <rect x="70" y="112" width="180" height="8" fill="#27392e"/><rect x="70" y="112" width="${(180 * hechos) / total}" height="8" fill="#00c04b"/>`;
+        <rect x="70" y="112" width="180" height="8" fill="#343842"/><rect x="70" y="112" width="${(180 * hechos) / total}" height="8" fill="var(--acento)"/>`;
     }
     pantalla.setAttribute('aria-label', texto('ar.pantalla', { e: NOMBRES[elegido.escritorio] }));
     const cifrado = elegido.cifrado === 'si';

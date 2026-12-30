@@ -5,8 +5,8 @@
     python3 herramientas/perfil.py irene
     python3 herramientas/perfil.py            (dice cuál está puesto)
 
-Toca el nombre, las palabras con género del castellano, el correo, el idioma
-por defecto y las etiquetas para compartir. Se puede ir y volver las veces que
+Toca el nombre, el género del titular, la trayectoria, los idiomas, el correo,
+el idioma por defecto y las etiquetas para compartir. Se puede ir y volver las veces que
 haga falta. Después hay que regenerar la imagen de compartir y ejecutar
 herramientas/versionar.py.
 """
@@ -20,14 +20,25 @@ PERFILES = {
     'aitor': {
         'nombre': 'Aitor Portales Crespí',
         'rol': 'Desarrollador',          # castellano, masculino
-        'dueno': 'Soy su único dueño.',
+        # La trayectoria y los idiomas son de cada persona: no se comparten.
+        'quien': ('He aprendido a programar por mi cuenta y estudio Sistemas Microinformáticos y Redes. Vivo en Palma de Mallorca.',
+                  'I taught myself to code and I study Microcomputer Systems and Networks. I live in Palma de Mallorca, Spain.'),
+        'idiomas': ('Hablo castellano y catalán de toda la vida, inglés con un nivel B1-B2 y un poco de alemán (A1)',
+                    'I grew up speaking Spanish and Catalan, my English is B1-B2 and I speak a little German (A1)'),
+        'contacto': ('Si tienes un proyecto o un trabajo que me pueda encajar, mándame un correo. Tengo mucha flexibilidad, cualquier día de la semana.',
+                     'If you have a project or a job that could suit me, send me an email. I’m very flexible, any day of the week.'),
         'correo': 'aitorp2009@gmail.com',
         'idioma': 'es',
     },
     'irene': {
         'nombre': 'Irene Portales Crespí',
         'rol': 'Desarrolladora',         # castellano, femenino
-        'dueno': 'Soy su única dueña.',
+        'quien': ('He aprendido a programar por mi cuenta y vengo de la integración social y la atención al cliente. Vivo en Palma de Mallorca.',
+                  'I taught myself to code, and I come from social integration and customer service. I live in Palma de Mallorca, Spain.'),
+        'idiomas': ('Hablo castellano y catalán de toda la vida, inglés con un C1 y alemán con un B1 de comprensión y un A2 al hablar y escribir',
+                    'I grew up speaking Spanish and Catalan, my English is C1 and my German is B1 for understanding and A2 for speaking and writing'),
+        'contacto': ('Si tienes un proyecto o un trabajo que me pueda encajar, mándame un correo.',
+                     'If you have a project or a job that could suit me, send me an email.'),
         'correo': 'ireportales@gmail.com',
         'idioma': 'en',
     },
@@ -36,12 +47,12 @@ PERFILES = {
 # Textos que dependen del idioma en el que abre la web (los leen los buscadores
 # y las redes sociales, que no ejecutan el selector de idioma).
 DESCRIPCION = {
-    'es': 'Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.',
-    'en': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools. Palma de Mallorca, Spain.',
+    'es': 'Hago mis propios programas con ayuda de la IA, sobre todo sistemas con varios agentes, automatizaciones, integraciones con APIs y herramientas para Linux.',
+    'en': 'I build my own software with help from AI, mostly systems with several agents, automations, API integrations and tools for Linux.',
 }
 OG_DESC = {
-    'es': 'Ocho agentes de IA que convierten una idea en un vídeo publicado, un instalador de Arch Linux y más software propio.',
-    'en': 'Eight AI agents that turn an idea into a published video, an Arch Linux installer, and more software I have built.',
+    'es': 'ClipReactor, un instalador de Arch Linux y otros programas que he hecho con ayuda de la IA.',
+    'en': 'ClipReactor, an Arch Linux installer and other programs I’ve built with help from AI.',
 }
 
 
@@ -81,15 +92,18 @@ def cambios(p):
              f"if (i !== 'es' && i !== 'en') i = '{idioma}'; // {nota}; el botón y ?lang= cambian y se recuerda."),
             (r'(<a class="marca" href="#inicio">)[^<]*', r'\g<1>' + nombre),
             (r'(<span data-t="hero\.1">)[^<]*', r'\g<1>' + rol),
-            (r'(<p data-t="portada\.quien">)[^<]*',
-             r'\g<1>' + f'{rol} de software autodidacta, con experiencia en integración social y atención al cliente. En Palma de Mallorca.'),
-            (r'Soy su únic[ao] dueñ[ao]\.', p['dueno']),
+            (r'(<p data-t="portada\.quien">)[^<]*', r'\g<1>' + p['quien'][0]),
+            (r'(<dd data-t="her\.idiomas\.d">)[^<]*', r'\g<1>' + p['idiomas'][0]),
+            (r'(data-t="con\.texto">)[^<]*', r'\g<1>' + p['contacto'][0]),
             (r'(<a class="correo" id="correo" href="mailto:)[^"]*(">)[^<]*',
              r'\g<1>' + correo + r'\g<2>' + correo),
             (r'<p>[^<]*Portales Crespí, Palma de Mallorca</p>',
              f'<p>{nombre}, Palma de Mallorca</p>'),
         ],
         'src/js/textos.js': [
+            (r"'portada\.quien': '[^']*'", f"'portada.quien': '{p['quien'][1]}'"),
+            (r"'her\.idiomas\.d': '[^']*'", f"'her.idiomas.d': '{p['idiomas'][1]}'"),
+            (r"'con\.texto': '[^']*'", f"'con.texto': '{p['contacto'][1]}'"),
             (r"'titulo': '[^']*sistemas multiagente[^']*'",
              f"'titulo': '{nombre}, {rol_min} de sistemas multiagente y automatización'"),
             (r"'titulo': '[^']*multi-agent systems[^']*'",

@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=ae46294606';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=ae46294606';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=ae46294606';
-import { iniciarFondo } from './fondo.js?v=ae46294606';
-import { iniciarAgentes } from './demo-agentes.js?v=ae46294606';
-import { iniciarInstalador } from './demo-instalador.js?v=ae46294606';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=747beeee7d';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=747beeee7d';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=747beeee7d';
+import { iniciarFondo } from './fondo.js?v=747beeee7d';
+import { iniciarAgentes } from './demo-agentes.js?v=747beeee7d';
+import { iniciarInstalador } from './demo-instalador.js?v=747beeee7d';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=ae46294606';
+} from './demos.js?v=747beeee7d';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
@@ -43,23 +43,6 @@ const rotularMovimiento = () => {
 botonMovimiento.addEventListener('click', cambiarMovimiento);
 alCambiarMovimiento(rotularMovimiento);
 alCambiarIdioma(rotularMovimiento);
-
-// Los bloques que quedan más abajo entran con suavidad al llegar a ellos.
-if (!quieto()) {
-  const entrada = new IntersectionObserver((vistos) => {
-    for (const { target, isIntersecting } of vistos) {
-      if (!isIntersecting) continue;
-      target.classList.add('visto');
-      target.classList.remove('por-ver');
-      entrada.unobserve(target);
-    }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  for (const el of document.querySelectorAll('.columna > *, .mesa, .principal-resumen, .principal-partes > div, .instalador, .contacto h2, .contacto-cuerpo > *')) {
-    if (el.getBoundingClientRect().top < innerHeight) continue;
-    el.classList.add('por-ver');
-    entrada.observe(el);
-  }
-}
 
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {
