@@ -1,9 +1,9 @@
 // Mesa de edición: un planificador reparte el trabajo entre 8 agentes.
 // Todo se calcula a partir del instante t, así que se puede avanzar, retroceder
 // y provocar fallos sin guardar estados intermedios.
-import { texto, alCambiarIdioma } from './idioma.js?v=e9ac56d0a8';
-import { COLORES } from './colores.js?v=e9ac56d0a8';
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=e9ac56d0a8';
+import { texto, alCambiarIdioma } from './idioma.js?v=1db008b4f1';
+import { COLORES } from './colores.js?v=1db008b4f1';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=1db008b4f1';
 
 // Los 8 agentes de ClipReactor (clipreactor/agents/ en su repositorio). El respaldo no
 // tiene tarea propia: solo entra cuando la verificación marca un fallo.
