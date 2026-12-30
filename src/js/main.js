@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=747beeee7d';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=747beeee7d';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=747beeee7d';
-import { iniciarFondo } from './fondo.js?v=747beeee7d';
-import { iniciarAgentes } from './demo-agentes.js?v=747beeee7d';
-import { iniciarInstalador } from './demo-instalador.js?v=747beeee7d';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=373be359d0';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=373be359d0';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=373be359d0';
+import { iniciarFondo } from './fondo.js?v=373be359d0';
+import { iniciarAgentes } from './demo-agentes.js?v=373be359d0';
+import { iniciarInstalador } from './demo-instalador.js?v=373be359d0';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=747beeee7d';
+} from './demos.js?v=373be359d0';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
@@ -43,6 +43,18 @@ const rotularMovimiento = () => {
 botonMovimiento.addEventListener('click', cambiarMovimiento);
 alCambiarMovimiento(rotularMovimiento);
 alCambiarIdioma(rotularMovimiento);
+
+// La cabecera coge fondo al bajar y subraya la parte de la página en la que estás.
+const cabecera = document.querySelector('.cabecera');
+new IntersectionObserver(([e]) => cabecera.classList.toggle('suelta', !e.isIntersecting), { rootMargin: '-70px 0px 0px' })
+  .observe(document.querySelector('h1'));
+const PARTES = { principal: 'principal', metodo: 'metodo', instalador: 'principal', mas: 'principal', n22: 'principal', herramientas: 'herramientas', contacto: 'contacto', inicio: '' };
+const enVista = new IntersectionObserver((entradas) => entradas.filter((e) => e.isIntersecting).forEach((e) => {
+  cabecera.querySelectorAll('nav a').forEach((a) => {
+    if (a.hash === '#' + PARTES[e.target.id]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+}), { rootMargin: '-45% 0px -54%' });
+Object.keys(PARTES).forEach((id) => enVista.observe(document.getElementById(id)));
 
 const copiar = document.getElementById('copiar-correo');
 copiar.addEventListener('click', async () => {

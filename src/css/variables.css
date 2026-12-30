@@ -26,6 +26,12 @@
   --borde: #575d6b;
   --gris-claro: #b3b8c4;
   --fallo: #ff4657;
+  --pozo: #050609;
+
+  /* Esquinas: 4 en lo que se pulsa, 6 en lo que se mira y 10 en los paneles. */
+  --r: 4px;
+  --r-medio: 6px;
+  --r-panel: 10px;
 
   --texto: 'Archivo', 'Arial', sans-serif;
   --mono: 'Martian Mono', ui-monospace, 'Menlo', monospace;

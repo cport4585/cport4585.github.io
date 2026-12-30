@@ -5,9 +5,9 @@
 // Cada sección dice en el HTML qué figura quiere y dónde:
 //   data-figura="moneda" data-lado="izq|dcha|centro"
 // Las figuras están en figuras.js.
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=747beeee7d';
-import { FIGURAS, generar } from './figuras.js?v=747beeee7d';
-import { COLORES, rgb } from './colores.js?v=747beeee7d';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=373be359d0';
+import { FIGURAS, generar } from './figuras.js?v=373be359d0';
+import { COLORES, rgb } from './colores.js?v=373be359d0';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -191,6 +191,14 @@ const COLOR = {
   terreno: ['#7d86a0', '#ffffff', '#ffffff'],
 };
 
+// Composiciones que no son «texto a un lado, figura al otro» (data-plano).
+// alto: cuánto queda el centro de la figura por encima del panel, en pantallas.
+const PLANO = {
+  ancho: { alto: 0.2, e: 0.8 },
+  centro: { alto: 0.55, e: 0.66 },
+  cruz: { alto: 0.3, e: 0.5 },
+};
+
 export function iniciarFondo() {
   const raiz = document.documentElement;
   const lienzo = document.createElement('canvas');
@@ -235,7 +243,8 @@ export function iniciarFondo() {
 
   // --- Escenas: una por cada sección con data-figura ---
   const escenas = [...document.querySelectorAll('[data-figura]')].map((el) => ({
-    el, nombre: el.dataset.figura, lado: el.dataset.lado || 'centro', pose: POSE[el.dataset.figura],
+    el, nombre: el.dataset.figura, lado: el.dataset.lado || 'centro', plano: PLANO[el.dataset.plano],
+    apoyo: el.querySelector('.panel, .n22-dibujo'), pose: POSE[el.dataset.figura],
   }));
   escenas.forEach((e) => { e.color = COLOR[e.nombre].map(rgb); });
   const agentes = new Float32Array(COLORES.flatMap(rgb));
@@ -263,12 +272,18 @@ export function iniciarFondo() {
   }
 
   // Dónde va la figura de una escena, en coordenadas de pantalla (-1 a 1).
-  function lugar({ el, lado, pose, nombre }) {
+  function lugar({ el, lado, pose, nombre, plano, apoyo }) {
     if (nombre === 'terreno') return { x: 0, y: -0.2, e: pose.e, b: 1.9 };
     if (nombre === 'carriles') return { x: 0, y: 0, e: pose.e, b: 1.25 };
     if (vw >= 980) {
       if (nombre === 'orbita') return { x: 0.42, y: 0.32 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
       const x = Math.min(0.56, 666 / (vw / 2));
+      // Con data-plano la figura no se queda quieta en pantalla: va apoyada en su panel.
+      if (plano) {
+        // offsetTop no cuenta la animación de entrada del panel; así la figura no da saltos.
+        const centro = el.getBoundingClientRect().top + apoyo.offsetTop - el.offsetTop - vh * plano.alto;
+        return { x: lado === 'dcha' ? x : 0, y: Math.min(1.5, Math.max(-1.3, 1 - (2 * centro) / vh)), e: pose.e * plano.e * (vw / vh < 1.35 ? 0.8 : 1), b: 1 };
+      }
       return { x: lado === 'izq' ? -x : lado === 'dcha' ? x : 0, y: 0, e: pose.e * (vw / vh < 1.35 ? 0.72 : 0.9), b: 1 };
     }
     // En vertical, la figura ocupa el hueco que cada sección deja arriba.

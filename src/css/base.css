@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 html.traduciendo body { visibility: hidden; }
 
 html {
@@ -65,14 +65,17 @@ svg, canvas { display: block; max-width: 100%; }
   min-height: 48px;
   padding: 10px 22px;
   border: 2px solid var(--acento);
-  border-radius: 4px;
+  border-radius: var(--r);
   background: var(--acento);
   color: var(--tinta);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color .15s, color .15s;
+  transition: background-color .15s, color .15s, transform .12s;
 }
+/* Todo lo que se pulsa cede un poco al pulsarlo. */
+button { transition: transform .12s; }
+:is(.boton, button:not(.bloque, .idiomas button)):active { transform: scale(.97); }
 .boton[hidden] { display: none; }
 @media (hover: hover) { .boton:hover { background: #fff; border-color: #fff; } }
 .boton-linea { background: rgba(10, 11, 15, .45); border-color: #fff; color: #fff; }

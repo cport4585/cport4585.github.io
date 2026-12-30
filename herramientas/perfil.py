@@ -6,6 +6,7 @@
     python3 herramientas/perfil.py            (dice cuál está puesto)
 
 Toca el nombre, el género del titular, la trayectoria, los idiomas, el correo,
+el documento del Lenovo N22,
 el idioma por defecto y las etiquetas para compartir. Se puede ir y volver las veces que
 haga falta. Después hay que regenerar la imagen de compartir y ejecutar
 herramientas/versionar.py.
@@ -28,6 +29,7 @@ PERFILES = {
         'contacto': ('Si tienes un proyecto o un trabajo que me pueda encajar, mándame un correo. Tengo mucha flexibilidad, cualquier día de la semana.',
                      'If you have a project or a job that could suit me, send me an email. I’m very flexible, any day of the week.'),
         'correo': 'aitorp2009@gmail.com',
+        'n22': 'https://docs.google.com/document/d/1iiWD7zhe7ZtOto3Xele8JX4efWFJFII2Ccg9QgNet0E/edit?usp=sharing',
         'idioma': 'es',
     },
     'irene': {
@@ -40,6 +42,7 @@ PERFILES = {
         'contacto': ('Si tienes un proyecto o un trabajo que me pueda encajar, mándame un correo.',
                      'If you have a project or a job that could suit me, send me an email.'),
         'correo': 'ireportales@gmail.com',
+        'n22': 'https://docs.google.com/document/d/1EobaE16ZxVZXCQwrL9xCZw3Q2LzynR4toyrAn9EW8JA/edit?usp=sharing',
         'idioma': 'en',
     },
 }
@@ -97,6 +100,7 @@ def cambios(p):
             (r'(data-t="con\.texto">)[^<]*', r'\g<1>' + p['contacto'][0]),
             (r'(<a class="correo" id="correo" href="mailto:)[^"]*(">)[^<]*',
              r'\g<1>' + correo + r'\g<2>' + correo),
+            (r'https://docs\.google\.com/document/[^"]*', p['n22']),
             (r'<p>[^<]*Portales Crespí, Palma de Mallorca</p>',
              f'<p>{nombre}, Palma de Mallorca</p>'),
         ],

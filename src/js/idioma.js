@@ -1,6 +1,6 @@
 // Español e inglés. El español vive en index.html y aquí solo está su traducción;
 // los textos que genera JavaScript están en los dos idiomas en textos.js.
-import { INGLES, DINAMICOS } from './textos.js?v=747beeee7d';
+import { INGLES, DINAMICOS } from './textos.js?v=373be359d0';
 
 const raiz = document.documentElement;
 const original = new Map();

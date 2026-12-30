@@ -18,7 +18,7 @@
 
 .bloque {
   position: absolute; top: 4px; bottom: 4px; z-index: 1; padding: 0; overflow: hidden;
-  border: 1.5px solid #7c8290; border-radius: 3px; background: var(--tinta-2);
+  border: 1.5px solid #7c8290; border-radius: var(--r); background: var(--tinta-2);
 }
 .bloque::before { content: ''; position: absolute; inset: 0; width: calc(var(--p, 0) * 100%); background: #fff; }
 .bloque.bien { border-color: var(--c); }
@@ -37,13 +37,13 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 .mandos { display: grid; grid-template-columns: calc(148px - 14px) 1fr; gap: 14px; align-items: center; margin-top: 8px; }
 
 .mandos input { width: calc(100% + 14px); margin-inline: -7px; --carril: var(--tinta-3); --tirador: #fff; }
-.mando { min-height: 44px; padding: 8px 12px; border: 2px solid var(--acento); border-radius: 4px; background: var(--acento); color: var(--tinta); font-weight: 750; }
+.mando { min-height: 44px; padding: 8px 12px; border: 2px solid var(--acento); border-radius: var(--r); background: var(--acento); color: var(--tinta); font-weight: 750; }
 .mando-fallo { justify-self: start; padding-inline: 16px; background: transparent; border-color: var(--fallo); color: #fff; }
 @media (hover: hover) { .mando-fallo:hover { background: var(--fallo); border-color: var(--fallo); color: var(--tinta); } }
 @media (hover: hover) { .mando:not(.mando-fallo):hover { background: #fff; border-color: #fff; } }
 
 .monitor { display: grid; grid-template-columns: 124px 1fr; gap: 18px; align-items: center; }
-#monitor { width: 100%; border-radius: 6px; background: var(--tinta-2); }
+#monitor { width: 100%; border-radius: var(--r-medio); background: var(--tinta-2); }
 .monitor-texto { display: grid; gap: 12px; align-content: center; }
 .narracion { font-size: 1.15rem; font-weight: 700; line-height: 1.3; min-height: 3.9em; display: flex; align-items: end; }
 
@@ -67,21 +67,22 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 .opciones-codigo { display: grid; gap: 10px; }
 .opciones-codigo button {
   display: grid; gap: 8px; text-align: left; padding: 16px 18px; border: 2px solid var(--borde);
-  border-radius: 4px; background: rgba(255, 255, 255, .06); font-weight: 750; transition: border-color .15s;
+  border-radius: var(--r); background: rgba(255, 255, 255, .06); font-weight: 750; transition: border-color .15s;
 }
 @media (hover: hover) { .opciones-codigo button:hover { border-color: #fff; } }
 .opciones-codigo code { font: 500 .84rem/1.6 var(--mono); }
 .opciones-codigo code span { white-space: nowrap; }
-.opciones-codigo .buena { border-color: var(--acento); background: rgba(0, 192, 75, .17); }
-.opciones-codigo .mala { border-color: var(--fallo); background: rgba(255, 61, 148, .17); }
+.opciones-codigo .buena { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 17%, transparent); }
+.opciones-codigo .mala { border-color: var(--fallo); background: color-mix(in srgb, var(--fallo) 17%, transparent); }
 .veredicto { display: grid; gap: 12px; }
 .veredicto:empty { display: none; }
 .veredicto ul { display: grid; gap: 8px; }
 .veredicto li { padding-left: 22px; position: relative; }
-.veredicto li::before { content: ''; position: absolute; left: 0; top: .5em; width: 11px; height: 11px; background: var(--fallo); }
-.veredicto li.si::before { background: var(--acento); }
+/* Aspa o visto, además del color. */
+.veredicto li::before { content: ''; position: absolute; left: 0; top: .42em; width: 13px; height: 13px; background: var(--fallo); clip-path: polygon(16% 0, 50% 34%, 84% 0, 100% 16%, 66% 50%, 100% 84%, 84% 100%, 50% 66%, 16% 100%, 0 84%, 34% 50%, 0 16%); }
+.veredicto li.si::before { background: var(--acento); clip-path: polygon(0 55%, 16% 39%, 37% 60%, 84% 12%, 100% 28%, 37% 92%); }
 .veredicto code { font: 500 .86em var(--mono); }
-.regla-nueva { padding: 14px 16px; background: #000; border-radius: 4px; font: 500 .84rem/1.6 var(--mono); }
+.regla-nueva { padding: 14px 16px; background: var(--pozo); border-radius: var(--r); font: 500 .84rem/1.6 var(--mono); }
 .regla-nueva b { display: block; color: var(--acento-claro); font-weight: 700; }
 
 /* ================= Instalador ================= */
@@ -91,7 +92,7 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 #arch-form fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
 #arch-form legend { padding: 0; margin-bottom: 12px; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 750; line-height: 1.25; }
 #arch-form legend small { display: block; font-size: .95rem; font-weight: 500; color: var(--acento-claro); margin-bottom: 4px; }
-.opcion { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; padding: 11px 16px; border: 2px solid var(--tinta-3); border-radius: 4px; cursor: pointer; }
+.opcion { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; padding: 11px 16px; border: 2px solid var(--tinta-3); border-radius: var(--r); cursor: pointer; }
 .opcion input { appearance: none; width: 16px; height: 16px; margin: 0; border: 2px solid var(--gris-claro); border-radius: 50%; }
 @media (hover: hover) { .opcion:hover { border-color: var(--gris-claro); } }
 .opcion:has(input:checked) { border-color: var(--acento); background: var(--tinta-2); }
@@ -108,13 +109,13 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 .pasos li.hecho { color: var(--acento-claro); }
 .pasos li.ahora { color: #fff; }
 .equipo { display: grid; gap: 16px; align-content: start; }
-.pantalla { width: 100%; border-radius: 6px; border: 8px solid var(--tinta-3); background: #000; }
+.pantalla { width: 100%; border-radius: var(--r-medio); border: 8px solid var(--tinta-3); background: var(--pozo); }
 .disco { display: grid; grid-template-columns: minmax(max-content, 1fr) 5fr; gap: 6px; font-size: .9rem; font-weight: 650; line-height: 1.25; }
-.disco > div { padding: 12px; background: #2a2d36; border-radius: 4px; }
+.disco > div { padding: 12px; background: #2a2d36; border-radius: var(--r); }
 .disco .raiz { display: grid; gap: 8px; border: 2px solid transparent; }
 .disco .raiz.cifrada { border-color: var(--acento); background: var(--tinta-2); }
 .disco .volumenes { display: flex; flex-wrap: wrap; gap: 6px; }
-.disco .volumenes span { padding: 6px 10px; background: var(--acento); color: var(--tinta); border-radius: 3px; font: 600 .8rem/1.4 var(--mono); }
+.disco .volumenes span { padding: 6px 10px; background: var(--acento); color: var(--tinta); border-radius: var(--r); font: 600 .8rem/1.4 var(--mono); }
 .disco .volumenes .copia { background: none; color: var(--acento-claro); box-shadow: inset 0 0 0 1.5px var(--acento-claro); }
 @media (min-width: 900px) {
   .instalador { grid-template-columns: 5fr 6fr; gap: 6vw; }
@@ -124,13 +125,13 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 /* ================= Finanzas ================= */
 .flujo { display: grid; grid-template-columns: 1fr 1.35fr .8fr; gap: 0; align-items: center; }
 .flujo-fuentes { display: grid; gap: 12px; }
-.flujo-fuentes button { position: relative; min-height: 60px; padding: 8px 14px; text-align: left; border: 2px solid var(--borde); border-radius: 4px; background: rgba(255, 255, 255, .06); font-weight: 750; line-height: 1.2; }
+.flujo-fuentes button { position: relative; min-height: 60px; padding: 8px 14px; text-align: left; border: 2px solid var(--borde); border-radius: var(--r); background: rgba(255, 255, 255, .06); font-weight: 750; line-height: 1.2; }
 .flujo-fuentes small { display: block; font-size: .82rem; font-weight: 500; }
 .flujo-fuentes button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 @media (hover: hover) { .flujo-fuentes button:hover { background: var(--celda); } }
 @media (hover: hover) { .flujo-fuentes button[aria-pressed=true]:hover { background: var(--acento); } }
-.flujo-panel { position: relative; margin-left: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; background: #000; border-radius: 6px; }
-.flujo-panel span { display: grid; place-items: end start; min-height: 92px; padding: 10px 12px; background: var(--tinta-2); color: #fff; border-radius: 3px; font-weight: 700; font-size: .95rem; line-height: 1.2; transition: background-color .2s; }
+.flujo-panel { position: relative; margin-left: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; background: var(--pozo); border-radius: var(--r-medio); }
+.flujo-panel span { display: grid; place-items: end start; min-height: 92px; padding: 10px 12px; background: var(--tinta-2); color: #fff; border-radius: var(--r); font-weight: 700; font-size: .95rem; line-height: 1.2; transition: background-color .2s; }
 .flujo-panel span.viva { background: var(--acento); color: var(--tinta); }
 .flujo-aviso { position: relative; margin-left: 40px; }
 .flujo-aviso span { display: block; padding: 14px; background: var(--celda); border-radius: 14px 14px 14px 0; font-weight: 700; font-size: .95rem; line-height: 1.25; }
@@ -160,9 +161,9 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 .deslizador output { font-variant-numeric: tabular-nums; }
 
 /* ================= MCP ================= */
-#puntos { width: 100%; background: #000; border-radius: 6px; }
+#puntos { width: 100%; background: var(--pozo); border-radius: var(--r-medio); }
 .reglas { display: flex; flex-wrap: wrap; gap: 8px; }
-.reglas button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--borde); border-radius: 4px; background: rgba(255, 255, 255, .06); font-weight: 700; }
+.reglas button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--borde); border-radius: var(--r); background: rgba(255, 255, 255, .06); font-weight: 700; }
 @media (hover: hover) { .reglas button:hover { background: var(--celda); } }
 .reglas button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 
@@ -170,7 +171,7 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 .buscador { display: grid; gap: 12px; }
 .buscador-campos { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 10px; }
 .buscador label { display: grid; gap: 4px; font-size: .9rem; font-weight: 650; align-content: end; }
-.buscador input, .buscador select { width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid var(--borde); border-radius: 4px; background: #101217; font-size: 1rem; }
+.buscador input, .buscador select { width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid var(--borde); border-radius: var(--r); background: #101217; font-size: 1rem; }
 .buscador input:focus, .buscador select:focus { border-color: #fff; }
 #bus-lista { height: 232px; overflow-y: auto; font: 500 .8rem/1.4 var(--mono); }
 #bus-lista li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--celda); }
@@ -180,9 +181,10 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 @media (max-width: 480px) { .buscador-campos { grid-template-columns: 1fr 1fr; } .buscador-campos label:first-child { grid-column: 1 / -1; } }
 
 /* ================= Vigía ================= */
+.lectura { font-variant-numeric: tabular-nums; }
 .vigia { display: grid; gap: 16px; }
 .racks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.racks div { display: grid; gap: 4px; padding: 6px; background: #000; border-radius: 4px; }
+.racks div { display: grid; gap: 4px; padding: 6px; background: var(--pozo); border-radius: var(--r); }
 .racks i { height: clamp(16px, 2.1vw, 30px); border-radius: 2px; background: var(--tinta-3); transition: background-color .2s; }
 .racks i.mirado { background: #7c8290; }
 .racks i.libre { background: var(--acento-claro); }
@@ -191,8 +193,9 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 
 /* ================= Lenovo N22 ================= */
 #n22-portatil { width: min(100%, 470px); margin-inline: auto; }
+@media (min-width: 980px) { #n22-portatil { width: 100%; } }
 .arranque { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.arranque button { min-height: 52px; padding: 8px 12px; border: 2px solid var(--borde); border-radius: 4px; background: transparent; font-weight: 750; line-height: 1.2; }
+.arranque button { min-height: 52px; padding: 8px 12px; border: 2px solid var(--borde); border-radius: var(--r); background: transparent; font-weight: 750; line-height: 1.2; }
 @media (hover: hover) { .arranque button:hover { border-color: #fff; } }
 .arranque button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 

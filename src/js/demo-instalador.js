@@ -1,7 +1,7 @@
 // Simulación del instalador de Arch: cada respuesta cambia el disco y la pantalla.
-import { texto, alCambiarIdioma } from './idioma.js?v=747beeee7d';
-import { quieto } from './movimiento.js?v=747beeee7d';
-import { ESCRITORIOS } from './escritorios.js?v=747beeee7d';
+import { texto, alCambiarIdioma } from './idioma.js?v=373be359d0';
+import { quieto } from './movimiento.js?v=373be359d0';
+import { ESCRITORIOS } from './escritorios.js?v=373be359d0';
 
 const NOMBRES = { gnome: 'GNOME', kde: 'KDE Plasma', xfce: 'XFCE', hyprland: 'Hyprland', i3: 'i3' };
 const PREGUNTAS = [
