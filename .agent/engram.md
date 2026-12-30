@@ -32,7 +32,7 @@
 * **El correo abre Gmail en el ordenador y la aplicación de correo en el móvil** (`idioma.js`). `mailto:` dejaba una pestaña «Sin título» cuando el navegador no tiene ninguna aplicación asociada.
 * **Captura real de ClipReactor** (`src/img/panel-clipreactor*.webp`). Los títulos, notas y rutas no están desenfocados: se borraron y se pintó un desenfoque falso encima. No subir nunca la captura original. Si se cambia, repetir ese método.
 
-* **«En seis semanas ha publicado lo mismo que yo en un año».** La cifra a mano (unas 800 publicaciones desde noviembre de 2025) la dio Aitor. La API de Whop no deja contar los envíos de Content Rewards; solo se comprobó que hay actividad desde diciembre de 2025. Se compara publicación con publicación, no con un equipo de editores, porque no hay datos fiables de cuánto tarda un editor. Va por perfil (`ritmo` en `perfil.py`): en el de Irene se oculta.
+* **Sin comparaciones con trabajo a mano ni con equipos humanos** en ClipReactor: Aitor no quiere mostrar esa información.
 
 ## Estado
 * Web rediseñada en diciembre de 2026. La versión anterior está en la rama `version-anterior`.

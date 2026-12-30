@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=9850e4ccec';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=9850e4ccec';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=9850e4ccec';
-import { iniciarFondo } from './fondo.js?v=9850e4ccec';
-import { iniciarAgentes } from './demo-agentes.js?v=9850e4ccec';
-import { iniciarInstalador } from './demo-instalador.js?v=9850e4ccec';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=1db008b4f1';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=1db008b4f1';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=1db008b4f1';
+import { iniciarFondo } from './fondo.js?v=1db008b4f1';
+import { iniciarAgentes } from './demo-agentes.js?v=1db008b4f1';
+import { iniciarInstalador } from './demo-instalador.js?v=1db008b4f1';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=9850e4ccec';
+} from './demos.js?v=1db008b4f1';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
