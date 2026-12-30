@@ -23,10 +23,14 @@
 * **Los archivos van con versión (`?v=`).** En diciembre de 2026 se publicó sin ella y se vio la página nueva con los estilos viejos: una franja blanca y ningún fondo. Por eso existe `herramientas/versionar.py`.
 
 * **Revisión con la skill `frontend-design` (diciembre de 2026).** Se quitó lo que delata a una web generada: un único verde sobre negro, bloques que entran deslizándose, etiquetas encima de los títulos y cifras repetidas. No volver a ponerlo.
-* **Revisión con las skills UI/UX Pro Max y TasteSkill (diciembre de 2026).** Aplicado: tres composiciones nuevas para romper la fila de secciones iguales (`data-plano` en `index.html`, `PLANO` en `fondo.js`), cabecera fija que marca la sección, «Con qué trabajo» sin tabla de rayas, aspa y visto además del color, respuesta al pulsar y una escala de esquinas (`--r`, `--r-medio`, `--r-panel`). Regla: no poner más de tres secciones seguidas con texto a un lado y figura al otro.
+* **Revisión con las skills UI/UX Pro Max y TasteSkill (diciembre de 2026).** Aplicado: tres composiciones nuevas para romper la fila de secciones iguales (`data-plano` en `index.html`, `PLANO` en `fondo.js`), cabecera fija que marca la sección, aspa y visto además del color, respuesta al pulsar y una escala de esquinas (`--r`, `--r-medio`, `--r-panel`). Regla: no poner más de tres secciones seguidas con texto a un lado y figura al otro.
   Descartado a propósito: un solo color para toda la web (aquí cada proyecto tiene el suyo), respetar siempre «menos movimiento» (petición expresa; está el botón), texto que entra deslizándose y la estructura de página de documentación que proponía el buscador de UI/UX Pro Max.
 * **El documento del N22 también va por perfil** (`n22` en `perfil.py`): cada uno enlaza el suyo.
 * **Trayectoria, idiomas y disponibilidad son de cada persona** y viven en `herramientas/perfil.py`. No mezclar los de un perfil con los del otro.
+
+* **«Con qué trabajo» se queda como tabla con rayas.** Se probó en dos columnas y prefirió la tabla.
+* **El correo abre Gmail en el ordenador y la aplicación de correo en el móvil** (`idioma.js`). `mailto:` dejaba una pestaña «Sin título» cuando el navegador no tiene ninguna aplicación asociada.
+* **Captura real de ClipReactor** (`src/img/panel-clipreactor*.webp`). Los títulos, notas y rutas no están desenfocados: se borraron y se pintó un desenfoque falso encima. No subir nunca la captura original. Si se cambia, repetir ese método.
 
 ## Estado
 * Web rediseñada en diciembre de 2026. La versión anterior está en la rama `version-anterior`.

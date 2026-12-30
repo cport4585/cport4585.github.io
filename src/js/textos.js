@@ -21,6 +21,8 @@ export const INGLES = {
   'principal.resumen': 'It handles the whole process, from the idea until the video is edited, checked and published on Instagram, TikTok and YouTube. In the first six weeks it made more than 800 posts and passed 4.5 million views.',
   'principal.origen': 'I started it on my own in November 2026, and it’s written in Python and JavaScript.',
   'principal.enlace': 'See the project',
+  'captura.alt': 'ClipReactor dashboard with several agents working at once. Each card shows which agent it is, when it started and how far along it is.',
+  'captura.pie': 'The ClipReactor dashboard while the agents work',
   'principal.p1.t': 'A planner hands out the work',
   'principal.p1': 'It decides which agent does what, keeps an eye on them and checks in Git what each one has changed.',
   'principal.p2.t': 'The videos edit themselves',
@@ -117,6 +119,7 @@ export const INGLES = {
 
   'con.titulo': 'Write to me and let’s talk',
   'con.texto': 'If you have a project or a job that could suit me, send me an email. I’m very flexible, any day of the week.',
+  'con.escribir': 'Email me',
   'con.copiar': 'Copy email',
   'pie.arriba': 'Back to top',
 };
