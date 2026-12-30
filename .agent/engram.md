@@ -15,7 +15,8 @@
 * **La mesa de agentes se calcula entera a partir del instante `t`.** Por eso se puede avanzar, retroceder y provocar fallos sin estados intermedios.
 * **Los 8 agentes de la demo son los de verdad** (carpeta `clipreactor/agents/` de ClipReactor). El respaldo solo aparece cuando hay un fallo. Los tiempos son ilustrativos, y así lo dice la página.
 * **El titular (h1) no lleva el nombre**, por petición suya. El nombre aparece en la marca, el pie, el `<title>` y las etiquetas para compartir, pero no en el titular grande ni en la imagen de redes. El h1 dice el rol: «Desarrolladora de software».
-* **Inglés por defecto (diciembre de 2026).** La web abre en inglés para cualquiera; con el botón EN/ES o `?lang=es` se pasa a español y se recuerda. El `<html lang>`, el `<title>`, la descripción, las etiquetas Open Graph y la imagen para compartir están en inglés (las leen los buscadores y redes sin ejecutar el selector). El cuerpo base del HTML sigue en español y el JS lo traduce; sin JS se vería en español.
+* **Dos perfiles, un comando (`herramientas/perfil.py`).** La web puede firmarse como **Aitor Portales Crespí** (abre en castellano) o como **Irene Portales Crespí** (abre en inglés). El script cambia el nombre, las palabras con género del castellano, el correo, el idioma por defecto y las etiquetas para compartir; la ida y vuelta deja los archivos idénticos. Tras cambiarlo hay que regenerar `src/img/compartir.png` y ejecutar `versionar.py`. **Activo ahora: aitor.** El estado de Irene está guardado en la rama `version-irene`.
+* El cuerpo del HTML está escrito en castellano y el JS lo traduce al inglés; sin JS se ve en castellano.
 * El contenido sale de su CV (`src/js/textos.js` tiene las dos versiones). Inglés C1; alemán B1 de comprensión y A2 al hablar y escribir. Correo: `ireportales@gmail.com`.
 * Se retiraron la terminal, el monitor con datos falsos, el sonido, el cursor propio y la práctica de clase.
 

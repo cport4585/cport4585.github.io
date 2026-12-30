@@ -14,6 +14,7 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `src/js/configuracion.js` | **Nombre y enlace del proyecto principal.** Es el único sitio donde se cambian |
 | `src/js/textos.js` | Traducción al inglés y textos de las demostraciones en los dos idiomas |
 | `src/js/idioma.js` | Selector de idioma |
+| `herramientas/perfil.py` | **Cambia el perfil: Aitor o Irene, y el idioma por defecto** |
 | `src/js/movimiento.js` | Parar y reactivar las animaciones |
 | `src/js/fondo.js` | Motor del mundo 3D: cámara, luz, transiciones, puntero |
 | `src/js/figuras.js` | Figuras que forman las partículas |
@@ -28,7 +29,7 @@ Este repositorio es el portfolio web de Irene Portales Crespí, publicado con Gi
 | `.agent/specs/` | Diseño de la web actual |
 
 ## Antes de publicar
-Ejecuta `python3 herramientas/versionar.py`. Pone la misma versión a todos los estilos y módulos para que nadie reciba la página nueva con archivos viejos guardados en su navegador. Con `--comprobar` avisa si falta hacerlo.
+Si has cambiado de perfil con `herramientas/perfil.py`, regenera antes `src/img/compartir.png`. Después, ejecuta `python3 herramientas/versionar.py`. Pone la misma versión a todos los estilos y módulos para que nadie reciba la página nueva con archivos viejos guardados en su navegador. Con `--comprobar` avisa si falta hacerlo.
 
 ## Al terminar
 Actualiza `.agent/engram.md` si cambia una norma, una decisión o el estado del proyecto.

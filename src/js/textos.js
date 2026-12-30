@@ -137,9 +137,9 @@ export const INGLES = {
 // Textos que escribe JavaScript.
 export const DINAMICOS = {
   es: {
-    'titulo': 'Irene Portales Crespí, desarrolladora de sistemas multiagente y automatización',
+    'titulo': 'Aitor Portales Crespí, desarrollador de sistemas multiagente y automatización',
     'descripcion': 'Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.',
-    'correo.asunto': 'Hola, Irene. He visto tu portfolio',
+    'correo.asunto': 'Hola, Aitor. He visto tu portfolio',
     'mov.parar': 'Parar animación', 'mov.activar': 'Activar animación',
     'copiado': 'Copiado',
     'copiar.no': 'No se ha podido copiar. El correo es ireportales@gmail.com',
@@ -240,9 +240,9 @@ export const DINAMICOS = {
     'n22.windows': 'Portátil con Windows 11 Pro en pantalla',
   },
   en: {
-    'titulo': 'Irene Portales Crespí, developer of multi-agent systems and automation',
+    'titulo': 'Aitor Portales Crespí, developer of multi-agent systems and automation',
     'descripcion': 'I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools. Palma de Mallorca, Spain.',
-    'correo.asunto': 'Hi Irene, I have seen your portfolio',
+    'correo.asunto': 'Hi Aitor, I have seen your portfolio',
     'mov.parar': 'Stop animation', 'mov.activar': 'Play animation',
     'copiado': 'Copied',
     'copiar.no': 'Could not copy. The address is ireportales@gmail.com',

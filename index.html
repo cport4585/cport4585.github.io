@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Irene Portales Crespí, developer of multi-agent systems and automation</title>
-  <meta name="description" content="I design, build and maintain my own software with AI assistants: multi-agent systems, automation, API integrations and Linux tools. Palma de Mallorca, Spain.">
+  <title>Aitor Portales Crespí, desarrollador de sistemas multiagente y automatización</title>
+  <meta name="description" content="Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux. Palma de Mallorca.">
   <meta name="theme-color" content="#030806">
   <link rel="canonical" href="https://cport4585.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cport4585.github.io/">
-  <meta property="og:site_name" content="Irene Portales Crespí">
-  <meta property="og:title" content="Software developer: AI, automation and Linux">
-  <meta property="og:description" content="Eight AI agents that turn an idea into a published video, an Arch Linux installer, and more software I have built.">
+  <meta property="og:site_name" content="Aitor Portales Crespí">
+  <meta property="og:title" content="Desarrollador de software: IA, automatización y Linux">
+  <meta property="og:description" content="Ocho agentes de IA que convierten una idea en un vídeo publicado, un instalador de Arch Linux y más software propio.">
   <meta property="og:image" content="https://cport4585.github.io/src/img/compartir.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Software developer. Multi-agent systems, automation and Linux tools.">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:image:alt" content="Desarrollador de software. Sistemas multiagente, automatización y herramientas de Linux.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
     (function () {
       var r = document.documentElement, i;
       try { i = new URLSearchParams(location.search).get('lang') || localStorage.getItem('idioma'); } catch (e) { }
-      if (i !== 'es' && i !== 'en') i = 'en'; // Inglés por defecto; el botón y ?lang= cambian y se recuerda.
+      if (i !== 'es' && i !== 'en') i = 'es'; // Castellano por defecto; el botón y ?lang= cambian y se recuerda.
       r.dataset.idioma = i;
       r.classList.add('js');
       // La página se anima siempre, salvo que se haya parado con el botón.
@@ -41,18 +41,18 @@
   </script>
 
   <link rel="preload" href="src/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/css/variables.css?v=5388d9d623">
-  <link rel="stylesheet" href="src/css/base.css?v=5388d9d623">
-  <link rel="stylesheet" href="src/css/secciones.css?v=5388d9d623">
-  <link rel="stylesheet" href="src/css/demos.css?v=5388d9d623">
-  <script type="module" src="src/js/main.js?v=5388d9d623"></script>
+  <link rel="stylesheet" href="src/css/variables.css?v=9ca0d1ba8d">
+  <link rel="stylesheet" href="src/css/base.css?v=9ca0d1ba8d">
+  <link rel="stylesheet" href="src/css/secciones.css?v=9ca0d1ba8d">
+  <link rel="stylesheet" href="src/css/demos.css?v=9ca0d1ba8d">
+  <script type="module" src="src/js/main.js?v=9ca0d1ba8d"></script>
 </head>
 
 <body>
   <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
 
   <header class="cabecera banda">
-    <a class="marca" href="#inicio">Irene Portales Crespí</a>
+    <a class="marca" href="#inicio">Aitor Portales Crespí</a>
     <nav aria-label="Secciones" data-t-aria="nav.aria">
       <a href="#principal" data-t="nav.proyectos">Proyectos</a>
       <a href="#metodo" data-t="nav.metodo">Cómo trabajo</a>
@@ -70,11 +70,11 @@
 
     <!-- ================= PRESENTACIÓN ================= -->
     <section class="portada banda" id="inicio" data-figura="orbita">
-      <h1><span data-t="hero.1">Desarrolladora</span> <span data-t="hero.2">de software</span></h1>
+      <h1><span data-t="hero.1">Desarrollador</span> <span data-t="hero.2">de software</span></h1>
       <div class="portada-texto">
         <p class="lema" data-t="portada.lema">Diseño, construyo y mantengo mi propio software con asistentes de IA: sistemas multiagente, automatización, integraciones con API y herramientas de Linux.</p>
         <div class="portada-lado">
-          <p data-t="portada.quien">Desarrolladora de software autodidacta, con experiencia en integración social y atención al cliente. En Palma de Mallorca.</p>
+          <p data-t="portada.quien">Desarrollador de software autodidacta, con experiencia en integración social y atención al cliente. En Palma de Mallorca.</p>
           <p class="acciones">
             <a class="boton" href="#contacto" data-t="portada.escribeme">Escríbeme</a>
             <a class="boton boton-linea" href="https://github.com/cport4585" target="_blank" rel="noopener">GitHub</a>
@@ -134,7 +134,7 @@
       <div class="principal-detalle banda" data-tapa>
         <div class="principal-resumen">
           <p class="texto-grande" data-t="principal.resumen">Automatiza todo el ciclo: de la idea a la edición, el control de calidad y la publicación en Instagram, TikTok y YouTube. En sus primeras seis semanas superó los 4,5 millones de visitas y las 800 publicaciones.</p>
-          <p data-t="principal.origen">Proyecto personal en Python y JavaScript, en marcha desde noviembre de 2026. Soy su única dueña.</p>
+          <p data-t="principal.origen">Proyecto personal en Python y JavaScript, en marcha desde noviembre de 2026. Soy su único dueño.</p>
           <p><a class="boton" id="principal-enlace" href="#principal" target="_blank" rel="noopener" hidden data-t="principal.enlace">Ver el proyecto</a></p>
         </div>
         <div class="principal-partes">
@@ -387,7 +387,7 @@
   </main>
 
   <footer class="pie banda">
-    <p>Irene Portales Crespí, Palma de Mallorca</p>
+    <p>Aitor Portales Crespí, Palma de Mallorca</p>
     <p><a href="#inicio" data-t="pie.arriba">Volver arriba</a></p>
   </footer>
 </body>

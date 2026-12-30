@@ -1,13 +1,13 @@
-import { PROYECTO_PRINCIPAL } from './configuracion.js?v=5388d9d623';
-import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=5388d9d623';
-import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=5388d9d623';
-import { iniciarFondo } from './fondo.js?v=5388d9d623';
-import { iniciarAgentes } from './demo-agentes.js?v=5388d9d623';
-import { iniciarInstalador } from './demo-instalador.js?v=5388d9d623';
+import { PROYECTO_PRINCIPAL } from './configuracion.js?v=9ca0d1ba8d';
+import { iniciarIdioma, alCambiarIdioma, texto } from './idioma.js?v=9ca0d1ba8d';
+import { quieto, cambiarMovimiento, alCambiarMovimiento } from './movimiento.js?v=9ca0d1ba8d';
+import { iniciarFondo } from './fondo.js?v=9ca0d1ba8d';
+import { iniciarAgentes } from './demo-agentes.js?v=9ca0d1ba8d';
+import { iniciarInstalador } from './demo-instalador.js?v=9ca0d1ba8d';
 import {
   iniciarArchivos, iniciarRespuestas, iniciarFinanzas, iniciarTiendas,
   iniciarAnuncios, iniciarBuscador, iniciarVigia, iniciarPortatil,
-} from './demos.js?v=5388d9d623';
+} from './demos.js?v=9ca0d1ba8d';
 
 // Si una demostración falla, el resto de la página sigue funcionando.
 const probar = (fn) => { try { fn(); } catch (error) { console.error(error); } };
