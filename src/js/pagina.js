@@ -21,7 +21,7 @@ visor.addEventListener('keydown', (e) => {
 const vigia = new IntersectionObserver((entradas) => entradas.forEach(({ target: v, isIntersecting }) => {
   if (document.fullscreenElement === v) return;
   if (!isIntersecting) v.pause();
-  else if (!v.dataset.parado) v.play().catch(() => {});
+  else if (!v.dataset.parado && !v.closest('.windows')) v.play().catch(() => {});
 }), { threshold: 0.1 });
 document.querySelectorAll('.video').forEach((caja) => {
   const v = caja.querySelector('video'), pausa = caja.querySelector('.pausa');
@@ -37,3 +37,20 @@ document.querySelectorAll('.video').forEach((caja) => {
   pausa.addEventListener('click', () => { if (v.paused) { delete v.dataset.parado; v.play(); } else { v.dataset.parado = 'si'; v.pause(); } });
   vigia.observe(v);
 });
+
+// N22: primero la foto con Windows y, a los tres segundos de verla, el vídeo con Arch Linux. El interruptor cambia entre los dos.
+const n22 = document.getElementById('n22'), arch = n22.querySelector('video'), [bWindows, bArch] = n22.querySelectorAll('.interruptor button');
+let turno;
+const poner = (windows) => {
+  clearTimeout(turno); mirar.disconnect();
+  n22.classList.toggle('windows', windows);
+  bWindows.setAttribute('aria-pressed', windows); bArch.setAttribute('aria-pressed', !windows);
+  delete arch.dataset.parado;
+  if (windows) arch.pause(); else { arch.currentTime = 0; arch.play().catch(() => {}); }
+};
+const mirar = new IntersectionObserver(([e]) => {
+  clearTimeout(turno);
+  if (e.isIntersecting) { arch.preload = 'auto'; turno = setTimeout(poner, 3000, false); }
+}, { threshold: 0.6 });
+mirar.observe(n22.querySelector('.cambia'));
+bWindows.addEventListener('click', () => poner(true)); bArch.addEventListener('click', () => poner(false));
