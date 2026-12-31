@@ -1,7 +1,7 @@
 # Memoria del proyecto
 
 ## Normas vigentes
-1. **La estructura de mouredev.** Sigue su «portafolio perfecto» (https://github.com/mouredev/portafolio-template): foto, nombre, qué estudia, correo escrito, CV en PDF, GitHub, sobre mí, habilidades por categorías, experiencia, proyectos con imagen del mismo tamaño, tecnologías y código, formación, y contacto al final. Poco texto y casi sin animación. Aitor descartó antes la de partículas (rama `version-3d`) y las blancas de solo texto o pocas palabras. Enséñale el diseño antes de publicar un cambio grande.
+1. **La estructura de mouredev.** Sigue su «portafolio perfecto» (https://github.com/mouredev/portafolio-template): foto, nombre, qué estudia, correo escrito, CV en PDF, GitHub, sobre mí, habilidades por categorías, experiencia, proyectos con imagen del mismo tamaño, tecnologías y código, formación, y contacto al final. Poco texto y casi sin animación. Aitor descartó antes la de partículas (rama `version-3d`) y las blancas de solo texto o pocas palabras. Se abre en modo claro. Las capturas llenan su recuadro, sin fondo de color detrás. La versión inglesa (`en.html`) existe, pero Aitor quitó el botón que llevaba a ella. Enséñale el diseño antes de publicar un cambio grande.
 2. **Cosas reales.** Las fotos son suyas. No se inventan cifras, clientes ni testimonios, y se dice también lo que no funcionó.
 3. **Para quien la lee.** La abren responsables de tiendas y talleres desde el QR de su CV. No hay que explicarles lo que ya saben. Usa el azul del CV (`#1046c0`).
 4. **Privacidad.** Es pública. Su foto y su CV recortado están con su permiso. Por lo demás, ni edad, ni teléfono, ni dirección, ni centro de estudios, ni nombres de negocios, clientes, creadores o cuentas de redes sociales.

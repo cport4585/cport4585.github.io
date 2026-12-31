@@ -65,15 +65,14 @@ dt { color: var(--gris); line-height: 1.5; }
 
 /* Proyectos */
 #proyectos > h2 { margin-bottom: 30px; }
-.marco { overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radio); background: linear-gradient(145deg, #5f8fff, #1f55d6 45%, #12327f); }
-.marco img { width: 100%; height: 100%; padding: 8% 8% 0; object-fit: cover; object-position: 0 0; }
-.marco img { padding: 0; margin: 8% 0 0 8%; width: 92%; height: 92%; border-radius: 12px 0 0 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-@media (hover: hover) { article:hover .marco img { transform: translate(-1.6%, -2.4%); } }
+.marco { overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--raya); border-radius: var(--radio); }
+.marco img { width: 100%; height: 100%; object-fit: cover; }
 article { display: grid; align-content: start; gap: 12px; }
 article > p, .grande p, .corto p { color: var(--gris); }
 article .marco { margin-bottom: 8px; }
 article .acciones { margin-top: 8px; }
 .grande > div:last-child { display: grid; align-content: center; gap: 14px; }
+.grande .marco { aspect-ratio: 16 / 9; }
 .grande h3 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
 .nota { margin-block: clamp(48px, 7vw, 76px) 26px; color: var(--gris); }
 .rejilla { display: grid; gap: 52px clamp(28px, 4vw, 44px); }
