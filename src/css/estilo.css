@@ -40,7 +40,10 @@ p { text-wrap: pretty; }
 .inicio { display: flex; align-items: center; gap: clamp(28px, 5vw, 56px); padding-block: clamp(48px, 8vw, 96px) clamp(56px, 8vw, 88px); }
 .yo { flex: none; width: clamp(148px, 21vw, 224px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); font-weight: 750; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
-.rol { margin-block: 12px 28px; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.35; }
+.rol { margin-top: 12px; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.35; }
+.datos { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-block: 14px 26px; color: var(--gris); }
+.datos li { display: flex; align-items: flex-start; gap: 8px; }
+.datos svg { margin-top: .17em; color: var(--tono); }
 
 /* Secciones: título a la izquierda y contenido a la derecha */
 main > section:not(.inicio) { padding-block: calc(var(--aire) / 2); }
