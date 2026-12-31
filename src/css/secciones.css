@@ -1,0 +1,183 @@
+/* Toda la página flota sobre el mundo de partículas de fondo.js. Ninguna
+   sección tiene fondo propio: solo los paneles, para que se lean bien. */
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+  gap: 8px 32px; padding-block: 18px;
+}
+.marca { white-space: nowrap; font-weight: 750; text-decoration: none; padding-block: 10px; }
+.cabecera nav { display: flex; gap: 4px 26px; }
+.cabecera nav a { padding-block: 10px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.idiomas { display: flex; border: 2px solid #fff; border-radius: var(--r); overflow: hidden; background: rgba(10, 11, 15, .5); }
+.idiomas button { min-width: 44px; min-height: 40px; border: 0; background: transparent; font-weight: 750; }
+.idiomas button[aria-pressed=true] { background: #fff; color: var(--tinta); }
+.idiomas button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+@media (hover: hover) { .cabecera nav a:hover, .marca:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+/* En pantallas anchas acompaña toda la página y marca dónde estás. */
+@media (min-width: 760px) {
+  .cabecera { position: fixed; padding-block: 10px; }
+  .cabecera::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(11, 12, 16, .9);
+    border-bottom: 1px solid rgba(255, 255, 255, .12); opacity: 0; transition: opacity .25s;
+  }
+  .cabecera.suelta::before { opacity: 1; }
+  .cabecera nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .5em; }
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 3vh, 38px);
+  padding-block: 110px clamp(28px, 5vh, 56px);
+}
+h1 {
+  font-size: clamp(2rem, 10.1vw, 9.6rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: .88;
+  letter-spacing: -.047em;
+  margin-left: -.047em;
+  animation: reencuadre 1.5s cubic-bezier(.16, .9, .2, 1) both;
+}
+h1 span { display: block; }
+@keyframes reencuadre { from { font-stretch: 62%; } to { font-stretch: 125%; } }
+.portada-texto { display: grid; gap: 22px; }
+.lema { font-size: clamp(1.2rem, 1.9vw, 1.7rem); font-weight: 600; line-height: 1.3; max-width: 32em; }
+.portada-lado { display: grid; gap: 18px; align-content: start; }
+.portada-lado > p:first-child { color: #d8dbe3; }
+.destacado {
+  display: grid; gap: 4px clamp(20px, 3vw, 48px); align-items: baseline;
+  padding-top: clamp(16px, 2.4vh, 26px); border-top: 1px solid rgba(255, 255, 255, .28); text-decoration: none;
+}
+.destacado b { font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 850; font-stretch: 115%; line-height: 1.15; letter-spacing: -.015em; }
+.destacado span { max-width: 44em; color: #d8dbe3; }
+@media (hover: hover) { .destacado:hover b { text-decoration: underline; text-underline-offset: .2em; } }
+@media (min-width: 760px) { .destacado { grid-template-columns: auto 1fr; } }
+@media (min-width: 900px) { .portada-texto { grid-template-columns: 7fr 4fr; gap: 6vw; align-items: end; } }
+
+/* ---------- Escenas: contenido a un lado, figura al otro ---------- */
+.escena { padding-block: clamp(90px, 17vh, 190px); }
+.columna { display: grid; gap: clamp(18px, 2vw, 28px); align-content: center; }
+.columna > p, .principios { max-width: 36em; }
+@media (min-width: 980px) {
+  .escena { min-height: 118vh; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; }
+  .escena > .columna { grid-column: 1; }
+  .escena[data-lado=izq] { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
+  .escena[data-lado=izq] > .columna { grid-column: 2; }
+}
+/* Composiciones distintas, para que no sean todas «texto y figura».
+   La figura de cada una va apoyada en su panel (ver PLANO en fondo.js). */
+@media (min-width: 980px) {
+  .escena[data-plano] { display: block; min-height: 0; }
+  /* centro: la figura arriba y todo centrado debajo. */
+  .escena[data-plano=centro] { padding-top: 56vh; }
+  [data-plano=centro] .columna { justify-items: center; text-align: center; }
+  [data-plano=centro] h3 { max-width: 16em; }
+  [data-plano=centro] .panel { width: 100%; text-align: left; margin-top: 12px; }
+  [data-plano=centro] .demo { justify-self: center; }
+  /* cruz: titular a lo ancho, dibujo grande a un lado y texto al otro. */
+  [data-plano=cruz] .columna { grid-template: auto repeat(4, auto) 1fr / minmax(0, 6fr) minmax(0, 5fr); column-gap: 6vw; }
+  [data-plano=cruz] h2 { grid-column: 1 / -1; margin-bottom: clamp(20px, 5vh, 60px); font-size: clamp(2.6rem, 5.3vw, 5.8rem); max-width: 11em; }
+  [data-plano=cruz] .columna > p { grid-column: 2; }
+  [data-plano=cruz] .n22-dibujo { grid-area: 2 / 1 / -1 / 2; gap: 20px; }
+}
+/* En vertical, cada escena empieza con un hueco donde se ve su figura. */
+@media (max-width: 979px) { .escena { padding-block: 54vh 40px; padding-block: 54svh 40px; } }
+
+h2 { font-size: clamp(2.1rem, 4.7vw, 4.6rem); font-weight: 880; font-stretch: 120%; line-height: .98; letter-spacing: -.03em; }
+.escena h3 { font-size: clamp(2rem, 4.1vw, 3.9rem); font-weight: 860; font-stretch: 118%; line-height: 1; letter-spacing: -.028em; }
+.principios { display: grid; gap: 16px; font-size: clamp(1.1rem, 1.4vw, 1.25rem); }
+.ficha { font-size: .95rem; color: var(--gris-claro); }
+
+/* Panel: lo justo de fondo para leer encima de las partículas. */
+.panel { padding: clamp(18px, 2vw, 28px); border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--r-panel); background: rgba(10, 11, 15, .84); }
+.n22-dibujo { display: grid; gap: 12px; align-content: start; }
+
+/* ---------- Proyecto principal ---------- */
+.principal { padding-top: clamp(40px, 10vh, 110px); }
+.mesa { padding: clamp(18px, 2.2vw, 34px); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--r-panel); background: rgba(10, 11, 15, .88);  }
+.mesa-cabeza { display: grid; gap: 6px; }
+.mesa-cabeza p { color: var(--gris-claro); font-size: 1.125rem; }
+.mesa h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); }
+
+.principal-detalle { padding-block: clamp(80px, 14vh, 160px) clamp(60px, 10vh, 120px); display: grid; gap: clamp(48px, 7vw, 100px); }
+.principal-resumen { display: grid; gap: 20px; }
+.principal-resumen .texto-grande { font-size: clamp(1.5rem, 3.1vw, 2.9rem); line-height: 1.18; font-weight: 700; font-stretch: 106%; letter-spacing: -.015em; max-width: 26em; }
+.captura { margin: 0; display: grid; gap: 14px; }
+.captura img { width: 100%; height: auto; display: block; border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--r-panel); }
+.captura figcaption { font-size: .95rem; color: var(--gris-claro); }
+.principal-partes { display: grid; gap: 36px clamp(28px, 3.4vw, 52px); }
+.principal-partes > div { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .28); }
+@media (min-width: 620px) { .principal-partes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .principal-partes { grid-template-columns: repeat(4, 1fr); } }
+.archivos { display: grid; grid-template-columns: repeat(50, 1fr); gap: 1.5px; margin-block: 4px; }
+.archivos i { aspect-ratio: 1; background: #4a4f5c; }
+.archivos i.prueba { background: var(--acento); }
+
+/* ---------- Arch ---------- */
+.arch-demo { padding-bottom: clamp(60px, 12vh, 140px); }
+
+/* ---------- Taller ---------- */
+.oficio { display: grid; gap: 22px; }
+.oficio > div { display: grid; gap: 6px; max-width: 36em; }
+.oficio h3 { font-size: clamp(1.25rem, 1.7vw, 1.55rem); font-weight: 800; font-stretch: 108%; line-height: 1.15; letter-spacing: -.01em; }
+
+/* ---------- Herramientas ---------- */
+.herramientas dl { display: grid; }
+.herramientas dl > div { display: grid; gap: 2px 24px; padding-block: 16px; border-top: 1px solid rgba(255, 255, 255, .24); }
+.herramientas dl > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, .24); }
+.herramientas dt { font-weight: 750; }
+.herramientas dd { font-size: 1.125rem; }
+@media (min-width: 620px) { .herramientas dl > div { grid-template-columns: 8em 1fr; } }
+
+/* ---------- Contacto ---------- */
+.contacto { min-height: 100vh; min-height: 100svh; padding-block: clamp(110px, 20vh, 220px) clamp(48px, 9vh, 100px); display: grid; align-content: space-between; gap: clamp(40px, 8vh, 110px); }
+.contacto h2 { font-size: clamp(2.6rem, 8.3vw, 8.4rem); font-weight: 900; font-stretch: 124%; line-height: .9; letter-spacing: -.042em; }
+.contacto-cuerpo { display: grid; gap: 28px; align-items: end; }
+.correo { display: inline-block; margin-bottom: 18px; font-size: clamp(1.4rem, 3.3vw, 2.8rem); font-weight: 800; letter-spacing: -.015em; text-decoration-thickness: 3px; text-decoration-color: var(--acento); }
+@media (min-width: 900px) { .contacto-cuerpo { grid-template-columns: 5fr 7fr; gap: 6vw; } }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 18px 26px; padding-right: max(var(--margen), calc((100vw - 1360px) / 2), 84px); font-weight: 600; }
+.pie a { display: inline-block; padding-block: 8px; }
+.pie p:first-child { padding-block: 8px; }
+
+/* ---------- Texto suelto sobre las partículas ---------- */
+:is(.portada, .cabecera, .columna, .principal-detalle, .contacto, .pie) :is(h1, h2, h3, p, li, dt, dd, a) { text-shadow: 0 0 26px rgba(4, 5, 8, .95), 0 0 8px rgba(4, 5, 8, .75); }
+:is(.boton, .panel, .panel *) { text-shadow: none !important; }
+
+/* ---------- Entrada al bajar ----------
+   Los paneles se enderezan en 3D al entrar en pantalla. El texto no se mueve: que
+   entre deslizándose es un tópico. Lo hace solo el CSS; donde no exista animation-timeline se ve todo puesto desde el principio. */
+@media screen {
+  @supports (animation-timeline: view()) {
+    html.js :is(.columna > .panel, .instalador, .mesa, .captura, .columna > .n22-dibujo) {
+      transform-origin: 50% 100%;
+      animation: enderezar linear both; animation-timeline: view(); animation-range: entry 0px entry 340px;
+    }
+  }
+}
+@keyframes enderezar { from { opacity: 0; transform: perspective(1400px) translateY(70px) rotateX(16deg); } }
+
+/* ---------- Parar o activar la animación ---------- */
+.boton-movimiento {
+  position: fixed; right: 18px; bottom: 18px; z-index: 5; width: 48px; height: 48px; padding: 0;
+  display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 50%; background: rgba(10, 11, 15, .8); color: #fff;
+}
+.boton-movimiento::before { content: ''; width: 13px; height: 15px; background: linear-gradient(90deg, currentColor 4.5px, transparent 4.5px 8.5px, currentColor 8.5px); }
+.boton-movimiento.activar::before { translate: 1.5px 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (hover: hover) { .boton-movimiento:hover { background: #fff; color: var(--tinta); } }
+html:not(.js) .boton-movimiento, .sin-fondo .boton-movimiento { display: none; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 759px) {
+  .cabecera { grid-template-columns: 1fr auto; padding-block: 10px 4px; }
+  .cabecera nav { grid-column: 1 / -1; order: 3; justify-content: space-between; gap: 4px 7px; font-size: clamp(.75rem, 3.7vw, .97rem); }
+  .mesa-marco, .arch-demo { padding-inline: 10px; }
+  .mesa { padding: 22px 14px; }
+  .pie { padding-right: var(--margen); }
+}
+/* En móvil el botón va junto al idioma, donde no tapa nada. */
+@media (min-width: 371px) and (max-width: 759px) { .boton-movimiento { position: absolute; top: 10px; right: calc(var(--margen) + 104px); bottom: auto; width: 44px; height: 44px; } }
+@media (max-width: 370px) { .boton-movimiento { right: 8px; bottom: 8px; width: 44px; height: 44px; } }
+@media (min-width: 760px) and (max-width: 1480px) { .boton-movimiento { right: 6px; bottom: 6px; width: 44px; height: 44px; } }

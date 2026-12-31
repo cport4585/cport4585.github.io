@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-ARCHIVOS = [RAIZ / 'index.html', RAIZ / 'en.html', *sorted((RAIZ / 'src/css').glob('*.css'))]
+ARCHIVOS = [RAIZ / 'index.html', *sorted((RAIZ / 'src/css').glob('*.css')), *sorted((RAIZ / 'src/js').glob('*.js'))]
 IMAGENES = sorted((RAIZ / 'src/img').glob('*.webp'))
 REFERENCIA = re.compile(r'''((?:href|src|srcset)="src/(?:css|js|img)/[\w-]+\.(?:css|js|webp)|from '\./[\w-]+\.js)(?:\?v=\w+)?''')
 
