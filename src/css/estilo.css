@@ -32,7 +32,7 @@ p { text-wrap: pretty; }
 .chips svg { width: 1.1em; height: 1.1em; color: var(--tono); }
 @media (hover: hover) {
   .barra nav a:hover { color: var(--texto); background: var(--panel); }
-  .boton:hover, .redondo:hover { background: var(--panel); border-color: var(--gris); }
+  .boton:hover, .redondo:not(.video *):hover { background: var(--panel); border-color: var(--gris); }
   .lleno:hover { background: #1846b8; border-color: #1846b8; }
 }
 
@@ -65,7 +65,16 @@ dt { color: var(--gris); line-height: 1.5; }
 /* Proyectos */
 #proyectos > h2 { margin-bottom: 30px; }
 .marco { overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--raya); border-radius: var(--radio); }
-.marco img { width: 100%; height: 100%; object-fit: cover; }
+.marco :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video { position: relative; }
+.video video { cursor: zoom-in; }
+.video .redondo { position: absolute; bottom: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: rgba(16, 18, 22, .72); color: #fff; transition: opacity .2s; }
+.video .redondo::before { content: ''; position: absolute; inset: -4px; }
+.video .ampliar { right: 52px; }
+@media (hover: hover) { .video:not(:hover, :focus-within) .redondo { opacity: 0; } }
+.pausa svg:last-child, .rodando .pausa svg:first-child { display: none; }
+.rodando .pausa svg:last-child { display: block; }
+video:fullscreen { cursor: auto; object-fit: contain; background: #000; }
 article { display: grid; align-content: start; gap: 12px; }
 article > p, .grande p, .corto p { color: var(--gris); }
 article .marco { margin-bottom: 8px; }

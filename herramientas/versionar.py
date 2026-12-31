@@ -15,8 +15,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVOS = [RAIZ / 'index.html', *sorted((RAIZ / 'src/css').glob('*.css')), *sorted((RAIZ / 'src/js').glob('*.js'))]
-IMAGENES = [RAIZ / 'src/img/aitor.jpg', *sorted((RAIZ / 'src/img').glob('*.webp'))]
-REFERENCIA = re.compile(r'''((?:href|src|srcset)="src/(?:css|js|img)/[\w-]+\.(?:css|js|webp|jpg)|from '\./[\w-]+\.js)(?:\?v=\w+)?''')
+IMAGENES = [RAIZ / 'src/img/aitor.jpg', *sorted((RAIZ / 'src/img').glob('*.webp')), *sorted((RAIZ / 'src/video').glob('*.mp4'))]
+REFERENCIA = re.compile(r'''((?:href|src|srcset|poster)="src/(?:css|js|img|video)/[\w-]+\.(?:css|js|webp|jpg|mp4)|from '\./[\w-]+\.js)(?:\?v=\w+)?''')
 
 limpios = {a: REFERENCIA.sub(r'\1', a.read_text('utf-8')) for a in ARCHIVOS}
 version = hashlib.sha256('\0'.join(limpios.values()).encode() + b''.join(i.read_bytes() for i in IMAGENES)).hexdigest()[:10]

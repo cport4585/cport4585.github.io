@@ -13,5 +13,5 @@
 * **Los textos los ha escrito él** (31 de diciembre de 2026). No reescribirlos: corregir solo faltas o datos que no cuadren, y preguntándole antes.
 * La documentación completa del N22 se enlaza en su sección. No quitar enlaces ni contenido sin preguntarle.
 * La tienda sale solo como «Tienda online, proyecto personal». La web de la clínica, en una captura sin su nombre ni sus fotos de personas.
-* Las capturas del instalador y del buscador son salidas reales de los programas.
+* Los vídeos son reales: el instalador y el buscador, ejecutados y grabados; la clínica, sin nombre ni personas; ClipReactor, el de su repositorio público, con una campaña inventada. Se reproducen solos y en bucle mientras se ven, y solo se paran si alguien pulsa la pausa.
 * Tipografía Onest, iconos Phosphor y logos de Simple Icons (CC0), guardados en el repositorio.
