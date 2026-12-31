@@ -10,5 +10,5 @@
 ## Contenido
 * Busca trabajo por las mañanas; también puede fines de semana y festivos. Vive en Mallorca; no se dice el pueblo.
 * La web del colegio la hizo con un compañero en las prácticas. Sin nombres ni enlaces.
-* La documentación completa del N22 no se enlaza hasta que él la revise.
+* La documentación completa del N22 se enlaza en su sección. No quitar enlaces ni contenido sin preguntarle.
 * Tipografía Geist e iconos Phosphor, guardados en el repositorio con su licencia.
