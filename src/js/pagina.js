@@ -22,7 +22,7 @@ const vigia = new IntersectionObserver((entradas) => entradas.forEach(({ target:
   if (document.fullscreenElement === v) return;
   if (!isIntersecting) v.pause();
   else if (!v.dataset.parado) v.play().catch(() => {});
-}), { threshold: 0.25 });
+}), { threshold: 0.1 });
 document.querySelectorAll('.video').forEach((caja) => {
   const v = caja.querySelector('video'), pausa = caja.querySelector('.pausa');
   const pintar = () => { caja.classList.toggle('rodando', !v.paused); pausa.setAttribute('aria-label', v.paused ? 'Reproducir el vídeo' : 'Parar el vídeo'); };
