@@ -122,50 +122,11 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
   .consola { min-height: 520px; }
 }
 
-/* ================= Finanzas ================= */
-.flujo { display: grid; grid-template-columns: 1fr 1.35fr .8fr; gap: 0; align-items: center; }
-.flujo-fuentes { display: grid; gap: 12px; }
-.flujo-fuentes button { position: relative; min-height: 60px; padding: 8px 14px; text-align: left; border: 2px solid var(--borde); border-radius: var(--r); background: rgba(255, 255, 255, .06); font-weight: 750; line-height: 1.2; }
-.flujo-fuentes small { display: block; font-size: .82rem; font-weight: 500; }
-.flujo-fuentes button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
-@media (hover: hover) { .flujo-fuentes button:hover { background: var(--celda); } }
-@media (hover: hover) { .flujo-fuentes button[aria-pressed=true]:hover { background: var(--acento); } }
-.flujo-panel { position: relative; margin-left: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; background: var(--pozo); border-radius: var(--r-medio); }
-.flujo-panel span { display: grid; place-items: end start; min-height: 92px; padding: 10px 12px; background: var(--tinta-2); color: #fff; border-radius: var(--r); font-weight: 700; font-size: .95rem; line-height: 1.2; transition: background-color .2s; }
-.flujo-panel span.viva { background: var(--acento); color: var(--tinta); }
-.flujo-aviso { position: relative; margin-left: 40px; }
-.flujo-aviso span { display: block; padding: 14px; background: var(--celda); border-radius: 14px 14px 14px 0; font-weight: 700; font-size: .95rem; line-height: 1.25; }
-.flujo-fuentes button::after, .flujo-aviso::before { content: ''; position: absolute; top: 50%; height: 2px; background: var(--borde); }
-.flujo-fuentes button::after { left: calc(100% + 2px); width: 38px; }
-.flujo-fuentes button[aria-pressed=true]::after { background: var(--acento); height: 6px; margin-top: -2px; }
-.flujo-aviso::before { right: 100%; width: 40px; }
-@media (max-width: 620px), (min-width: 980px) and (max-width: 1240px) {
-  .flujo { grid-template-columns: 1fr; }
-  .flujo-fuentes { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .flujo-fuentes button { padding: 8px 10px; font-size: .95rem; }
-  .flujo-panel, .flujo-aviso { margin: 24px 0 0; }
-  .flujo-panel span { min-height: 64px; }
-  .flujo-fuentes button::after { left: 50%; top: calc(100% + 2px); width: 2px; height: 24px; }
-  .flujo-fuentes button[aria-pressed=true]::after { width: 6px; height: 24px; margin: 0 0 0 -2px; }
-  .flujo-aviso::before { left: 50%; right: auto; top: -24px; width: 2px; height: 24px; }
-  .flujo-aviso span { text-align: center; }
-}
-
-/* ================= Tiendas ================= */
-.matriz { display: grid; gap: 3px; }
-.matriz div { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; }
-.matriz i { height: clamp(14px, 1.9vw, 22px); background: var(--celda); }
-.matriz i.v { background: color-mix(in srgb, #c0c5d0 calc(var(--v) * 100%), var(--celda)); }
-.matriz .sube i.v { background: color-mix(in srgb, var(--acento) calc(var(--v) * 100%), var(--celda)); }
-.deslizador { display: grid; grid-template-columns: auto 1fr 2ch; gap: 16px; align-items: center; font-weight: 650; }
-.deslizador output { font-variant-numeric: tabular-nums; }
-
-/* ================= MCP ================= */
-#puntos { width: 100%; background: var(--pozo); border-radius: var(--r-medio); }
-.reglas { display: flex; flex-wrap: wrap; gap: 8px; }
-.reglas button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--borde); border-radius: var(--r); background: rgba(255, 255, 255, .06); font-weight: 700; }
-@media (hover: hover) { .reglas button:hover { background: var(--celda); } }
-.reglas button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
+/* ================= Cable de red ================= */
+.cable { display: grid; gap: 16px; }
+#cable-dibujo { width: min(100%, 460px); margin-inline: auto; }
+.hilo { transition: transform .45s cubic-bezier(.3, .8, .3, 1); }
+.normas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 /* ================= Buscador ================= */
 .buscador { display: grid; gap: 12px; }
@@ -195,9 +156,9 @@ button.bloque::after { content: ''; position: absolute; inset: -5px 0; }
 #n22-portatil { width: min(100%, 470px); margin-inline: auto; }
 @media (min-width: 980px) { #n22-portatil { width: 100%; } }
 .arranque { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.arranque button { min-height: 52px; padding: 8px 12px; border: 2px solid var(--borde); border-radius: var(--r); background: transparent; font-weight: 750; line-height: 1.2; }
-@media (hover: hover) { .arranque button:hover { border-color: #fff; } }
-.arranque button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
+:is(.arranque, .normas) button { min-height: 52px; padding: 8px 12px; border: 2px solid var(--borde); border-radius: var(--r); background: transparent; font-weight: 750; line-height: 1.2; }
+@media (hover: hover) { :is(.arranque, .normas) button:hover { border-color: #fff; } }
+:is(.arranque, .normas) button[aria-pressed=true] { background: var(--acento); border-color: var(--acento); color: var(--tinta); }
 
 /* Sin JavaScript queda todo el texto y se esconden las demostraciones. */
-html:not(.js) :is(.agentes > :not(noscript), .respuestas, .instalador, .obra-demo, .buscador, .vigia, .n22-dibujo, .archivos, .idiomas, #copiar-correo) { display: none; }
+html:not(.js) :is(.agentes > :not(noscript), .respuestas, .instalador, .cable, .buscador, .vigia, .n22-dibujo, .archivos, .idiomas, #copiar-correo) { display: none; }

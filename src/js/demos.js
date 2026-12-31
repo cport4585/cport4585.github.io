@@ -1,15 +1,10 @@
-// Demostraciones pequeñas. Todos los datos son inventados y la página lo dice.
-import { texto, numero, alCambiarIdioma } from './idioma.js?v=1db008b4f1';
-import { quieto } from './movimiento.js?v=1db008b4f1';
-import { ESCRITORIOS } from './escritorios.js?v=1db008b4f1';
+// Demostraciones pequeñas. Donde los datos son inventados, la página lo dice.
+import { texto, numero, alCambiarIdioma } from './idioma.js?v=d1a63c884a';
+import { quieto } from './movimiento.js?v=d1a63c884a';
+import { ESCRITORIOS } from './escritorios.js?v=d1a63c884a';
 
 const $ = (id) => document.getElementById(id);
 
-// Números pseudoaleatorios con semilla: el dibujo es siempre el mismo.
-function azar(semilla) {
-  let s = semilla;
-  return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
-}
 const marcar = (botones, activo) => botones.forEach((b) => b.setAttribute('aria-pressed', String(b === activo)));
 
 export function iniciarArchivos() {
@@ -35,76 +30,30 @@ export function iniciarRespuestas() {
   alCambiarIdioma(pintar);
 }
 
-export function iniciarFinanzas() {
-  const botones = [...document.querySelectorAll('[data-fuente]')];
-  const elegir = (b) => {
-    marcar(botones, b);
-    document.querySelectorAll('[data-celda]').forEach((c) => c.classList.toggle('viva', c.dataset.celda === b.dataset.fuente));
+// Conector RJ45: al cambiar de norma, los hilos que cambian de sitio se mueven.
+export function iniciarCable() {
+  const NORMAS = { b: ['bn', 'n', 'bv', 'az', 'ba', 'v', 'bm', 'm'], a: ['bv', 'v', 'bn', 'az', 'ba', 'n', 'bm', 'm'] };
+  const COLOR = { n: '#ff8a1f', v: '#2fb457', az: '#2f7bea', m: '#9a6236' };
+  const svg = $('cable-dibujo'), botones = [...document.querySelectorAll('[data-norma]')];
+  const PASO = 20, sitio = (i) => 90 + i * PASO;
+  let norma = 'b';
+  const hilo = (h) => {
+    const liso = h.length === 1 || h === 'az', c = COLOR[liso ? h : { bn: 'n', bv: 'v', ba: 'az', bm: 'm' }[h]];
+    const rayas = liso ? '' : Array.from({ length: 6 }, (_, i) => `<path d="M-6 ${62 + i * 21}l12 -7v8l-12 7z" fill="${c}"/>`).join('');
+    return `<g class="hilo" data-hilo="${h}"><rect x="-6" y="34" width="12" height="136" fill="${liso ? c : '#f1f3f7'}"/>${rayas}</g>`;
   };
-  botones.forEach((b) => b.addEventListener('click', () => elegir(b)));
-  elegir(botones[0]);
-}
-
-export function iniciarTiendas() {
-  const DIAS = 28, UMBRAL = 14, SUBEN = [2, 5, 8];
-  const r = azar(11);
-  const datos = Array.from({ length: 11 }, (_, f) => Array.from({ length: DIAS }, (_, d) =>
-    SUBEN.includes(f) ? Math.min(1, 0.12 + (d / DIAS) * 0.8 + (r() - 0.5) * 0.22) : 0.06 + r() * 0.42));
-  $('matriz').innerHTML = datos.map((fila) => `<div>${fila.map((v) => `<i style="--v:${Math.max(0.05, v).toFixed(2)}"></i>`).join('')}</div>`).join('');
-  const filas = [...$('matriz').children];
-  const barra = $('dias');
+  svg.innerHTML = `
+    ${NORMAS.b.map(hilo).join('')}
+    <path d="M70 26q0-8 8-8h164q8 0 8 8v92H70z" fill="#c9d4ea" fill-opacity=".2" stroke="#dfe5f2" stroke-width="2"/>
+    ${NORMAS.b.map((_, i) => `<rect x="${sitio(i) - 4}" y="22" width="8" height="26" rx="1.5" fill="#e8b84a"/>`).join('')}
+    <path d="M70 100h180" stroke="#dfe5f2" stroke-width="2"/>
+    <path d="M74 160h172l-14 22v28H88v-28z" fill="#5b6275"/>`;
   const pintar = () => {
-    const n = Number(barra.value);
-    filas.forEach((f, i) => {
-      f.classList.toggle('sube', n >= UMBRAL && SUBEN.includes(i));
-      [...f.children].forEach((c, d) => c.classList.toggle('v', d < n));
-    });
-    $('dias-valor').textContent = n;
-    $('tiendas-lectura').textContent = texto(n >= UMBRAL ? 'ti.mucho' : 'ti.poco', { n: texto(n === 1 ? 'ti.dia' : 'ti.dias', { n }) });
+    NORMAS[norma].forEach((h, i) => { svg.querySelector(`[data-hilo=${h}]`).style.transform = `translateX(${sitio(i)}px)`; });
+    svg.setAttribute('aria-label', texto('ca.' + norma));
+    $('cable-lectura').textContent = texto('ca.orden', { o: NORMAS[norma].map((h) => texto('ca.' + h)).join(', ') });
   };
-  barra.addEventListener('input', pintar);
-  alCambiarIdioma(pintar);
-}
-
-export function iniciarAnuncios() {
-  const TOTAL = 5000;
-  const r = azar(7);
-  const anuncios = Array.from({ length: TOTAL }, () => [r() < 0.62, r() < 0.48, r() < 0.27]);
-  const lienzo = $('puntos');
-  const botones = [...document.querySelectorAll('[data-regla]')];
-  const activas = new Set([0]);
-  const pintar = () => {
-    const ancho = lienzo.clientWidth;
-    if (!ancho) return;
-    const columnas = 100;
-    const filas = TOTAL / columnas;
-    const paso = ancho / (columnas + 3);
-    const alto = paso * (filas + 3);
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    lienzo.style.height = `${alto}px`;
-    lienzo.width = ancho * dpr;
-    lienzo.height = alto * dpr;
-    const c = lienzo.getContext('2d');
-    const acento = getComputedStyle(lienzo).getPropertyValue('--acento-claro').trim();
-    c.scale(dpr, dpr);
-    let pasan = 0;
-    anuncios.forEach((a, i) => {
-      const bien = [...activas].every((k) => a[k]);
-      if (bien) pasan += 1;
-      c.fillStyle = !activas.size ? '#b3b8c4' : bien ? acento : '#343842';
-      const lado = paso * (bien ? 0.74 : 0.42);
-      c.fillRect(paso * (2 + (i % columnas)) - lado / 2, paso * (2 + Math.floor(i / columnas)) - lado / 2, lado, lado);
-    });
-    $('mcp-lectura').textContent = activas.size ? texto('mc.filtro', { n: numero(pasan) }) : texto('mc.todos');
-  };
-  botones.forEach((b) => b.addEventListener('click', () => {
-    const k = Number(b.dataset.regla);
-    activas.has(k) ? activas.delete(k) : activas.add(k);
-    b.setAttribute('aria-pressed', String(activas.has(k)));
-    pintar();
-  }));
-  let anchoPrevio = 0;
-  new ResizeObserver(() => { if (lienzo.clientWidth !== anchoPrevio) { anchoPrevio = lienzo.clientWidth; pintar(); } }).observe(lienzo);
+  botones.forEach((b) => b.addEventListener('click', () => { norma = b.dataset.norma; marcar(botones, b); pintar(); }));
   alCambiarIdioma(pintar);
 }
 

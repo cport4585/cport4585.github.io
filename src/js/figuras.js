@@ -1,6 +1,6 @@
 // Figuras que forman las partículas del fondo. Cada partícula son 4 números.
 // En las figuras quietas: x, y, z y tono. En las que se mueven solas (órbita,
-// carriles, barras y terreno), el shader de fondo.js interpreta los tres primeros.
+// carriles y terreno), el shader de fondo.js interpreta los tres primeros.
 //
 // Tono: 0 apagado, 1 color de la sección, 2 su tono claro, 3 el de contraste.
 // En la órbita, los carriles y el terreno el color es el de cada agente.
@@ -49,7 +49,26 @@ const aristaCaja = (r, [w, h, d]) => {
 };
 
 export const FIGURAS = {
-  // Un núcleo (el planificador) y 8 agentes en órbita, cada uno con su estela.
+  // Un disco duro abierto: tres platos con sus pistas, el eje y el brazo que lee.
+  disco: {
+    tipo: 0,
+    punto(r) {
+      const s = r(), a = r() * TAU, plato = (Math.floor(r() * 3) - 1) * 0.2;
+      if (s < 0.5) { // pistas, con los datos agrupados en sectores
+        const pista = Math.floor(r() * 15), q = 0.34 + pista * 0.041, sector = Math.floor((a / TAU) * 26);
+        const dato = Math.abs(Math.sin(pista * 12.9 + sector * 78.2) * 43758.5) % 1;
+        return [Math.cos(a) * q, plato, Math.sin(a) * q, dato < 0.06 ? 3 : dato < 0.42 ? 1.25 : 0.5];
+      }
+      if (s < 0.72) { const q = r() < 0.82 ? 1 : 0.28; return [Math.cos(a) * q, plato + (r() - 0.5) * 0.025, Math.sin(a) * q, 1.75]; }
+      if (s < 0.8) { const q = 0.2; return [Math.cos(a) * q, r() * 0.62 - 0.27, Math.sin(a) * q, 1.2]; }
+      if (s < 0.86) { const q = Math.sqrt(r()) * 0.2; return [Math.cos(a) * q, 0.35, Math.sin(a) * q, 1.5]; }
+      if (s < 0.91) { const q = 0.17; return [1.12 + Math.cos(a) * q, r() * 0.62 - 0.27, 0.78 + Math.sin(a) * q, 1.6]; }
+      // El brazo se estrecha desde el pivote hasta la cabeza lectora.
+      const l = r(), ancho = 0.13 * (1 - l) + 0.025, lado = r() < 0.6 ? (r() < 0.5 ? -1 : 1) : r() * 2 - 1;
+      return [1.12 - l * 0.66 + lado * ancho * 0.72, 0.3, 0.78 - l * 0.62 - lado * ancho * 0.7, l > 0.93 ? 3 : 1.95];
+    },
+  },
+  // Un núcleo y 8 equipos en órbita, cada uno con su estela: la red de un taller.
   orbita: {
     tipo: 1,
     punto(r) {
@@ -100,46 +119,19 @@ export const FIGURAS = {
       return [(linea ? u : v) * 1.05, y + 0.05, (linea ? v : u) * 0.75, tono * 0.62];
     },
   },
-  moneda: {
+  // La ventana de un navegador con una página dentro.
+  ventana: {
     tipo: 0,
-    datos: () => muestrear((g, w, h) => { g.font = `900 ${h * 0.98}px Archivo, Arial, sans-serif`; g.fillText('€', w / 2, h * 0.54); }),
-    punto(r, d) {
-      const s = r(), a = r() * TAU;
-      if (s < 0.26) return [Math.cos(a), Math.sin(a), (r() * 2 - 1) * 0.11, Math.floor(a * 22) % 2 ? 1.4 : 0.6];
-      if (s < 0.4) { const q = elegir(r, [0.86, 0.99]); return [Math.cos(a) * q, Math.sin(a) * q, r() < 0.5 ? 0.12 : -0.12, 1.2]; }
-      if (s < 0.78) { const [x, y, z, t] = volumen(d, r, 0.17, 1.2); return [x, y, z, t + 0.35]; }
-      const q = Math.sqrt(r()) * 0.84;
-      return [Math.cos(a) * q, Math.sin(a) * q, r() < 0.5 ? 0.11 : -0.11, 0.35];
-    },
-  },
-  // Un campo de barras: el histórico que crece.
-  barras: {
-    tipo: 3,
-    punto(r) {
-      const nx = 7, nz = 4, i = Math.floor(r() * nx), j = Math.floor(r() * nz);
-      const ruido = Math.abs(Math.sin(i * 12.9 + j * 78.2)) * 0.32;
-      const alto = 0.12 + (i / (nx - 1)) ** 1.5 * 1.2 * (0.7 + ruido) + ruido * 0.22;
-      const b = 0.1, x0 = (i / (nx - 1) - 0.5) * 2, z0 = (j / (nz - 1) - 0.5) * 1.05;
-      const s = () => (r() < 0.5 ? -b : b), u = (r() * 2 - 1) * b;
-      const viva = j === 2;
-      if (r() < 0.3) return [x0 + s(), r() * alto, z0 + s(), viva ? 1.9 : 1.2];
-      if (r() < 0.45) { // caras
-        const [x, z] = r() < 0.5 ? [u, s()] : [s(), u];
-        return [x0 + x, r() * alto, z0 + z, viva ? 0.9 : 0.35];
-      }
-      const [x, z] = r() < 0.5 ? [u, s()] : [s(), u];
-      return [x0 + x, r() < 0.82 ? alto : 0, z0 + z, viva ? 2 : 1.3];
-    },
-  },
-  // 5.000 anuncios en una pared curva; unos pocos cumplen las reglas.
-  anuncios: {
-    tipo: 0,
-    punto(r) {
-      const i = Math.floor(r() * 5000), c = i % 100, f = Math.floor(i / 100);
-      const marca = Math.abs(Math.sin(i * 91.7) * 43758.5) % 1 < 0.075;
-      const a = (c / 99 - 0.5) * 2.5, radio = marca ? 1.02 : 1.24, t = marca ? 0.016 : 0.004;
-      return [Math.sin(a) * radio + (r() - 0.5) * t, (f / 49 - 0.5) * 1.75 + (r() - 0.5) * t, 0.55 - Math.cos(a) * radio + (r() - 0.5) * t, marca ? (i % 3 ? 2 : 3) : 0.65];
-    },
+    datos: () => muestrear((g, w, h) => {
+      g.lineWidth = 9;
+      g.strokeRect(20, 14, w - 40, h - 28);
+      g.fillRect(20, 58, w - 40, 9);
+      [46, 72, 98].forEach((x) => { g.beginPath(); g.arc(x, 37, 8, 0, TAU); g.fill(); });
+      g.fillRect(48, 92, 190, 30); g.fillRect(48, 138, 150, 11); g.fillRect(48, 160, 170, 11); g.fillRect(48, 194, 84, 26);
+      g.fillRect(278, 92, w - 326, 128);
+      [0, 1, 2].forEach((i) => g.fillRect(48 + i * 146, 250, 132, 60));
+    }, 520, 344),
+    punto: (r, d) => volumen(d, r, 0.09, 1.2),
   },
   lupa: {
     tipo: 0,

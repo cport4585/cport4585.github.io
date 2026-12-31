@@ -3,16 +3,18 @@
 ## Normas vigentes
 1. **La web es solo de Aitor Portales Crespí.** Hay una única versión, con su nombre, sus datos y su correo.
 2. **Sin compilar y sin dependencias.** HTML, CSS y JavaScript (módulos ES) tal cual los sirve GitHub Pages. Nada de NPM, bibliotecas ni peticiones a otros servidores.
-3. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Lo que enseña datos de ejemplo lleva la palabra «Simulación» (`<span class="demo">`), sin frases que lo expliquen: mesa de agentes, instalador, tiendas, MCP, buscador y nube.
-4. **Privacidad.** La web y el repositorio son públicos: ni edad, ni teléfono, ni dirección, ni centro de estudios, ni nombres de su tienda, clientes, creadores o cuentas de redes sociales, ni enlaces a repositorios privados. Contacto: el correo de la web y GitHub (`cport4585`).
+3. **Contenido verificado.** No se inventan cifras, clientes ni testimonios. Lo que enseña datos de ejemplo lleva la palabra «Simulación» (`<span class="demo">`), sin frases que lo expliquen: mesa de agentes, instalador, buscador y nube. El conector RJ45 no la lleva, porque el orden de los hilos es el real.
+4. **Privacidad.** La web y el repositorio son públicos: ni edad, ni teléfono, ni dirección, ni centro de estudios, ni nombres de negocios, clientes, creadores o cuentas de redes sociales, ni enlaces a repositorios privados. Contacto: el correo de la web y GitHub (`cport4585`).
 5. **Dos idiomas.** Abre en castellano. Cada texto con `data-t`, `data-t-aria` o `data-t-alt` en `index.html` necesita su traducción en `src/js/textos.js`.
 6. **Accesible.** Todo se maneja con teclado, contraste AA y un botón para parar las animaciones. Sin sonido.
 7. **Textos escritos como una persona.** Ver `.agent/skills/redaccion_personal.md`.
 
 ## Contenido
-* **Titular (h1):** «Desarrollador de software». No lleva el nombre, por petición suya; el nombre está en la cabecera, el pie, el `<title>` y las etiquetas para compartir.
-* **Idiomas:** castellano y catalán, inglés B1-B2 y alemán A1. **Disponibilidad:** mucha flexibilidad, cualquier día.
+* **Enfoque:** la web acompaña a su CV para trabajar en tiendas y talleres de informática. Primero va lo de taller (Lenovo N22, reparación, redes y webs) y después lo de programar.
+* **Titular (h1):** «Técnico informático en formación». No lleva el nombre, por petición suya; el nombre está en la cabecera, el pie, el `<title>` y las etiquetas para compartir.
+* **Idiomas:** castellano y catalán, inglés B1-B2 y alemán A1. **Disponibilidad:** mañanas, fines de semana y festivos. Vive en Mallorca; no se dice el pueblo.
 * **Correo:** `aitorp2009@gmail.com`. En el ordenador se abre Gmail y en el móvil la aplicación de correo (`idioma.js`), porque `mailto:` dejaba una pestaña «Sin título» en los navegadores sin aplicación asociada.
+* **Webs:** la del colegio de Menorca la hizo con un compañero en las prácticas; la de la clínica dental es una propuesta suya. Sin nombres ni enlaces.
 * **ClipReactor** es el proyecto principal. Usa Git para comprobar lo que cambia cada agente, no para guardar los cambios. Los agentes de la demostración salen de su código; el respaldo solo aparece cuando hay un fallo.
 * **Captura real de ClipReactor** (`src/img/panel-clipreactor*.webp`). Los textos privados no están desenfocados: se borraron y se pintó un desenfoque falso encima. No subir nunca la captura original y, si se cambia, repetir ese método.
 * **Sin comparaciones con trabajo a mano ni con equipos humanos** en ClipReactor: Aitor no quiere mostrar esa información.

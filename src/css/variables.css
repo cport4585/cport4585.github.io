@@ -43,9 +43,8 @@
 [data-figura=carriles] { --acento: #1fd267; --acento-claro: #7bf0a5; }
 [data-figura=criba] { --acento: #4db8ff; --acento-claro: #a5dbff; }
 .arch { --acento: #2ea3e6; --acento-claro: #8fd2fb; }
-[data-figura=moneda] { --acento: #ffb627; --acento-claro: #ffd987; }
-[data-figura=barras] { --acento: #1fd3b4; --acento-claro: #86f0dd; }
-[data-figura=anuncios] { --acento: #a48bff; --acento-claro: #cfc2ff; }
+[data-figura=orbita] { --acento: #ffb627; --acento-claro: #ffd987; }
+[data-figura=ventana] { --acento: #1fd3b4; --acento-claro: #86f0dd; }
 [data-figura=lupa] { --acento: #ff8a4c; --acento-claro: #ffc0a0; }
 [data-figura=nube] { --acento: #a9cdf2; --acento-claro: #dbeafa; }
 [data-figura=gigas] { --acento: #5fd35a; --acento-claro: #aef0a9; }

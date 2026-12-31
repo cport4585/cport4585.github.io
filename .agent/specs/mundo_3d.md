@@ -6,25 +6,23 @@
 
 | Sección | Figura | Demostración |
 | --- | --- | --- |
-| Portada | `orbita`: planificador y 8 agentes | |
+| Portada | `disco`: un disco duro abierto | |
+| Lenovo N22 | `gigas`: 30 GB | Elegir sistema |
+| Taller y redes | `orbita`: un núcleo y 8 equipos | Conector RJ45, T568B o T568A |
+| Páginas web | `ventana` de un navegador | |
 | ClipReactor | `carriles`: 8 líneas de trabajo | Mesa de agentes, con fallos, y captura real del panel |
 | Cómo trabajo | `criba`: del caos al orden | Elegir entre dos respuestas |
 | Instalador de Arch | `capas` del sistema | Instalador simulado |
-| Finanzas | `moneda` | Qué aporta cada fuente |
-| Tiendas | `barras` | Histórico y tendencias |
-| Servidor MCP | `anuncios`: 5.000 puntos | Filtros por reglas |
 | Buscador | `lupa` | Búsqueda en directo |
 | Nube | `nube` | Aviso cuando hay hueco |
-| Lenovo N22 | `gigas`: 30 GB | Elegir sistema |
 | Herramientas | `terminal` | |
 | Contacto | `terreno` | |
 
 ## Composiciones
-Por defecto, el texto va a un lado y la figura al otro (`data-lado`). Para que no se repita, tres secciones usan `data-plano`, y su figura va apoyada en su panel (`PLANO` en `fondo.js`, estilos en `secciones.css`). Solo cambia a partir de 980 px; en vertical todas empiezan con la figura.
+Por defecto, el texto va a un lado y la figura al otro (`data-lado`). Para que no se repita, dos secciones usan `data-plano`, y su figura va apoyada en su panel (`PLANO` en `fondo.js`, estilos en `secciones.css`). Solo cambia a partir de 980 px; en vertical todas empiezan con la figura.
 
 | `data-plano` | Sección | Cómo es |
 | --- | --- | --- |
-| `ancho` | Tiendas | Panel a toda la página y las barras encima |
 | `centro` | Nube | Nube arriba y todo centrado debajo |
 | `cruz` | Lenovo N22 | Titular a lo ancho, portátil grande y texto al lado |
 

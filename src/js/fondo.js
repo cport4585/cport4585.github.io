@@ -3,11 +3,11 @@
 // convierte en la siguiente. WebGL a pelo, sin bibliotecas.
 //
 // Cada sección dice en el HTML qué figura quiere y dónde:
-//   data-figura="moneda" data-lado="izq|dcha|centro"
+//   data-figura="nube" data-lado="izq|dcha|centro"
 // Las figuras están en figuras.js.
-import { quieto, alCambiarMovimiento } from './movimiento.js?v=1db008b4f1';
-import { FIGURAS, generar } from './figuras.js?v=1db008b4f1';
-import { COLORES, rgb } from './colores.js?v=1db008b4f1';
+import { quieto, alCambiarMovimiento } from './movimiento.js?v=d1a63c884a';
+import { FIGURAS, generar } from './figuras.js?v=d1a63c884a';
+import { COLORES, rgb } from './colores.js?v=d1a63c884a';
 
 const PRECISION = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -50,10 +50,6 @@ vec3 forma(vec4 d,float tipo){
     float y=(d.y-3.5)*.27;
     y+=sin(x*1.15+d.y*.55+uT*.5)*.2+d.z*d.z*d.z*.05;
     return vec3(x,y,cos(x*.9+d.y*.8+uT*.3)*.5);
-  }
-  if(tipo<3.5){
-    float o=.86+.14*sin(uT*1.3+d.x*2.6+d.z*3.);
-    return vec3(d.x,d.y*o-.62,d.z);
   }
   float z=1.9-fract(d.y+uT*.012)*6.4;
   float x=d.x;
@@ -160,13 +156,12 @@ const suave = (x) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 
 
 // Cómo se presenta cada figura: escala, inclinación, giro base y vaivén.
 const POSE = {
+  disco: { e: 0.9, x: -0.62, y: 0.2, v: 0.4 },
   orbita: { e: 1.06, x: -0.3, y: 0, v: 0.35 },
   carriles: { e: 1.15, x: -0.2, y: 0.1, v: 0.12 },
   criba: { e: 0.98, x: -0.28, y: 0.6, v: 0.7 },
   capas: { e: 0.92, x: -0.45, y: 0.65, v: 0.45 },
-  moneda: { e: 0.95, x: 0.12, y: 0, v: 0.95 },
-  barras: { e: 1, x: -0.34, y: 0.42, v: 0.35 },
-  anuncios: { e: 1, x: 0.05, y: 0, v: 0.35 },
+  ventana: { e: 0.84, x: 0.05, y: 0.1, v: 0.45 },
   lupa: { e: 1, x: 0.05, y: 0, v: 0.55 },
   nube: { e: 1, x: 0.15, y: 0, v: 0.5 },
   gigas: { e: 1, x: 0.05, y: 0, v: 0.6 },
@@ -177,13 +172,12 @@ const POSE = {
 // Color, tono claro y contraste de cada figura. Los dos primeros son los mismos
 // que --acento y --acento-claro en variables.css.
 const COLOR = {
-  orbita: ['#8f98ad', '#dfe5f2', '#ffffff'],
+  disco: ['#8f98ad', '#dfe5f2', '#ffb627'],
+  orbita: ['#ffb627', '#ffe3a8', '#ffffff'],
   carriles: ['#1fd267', '#7bf0a5', '#ffffff'],
   criba: ['#4db8ff', '#d3eeff', '#ff4657'],
   capas: ['#1793d1', '#a5dbff', '#ffc53d'],
-  moneda: ['#ffab1a', '#fff0c9', '#ffffff'],
-  barras: ['#1fd3b4', '#d2fff6', '#ff8a4c'],
-  anuncios: ['#7d62f5', '#e6deff', '#ff8fc7'],
+  ventana: ['#1fd3b4', '#d2fff6', '#ffffff'],
   lupa: ['#ff7a36', '#ffe0cf', '#ffffff'],
   nube: ['#8db8e6', '#ffffff', '#1fd267'],
   gigas: ['#45c840', '#d8ffd4', '#ffffff'],
@@ -194,7 +188,6 @@ const COLOR = {
 // Composiciones que no son «texto a un lado, figura al otro» (data-plano).
 // alto: cuánto queda el centro de la figura por encima del panel, en pantallas.
 const PLANO = {
-  ancho: { alto: 0.2, e: 0.8 },
   centro: { alto: 0.55, e: 0.66 },
   cruz: { alto: 0.3, e: 0.5 },
 };
@@ -252,7 +245,7 @@ export function iniciarFondo() {
   const cargar = (nombre) => { figuras[nombre] = memoria(generar(nombre, N)); };
   escenas.forEach(({ nombre }) => figuras[nombre] || cargar(nombre));
   // Las figuras con letras se rehacen cuando llega la tipografía.
-  document.fonts.load('900 100px Archivo', '30GB€').then(() => {
+  document.fonts.load('900 100px Archivo', '30GB').then(() => {
     escenas.forEach(({ nombre }) => {
       if (FIGURAS[nombre].datos) { gl.deleteBuffer(figuras[nombre]); cargar(nombre); }
     });
@@ -276,7 +269,7 @@ export function iniciarFondo() {
     if (nombre === 'terreno') return { x: 0, y: -0.2, e: pose.e, b: 1.9 };
     if (nombre === 'carriles') return { x: 0, y: 0, e: pose.e, b: 1.25 };
     if (vw >= 980) {
-      if (nombre === 'orbita') return { x: 0.42, y: 0.32 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
+      if (nombre === 'disco') return { x: 0.42, y: 0.38 + (scrollY / vh) * 0.5, e: pose.e, b: 1 };
       const x = Math.min(0.56, 666 / (vw / 2));
       // Con data-plano la figura no se queda quieta en pantalla: va apoyada en su panel.
       if (plano) {
@@ -287,7 +280,7 @@ export function iniciarFondo() {
       return { x: lado === 'izq' ? -x : lado === 'dcha' ? x : 0, y: 0, e: pose.e * (vw / vh < 1.35 ? 0.72 : 0.9), b: 1 };
     }
     // En vertical, la figura ocupa el hueco que cada sección deja arriba.
-    if (nombre === 'orbita') return { x: 0.1, y: 0.5 + (scrollY / vh) * 2, e: 0.52, b: 0.9 };
+    if (nombre === 'disco') return { x: -0.1, y: 0.56 + (scrollY / vh) * 2, e: 0.4, b: 0.95 };
     // y baja la luz en cuanto el texto empieza a pasarle por encima.
     const { top } = el.getBoundingClientRect(), centro = top + vh * 0.25;
     const b = Math.min(1, Math.max(0.16, 1.15 + (top / vh) * 2.4));
