@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pone la misma versión (?v=...) a todos los estilos, módulos e imágenes .webp.
+"""Pone la misma versión (?v=...) a todos los estilos, módulos e fotos.
 
 GitHub Pages deja que el navegador guarde cada archivo unos minutos. Sin
 versión, alguien puede recibir la página nueva con los estilos viejos. La
@@ -14,9 +14,9 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-ARCHIVOS = [RAIZ / 'index.html', *sorted((RAIZ / 'src/css').glob('*.css'))]
-IMAGENES = sorted((RAIZ / 'src/img').glob('*.webp'))
-REFERENCIA = re.compile(r'''((?:href|src|srcset)="src/(?:css|js|img)/[\w-]+\.(?:css|js|webp)|from '\./[\w-]+\.js)(?:\?v=\w+)?''')
+ARCHIVOS = [RAIZ / 'index.html', RAIZ / 'en.html', *sorted((RAIZ / 'src/css').glob('*.css')), *sorted((RAIZ / 'src/js').glob('*.js'))]
+IMAGENES = [RAIZ / 'src/img/aitor.jpg', *sorted((RAIZ / 'src/img').glob('*.webp'))]
+REFERENCIA = re.compile(r'''((?:href|src|srcset)="src/(?:css|js|img)/[\w-]+\.(?:css|js|webp|jpg)|from '\./[\w-]+\.js)(?:\?v=\w+)?''')
 
 limpios = {a: REFERENCIA.sub(r'\1', a.read_text('utf-8')) for a in ARCHIVOS}
 version = hashlib.sha256('\0'.join(limpios.values()).encode() + b''.join(i.read_bytes() for i in IMAGENES)).hexdigest()[:10]

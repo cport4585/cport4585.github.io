@@ -7,10 +7,12 @@ Portfolio de Aitor Portales Crespí, publicado con GitHub Pages en https://cport
 
 | Ruta | Qué contiene |
 | --- | --- |
-| `index.html` | Toda la página |
-| `src/css/estilo.css` | Todos los estilos |
-| `src/img/` | Fotos del N22, iconos e imagen para compartir |
-| `herramientas/versionar.py` | Pone versión a los estilos y a las fotos |
+| `index.html`, `en.html` | La página en castellano y en inglés. Los cambios van en las dos |
+| `cv.pdf` | CV para descargar, sin teléfono, fecha de nacimiento ni nombres de centros |
+| `src/css/estilo.css` | Todos los estilos, con los colores del modo claro y del oscuro |
+| `src/js/pagina.js` | Botón de claro y oscuro, y visor de las fotos del N22 |
+| `src/img/` | Foto de Aitor, fotos del N22, capturas de los proyectos e iconos |
+| `herramientas/versionar.py` | Pone versión a los estilos, al código y a las fotos |
 | `.agent/` | Memoria y recetas |
 
 ## Antes de publicar
