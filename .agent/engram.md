@@ -9,7 +9,8 @@
 
 ## Contenido
 * Busca trabajo por las mañanas; también puede fines de semana y festivos. Vive en Mallorca; no se dice el pueblo.
-* La web del colegio la hizo con un compañero en las prácticas. Sin nombres ni enlaces.
+* La web del colegio la hizo con un compañero en las prácticas. Aitor escribió él mismo el nombre del colegio y quiere que salga.
+* **Los textos los ha escrito él** (31 de diciembre de 2026). No reescribirlos: corregir solo faltas o datos que no cuadren, y preguntándole antes.
 * La documentación completa del N22 se enlaza en su sección. No quitar enlaces ni contenido sin preguntarle.
 * La tienda sale solo como «Tienda online, proyecto personal». La web de la clínica, en una captura sin su nombre ni sus fotos de personas.
 * Las capturas del instalador y del buscador son salidas reales de los programas.
