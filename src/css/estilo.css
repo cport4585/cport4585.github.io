@@ -17,8 +17,7 @@ p { text-wrap: pretty; }
 /* Barra de arriba */
 .barra { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--fondo) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .barra .ancho { display: flex; align-items: center; gap: 8px; height: 68px; }
-.marca { margin-right: auto; font-weight: 700; text-decoration: none; }
-.barra nav { display: flex; gap: 4px; margin-right: 12px; }
+.barra nav { display: flex; gap: 4px; margin-inline: auto 12px; }
 .barra nav a { padding: 10px 14px; border-radius: 99px; color: var(--gris); font-size: 1rem; font-weight: 500; text-decoration: none; transition: color .2s, background-color .2s; }
 .redondo { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--raya); border-radius: 50%; background: var(--fondo); color: var(--texto); font: 600 .9375rem Onest, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .2s; }
 [data-tema=oscuro] #tema svg:last-child, [data-tema=claro] #tema svg:first-child { display: none; }
@@ -110,7 +109,9 @@ article .acciones { margin-top: 8px; }
   .idiomas { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 859px) {
+  .barra { position: absolute; inset: 0 0 auto; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .barra nav { display: none; }
+  .barra .ancho { justify-content: flex-end; height: 76px; }
   .inicio { flex-direction: column; align-items: flex-start; }
   .inicio .lleno, .fin .lleno { width: 100%; }
   .inicio .boton:not(.lleno), .fin .boton:not(.lleno) { flex: 1 0 auto; padding-inline: 14px; }
